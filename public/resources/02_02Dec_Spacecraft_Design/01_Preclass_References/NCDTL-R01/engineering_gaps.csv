@@ -1,0 +1,12 @@
+﻿component_id,component,reference_quantity,extract_for_model,open_action,status
+C01,ISISPACE 1U Structure,1,"Envelope, rail geometry, mounting and mass","Exact rails, internal clearances, STEP and controlled drawing",OPEN
+C02,ICEPS2 Type A,1,"Regulated rails, MPPT, EPS dimensions and mass","Rail current limits, pinouts, motor rail and selected revision",OPEN
+C03,Integrated battery,1 included in C02,"Capacity, voltage, charge/discharge and heater",Resolve 22.5 Wh vs 28.8 Wh; obtain cell data and discharge curves; no double counting mass,OPEN
+C04,1U body-mounted solar panels,4 proposed,"Cell count, face orientation, power and dimensions","Confirm panel-specific CAD, cell layout, I-V curves, thermal/optical properties",OPEN
+C05,iOBC,1,"Processor, memory, interfaces, power and envelope","Confirm flight-model mass and memory, pinout, CAD, firmware documentation",OPEN
+C06,CW0017 reaction wheel,3 proposed,"Momentum, torque, speed, supply and geometry","Motor rail compatibility, actual torque-speed curve, connector, STEP",OPEN
+C07,CR0002 magnetorquer,3 proposed,"Dipole moment, current, resistance, dimensions","Confirm driver, mounting and magnetic interference; obtain exact drawing",OPEN
+C08,Gen2 CubeADCS Core,1; sensors TBD,"Controller, sensor/actuator interfaces and configuration","Select core variant and sensors, confirm mass/volume, avoid double-counting actuators; obtain cleared ICD and CAD",OPEN
+C09,TRXVU,1,"RF output, data rate, power and radio interfaces","Current option sheet, receiver sensitivity, pinout, exact variant and frequency authorization",OPEN
+C10,VHF/UHF antenna 1U–3U,1,"Stowed envelope, deployment, RF connections","Radiation patterns, deployment clearances, connector and controlled CAD",OPEN
+C11,KissCAM V2.0,1,"Optics, geometry, image modes, power and UART","Select actual lens, calibration, permissions and CAD variant; stock lens is wide angle",OPEN

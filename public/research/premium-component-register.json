@@ -1,0 +1,1526 @@
+{
+  "status": "Nominal 1U accommodation concept; not supplier-CAD or physical-fit verified",
+  "currency": "EUR",
+  "envelope": [
+    100,
+    100,
+    113.5
+  ],
+  "cavity": [
+    96.6,
+    96.6,
+    99.5
+  ],
+  "parts": [
+    {
+      "id": "P01",
+      "group": "Structure",
+      "name": "SERENUM Modular 1U Structure",
+      "kind": "frame",
+      "dim": [
+        100,
+        100,
+        113.5
+      ],
+      "mass": 137,
+      "qty": 1,
+      "color": "#9caeba",
+      "at": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "spec": {
+        "Material": "Aluminium, titanium, stainless steel",
+        "Published internal envelope": "96.6 × 96.6 × 99.5 mm",
+        "Mechanical model": "Proposed L-section rail and end-rim geometry; not supplier CAD",
+        "Mass basis": "Published total mass 137 g"
+      },
+      "source": "https://www.serenumspace.com/products/satelite-subsystems/modular-cubesat-structure",
+      "risk": "Envelope-based accommodation only. Rail/rim shapes and optical opening are proposed, not confirmed as-built; verify against supplier STEP, mounting, deployer and fastener keep-outs."
+    },
+    {
+      "id": "P02",
+      "group": "Avionics",
+      "name": "EXA ICEPS Spacecraft System Core",
+      "kind": "avionics",
+      "dim": [
+        96,
+        96,
+        25
+      ],
+      "mass": 100,
+      "qty": 1,
+      "color": "#658c94",
+      "at": [
+        [
+          0,
+          0,
+          0.75
+        ]
+      ],
+      "spec": {
+        "Functions": "Integrated EPS, OBC, radio options and IMU",
+        "Processor": "Dual-core ARM Cortex-A9 up to 733 MHz",
+        "RAM": "512 MB DDR3L",
+        "Storage": "Up to 512 GB (option)",
+        "Bus": "USB / I²C",
+        "Configuration": "Exact radio, drivers, peak and nominal load TBD"
+      },
+      "source": "https://www.cubesat.market/all-in-one",
+      "price": [
+        20500,
+        66000
+      ],
+      "priceSource": "https://www.cubesatshop.com/brand/exa/",
+      "priceNote": "Published product-family EUR range; selected options not quoted",
+      "risk": "Cross-vendor mechanical and electrical ICD; board corners and connector clearance unresolved."
+    },
+    {
+      "id": "P03",
+      "group": "Power",
+      "name": "EXA BA01/S Battery Array",
+      "kind": "battery",
+      "dim": [
+        89,
+        95,
+        7
+      ],
+      "mass": 125,
+      "qty": 1,
+      "color": "#bba16a",
+      "at": [
+        [
+          0,
+          0,
+          -16.75
+        ]
+      ],
+      "spec": {
+        "Capacity": "22.2 Wh (3.7 V × 6 Ah)",
+        "Nominal voltage": "3.7 V",
+        "Cell count": "4",
+        "Envelope": "89 × 95 × 7 mm; vendor listing",
+        "Mass basis": "125 g nominal, configuration dependent"
+      },
+      "source": "https://www.cubesat.market/ba01-battery-array",
+      "price": [
+        4400,
+        9425
+      ],
+      "priceSource": "https://www.cubesatshop.com/brand/exa/",
+      "priceNote": "BA0x family range; not exact BA01/S price",
+      "risk": "Battery voltage and ICEPS charging configuration must be confirmed. Harness and heater option not included."
+    },
+    {
+      "id": "P04",
+      "group": "Power",
+      "name": "ISISPACE 1U custom body-mounted solar panel",
+      "kind": "solar",
+      "dim": [
+        82.6,
+        1.2,
+        98
+      ],
+      "mass": 50,
+      "massNote": "Published typical 1U allocation; custom outline, thickness and two-cell layout are design targets, not a confirmed supplier drawing",
+      "qty": 4,
+      "color": "#174e87",
+      "at": [
+        [
+          0,
+          -49.2,
+          -3.75
+        ],
+        [
+          0,
+          49.2,
+          -3.75
+        ],
+        [
+          -49.2,
+          0,
+          -3.75
+        ],
+        [
+          49.2,
+          0,
+          -3.75
+        ]
+      ],
+      "rotations": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "external": true,
+      "peakW": 2.46,
+      "spec": {
+        "Reference peak power": "2 × 1.23 W/cell BOL = 2.46 W (derived)",
+        "Panel body": "82.6 × 98 mm custom outline (assumed); 1.2 mm thickness target at lower end of published typical 1.2–2.0 mm",
+        "Cells": "Two triple-junction GaAs cells (assumed arrangement)",
+        "Connector": "2 mm height published; separate keep-out required",
+        "Temperature": "−40 to +80 °C"
+      },
+      "source": "https://isispace.nl/product/small-satellite-solar-panels/",
+      "risk": "Custom outline and total as-installed thickness require supplier approval. Connectors, harness, standoffs and adhesive not included in nominal clearance model."
+    },
+    {
+      "id": "P06",
+      "group": "ADCS",
+      "name": "SERENUM VAC02 — RW25 configuration",
+      "kind": "adcs",
+      "dim": [
+        94,
+        94,
+        27
+      ],
+      "mass": 424.3,
+      "massNote": "Total package including external magnetometer, sensors and typical harness; central unit 414.4 g. Geometry represents central unit only.",
+      "qty": 1,
+      "color": "#b7a06d",
+      "at": [
+        [
+          0,
+          0,
+          28.25
+        ]
+      ],
+      "spec": {
+        "Central unit": "94 × 94 × 27 mm",
+        "Actuators": "3 reaction wheels; 3 magnetorquers",
+        "Sensors": "3 MEMS gyros; up to 6 sun sensors; internal/deployable magnetometers",
+        "Momentum per axis": "0.6 mN·m·s",
+        "Torque per axis": "0.2 mN·m",
+        "Magnetic moment": "X/Y 0.27; Z 0.217 A·m²",
+        "Power idle / nominal / peak": "0.375 / 0.960 / 1.400 W",
+        "Supply": "5 or 8 V depending on motor option",
+        "Sunlit APE": "1.0° (1σ)"
+      },
+      "source": "https://www.serenumspace.com/products/vac02-adcs",
+      "risk": "External sensor geometry and mounting TBD; no validated off-nadir pointing or rail compatibility."
+    },
+    {
+      "id": "P12",
+      "group": "Communications",
+      "name": "KAIROSPACE KSPA-U UHF patch antenna",
+      "kind": "antenna",
+      "dim": [
+        80,
+        100,
+        10
+      ],
+      "mass": 100,
+      "massNote": "Published <100 g; conservative 100 g allocation",
+      "qty": 1,
+      "color": "#b6bec4",
+      "at": [
+        [
+          0,
+          0,
+          51.25
+        ]
+      ],
+      "external": true,
+      "spec": {
+        "Envelope": "80 × 100 × 10 mm",
+        "Type": "Fixed, non-deployable UHF patch",
+        "Frequency": "434–437 MHz",
+        "Gain": "1.5 dBi at boresight, center frequency",
+        "Impedance": "50 Ω",
+        "RF power handling": "5 W",
+        "Connector": "SMA female",
+        "Polarization": "Linear"
+      },
+      "source": "https://www.kairo.space/products/kspa-u",
+      "risk": "100 mm width leaves zero nominal width margin; deployer tolerance, SMA routing, mounting and ICEPS RF interface not validated. Use old RF fixture only as an academic scenario."
+    },
+    {
+      "id": "P13",
+      "group": "Payload",
+      "name": "XCAM C3D",
+      "kind": "camera",
+      "dim": [
+        95,
+        91,
+        27
+      ],
+      "mass": 85,
+      "massNote": "Board plus one WFI camera; complete mounted envelope and optical head position require drawing",
+      "qty": 1,
+      "color": "#949fa9",
+      "at": [
+        [
+          0,
+          0,
+          -35.25
+        ]
+      ],
+      "spec": {
+        "Sensor": "1280 × 1024 CMOS, 8-bit raw",
+        "Pixel pitch": "5.3 µm",
+        "Lens": "9.6 mm F/3.0",
+        "Peak power": "0.845 W",
+        "Reference GSD": "360 m at 650 km",
+        "Interface": "I²C or SPI",
+        "Memory": "16 MB SDRAM / 8 MB Flash",
+        "Temperature": "−25 to +65 °C",
+        "Boresight": "−Z conceptual, verify supplier drawing"
+      },
+      "source": "https://xcamscientific.com/c3d-cubesat-camera",
+      "datasheet": "https://satcatalog.s3.amazonaws.com/components/776/SatCatalog_-_XCAM_-_C3D_CubeSat_Camera_-_Datasheet.pdf",
+      "risk": "Supplier board/camera mounted geometry and lens clearance not established; full 1U stack remains a candidate."
+    }
+  ],
+  "proposedFrameSolids": [
+    {
+      "key": "L rail X -1,-1",
+      "pos": [
+        -49.15,
+        -46.75,
+        0
+      ],
+      "size": [
+        1.7,
+        6.5,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail Y -1,-1",
+      "pos": [
+        -45.9,
+        -49.15,
+        0
+      ],
+      "size": [
+        4.8,
+        1.7,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail X -1,1",
+      "pos": [
+        -49.15,
+        46.75,
+        0
+      ],
+      "size": [
+        1.7,
+        6.5,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail Y -1,1",
+      "pos": [
+        -45.9,
+        49.15,
+        0
+      ],
+      "size": [
+        4.8,
+        1.7,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail X 1,-1",
+      "pos": [
+        49.15,
+        -46.75,
+        0
+      ],
+      "size": [
+        1.7,
+        6.5,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail Y 1,-1",
+      "pos": [
+        45.9,
+        -49.15,
+        0
+      ],
+      "size": [
+        4.8,
+        1.7,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail X 1,1",
+      "pos": [
+        49.15,
+        46.75,
+        0
+      ],
+      "size": [
+        1.7,
+        6.5,
+        113.5
+      ]
+    },
+    {
+      "key": "L rail Y 1,1",
+      "pos": [
+        45.9,
+        49.15,
+        0
+      ],
+      "size": [
+        4.8,
+        1.7,
+        113.5
+      ]
+    },
+    {
+      "key": "rim Y -52.25/-1",
+      "pos": [
+        0,
+        -44.65,
+        -52.25
+      ],
+      "size": [
+        96.6,
+        7.3,
+        2
+      ]
+    },
+    {
+      "key": "rim X -52.25/-1",
+      "pos": [
+        -44.65,
+        0,
+        -52.25
+      ],
+      "size": [
+        7.3,
+        82,
+        2
+      ]
+    },
+    {
+      "key": "rim Y -52.25/1",
+      "pos": [
+        0,
+        44.65,
+        -52.25
+      ],
+      "size": [
+        96.6,
+        7.3,
+        2
+      ]
+    },
+    {
+      "key": "rim X -52.25/1",
+      "pos": [
+        44.65,
+        0,
+        -52.25
+      ],
+      "size": [
+        7.3,
+        82,
+        2
+      ]
+    },
+    {
+      "key": "rim Y 44.25/-1",
+      "pos": [
+        0,
+        -44.65,
+        44.25
+      ],
+      "size": [
+        96.6,
+        7.3,
+        2
+      ]
+    },
+    {
+      "key": "rim X 44.25/-1",
+      "pos": [
+        -44.65,
+        0,
+        44.25
+      ],
+      "size": [
+        7.3,
+        82,
+        2
+      ]
+    },
+    {
+      "key": "rim Y 44.25/1",
+      "pos": [
+        0,
+        44.65,
+        44.25
+      ],
+      "size": [
+        96.6,
+        7.3,
+        2
+      ]
+    },
+    {
+      "key": "rim X 44.25/1",
+      "pos": [
+        44.65,
+        0,
+        44.25
+      ],
+      "size": [
+        7.3,
+        82,
+        2
+      ]
+    }
+  ],
+  "metrics": {
+    "minimumClearance": 0.29999999999999716,
+    "gaps": [
+      {
+        "a": "P02-1",
+        "b": "L rail X -1,-1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail Y -1,-1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail X -1,1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail Y -1,1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail X 1,-1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail Y 1,-1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail X 1,1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P02-1",
+        "b": "L rail Y 1,1",
+        "gap": 0.29999999999999716
+      },
+      {
+        "a": "P04-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-2",
+        "b": "rim Y -52.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-2",
+        "b": "rim Y 44.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim Y -52.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim X -52.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim Y -52.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim Y 44.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim X 44.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-3",
+        "b": "rim Y 44.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim Y -52.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim Y -52.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim X -52.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim Y 44.25/-1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim Y 44.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P04-4",
+        "b": "rim X 44.25/1",
+        "gap": 0.30000000000000426
+      },
+      {
+        "a": "P02-1",
+        "b": "P04-1",
+        "gap": 0.6000000000000014
+      },
+      {
+        "a": "P02-1",
+        "b": "P04-2",
+        "gap": 0.6000000000000014
+      },
+      {
+        "a": "P02-1",
+        "b": "P04-3",
+        "gap": 0.6000000000000014
+      },
+      {
+        "a": "P02-1",
+        "b": "P04-4",
+        "gap": 0.6000000000000014
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail Y -1,-1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail Y -1,1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail Y 1,-1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail Y 1,1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail X -1,-1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail X -1,1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail X 1,-1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail X 1,1",
+        "gap": 0.7999999999999972
+      },
+      {
+        "a": "P04-1",
+        "b": "P12-1",
+        "gap": 1
+      },
+      {
+        "a": "P04-2",
+        "b": "P12-1",
+        "gap": 1
+      },
+      {
+        "a": "P12-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 1
+      },
+      {
+        "a": "P12-1",
+        "b": "rim X 44.25/-1",
+        "gap": 1
+      },
+      {
+        "a": "P12-1",
+        "b": "rim Y 44.25/1",
+        "gap": 1
+      },
+      {
+        "a": "P12-1",
+        "b": "rim X 44.25/1",
+        "gap": 1
+      },
+      {
+        "a": "P03-1",
+        "b": "P04-1",
+        "gap": 1.1000000000000014
+      },
+      {
+        "a": "P03-1",
+        "b": "P04-2",
+        "gap": 1.1000000000000014
+      },
+      {
+        "a": "P04-3",
+        "b": "P13-1",
+        "gap": 1.1000000000000014
+      },
+      {
+        "a": "P04-4",
+        "b": "P13-1",
+        "gap": 1.1000000000000014
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail X -1,-1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail Y -1,-1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail X -1,1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail Y -1,1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail X 1,-1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail Y 1,-1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail X 1,1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P06-1",
+        "b": "L rail Y 1,1",
+        "gap": 1.2999999999999972
+      },
+      {
+        "a": "P02-1",
+        "b": "P03-1",
+        "gap": 1.5
+      },
+      {
+        "a": "P02-1",
+        "b": "P06-1",
+        "gap": 1.5
+      },
+      {
+        "a": "P03-1",
+        "b": "P13-1",
+        "gap": 1.5
+      },
+      {
+        "a": "P06-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 1.5
+      },
+      {
+        "a": "P06-1",
+        "b": "rim X 44.25/-1",
+        "gap": 1.5
+      },
+      {
+        "a": "P06-1",
+        "b": "rim Y 44.25/1",
+        "gap": 1.5
+      },
+      {
+        "a": "P06-1",
+        "b": "rim X 44.25/1",
+        "gap": 1.5
+      },
+      {
+        "a": "P04-1",
+        "b": "P06-1",
+        "gap": 1.6000000000000014
+      },
+      {
+        "a": "P04-2",
+        "b": "P06-1",
+        "gap": 1.6000000000000014
+      },
+      {
+        "a": "P04-3",
+        "b": "P06-1",
+        "gap": 1.6000000000000014
+      },
+      {
+        "a": "P04-4",
+        "b": "P06-1",
+        "gap": 1.6000000000000014
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail Y -1,-1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail Y 1,-1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail Y -1,1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail Y 1,1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail X -1,-1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail X -1,1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail X 1,-1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail X 1,1",
+        "gap": 2.200000000000003
+      },
+      {
+        "a": "P13-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 2.5
+      },
+      {
+        "a": "P13-1",
+        "b": "rim X -52.25/-1",
+        "gap": 2.5
+      },
+      {
+        "a": "P13-1",
+        "b": "rim Y -52.25/1",
+        "gap": 2.5
+      },
+      {
+        "a": "P13-1",
+        "b": "rim X -52.25/1",
+        "gap": 2.5
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail Y -1,-1",
+        "gap": 2.799999999999997
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail Y -1,1",
+        "gap": 2.799999999999997
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail Y 1,-1",
+        "gap": 2.799999999999997
+      },
+      {
+        "a": "P13-1",
+        "b": "L rail Y 1,1",
+        "gap": 2.799999999999997
+      },
+      {
+        "a": "P04-1",
+        "b": "P13-1",
+        "gap": 3.1000000000000014
+      },
+      {
+        "a": "P04-2",
+        "b": "P13-1",
+        "gap": 3.1000000000000014
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail Y -1,-1",
+        "gap": 3.5
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail Y -1,1",
+        "gap": 3.5
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail Y 1,-1",
+        "gap": 3.5
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail Y 1,1",
+        "gap": 3.5
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail X -1,-1",
+        "gap": 3.799999999999997
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail X -1,1",
+        "gap": 3.799999999999997
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail X 1,-1",
+        "gap": 3.799999999999997
+      },
+      {
+        "a": "P03-1",
+        "b": "L rail X 1,1",
+        "gap": 3.799999999999997
+      },
+      {
+        "a": "P03-1",
+        "b": "P04-3",
+        "gap": 4.100000000000001
+      },
+      {
+        "a": "P03-1",
+        "b": "P04-4",
+        "gap": 4.100000000000001
+      },
+      {
+        "a": "P06-1",
+        "b": "P12-1",
+        "gap": 4.5
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail X -1,-1",
+        "gap": 7
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail X 1,-1",
+        "gap": 7
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail X -1,1",
+        "gap": 7
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail X 1,1",
+        "gap": 7
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail Y -1,-1",
+        "gap": 7
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail Y -1,1",
+        "gap": 7
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail Y 1,-1",
+        "gap": 7
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail Y 1,1",
+        "gap": 7
+      },
+      {
+        "a": "P04-1",
+        "b": "P04-3",
+        "gap": 7.300000000000004
+      },
+      {
+        "a": "P04-1",
+        "b": "P04-4",
+        "gap": 7.300000000000004
+      },
+      {
+        "a": "P04-2",
+        "b": "P04-3",
+        "gap": 7.300000000000004
+      },
+      {
+        "a": "P04-2",
+        "b": "P04-4",
+        "gap": 7.300000000000004
+      },
+      {
+        "a": "P04-1",
+        "b": "rim X -52.25/-1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-1",
+        "b": "rim X -52.25/1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-1",
+        "b": "rim X 44.25/-1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-1",
+        "b": "rim X 44.25/1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "rim X -52.25/-1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "rim X -52.25/1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "rim X 44.25/-1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "rim X 44.25/1",
+        "gap": 7.600000000000001
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail X -1,-1",
+        "gap": 8.299999999999997
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail X -1,1",
+        "gap": 8.299999999999997
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail X 1,-1",
+        "gap": 8.299999999999997
+      },
+      {
+        "a": "P12-1",
+        "b": "L rail X 1,1",
+        "gap": 8.299999999999997
+      },
+      {
+        "a": "P04-3",
+        "b": "P12-1",
+        "gap": 8.600000000000001
+      },
+      {
+        "a": "P04-4",
+        "b": "P12-1",
+        "gap": 8.600000000000001
+      },
+      {
+        "a": "P02-1",
+        "b": "P13-1",
+        "gap": 10
+      },
+      {
+        "a": "P03-1",
+        "b": "P06-1",
+        "gap": 28
+      },
+      {
+        "a": "P02-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 30
+      },
+      {
+        "a": "P02-1",
+        "b": "rim X 44.25/-1",
+        "gap": 30
+      },
+      {
+        "a": "P02-1",
+        "b": "rim Y 44.25/1",
+        "gap": 30
+      },
+      {
+        "a": "P02-1",
+        "b": "rim X 44.25/1",
+        "gap": 30
+      },
+      {
+        "a": "P03-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 31
+      },
+      {
+        "a": "P03-1",
+        "b": "rim X -52.25/-1",
+        "gap": 31
+      },
+      {
+        "a": "P03-1",
+        "b": "rim Y -52.25/1",
+        "gap": 31
+      },
+      {
+        "a": "P03-1",
+        "b": "rim X -52.25/1",
+        "gap": 31
+      },
+      {
+        "a": "P02-1",
+        "b": "P12-1",
+        "gap": 33
+      },
+      {
+        "a": "P06-1",
+        "b": "P13-1",
+        "gap": 36.5
+      },
+      {
+        "a": "P02-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 39.5
+      },
+      {
+        "a": "P02-1",
+        "b": "rim X -52.25/-1",
+        "gap": 39.5
+      },
+      {
+        "a": "P02-1",
+        "b": "rim Y -52.25/1",
+        "gap": 39.5
+      },
+      {
+        "a": "P02-1",
+        "b": "rim X -52.25/1",
+        "gap": 39.5
+      },
+      {
+        "a": "P03-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 56.5
+      },
+      {
+        "a": "P03-1",
+        "b": "rim X 44.25/-1",
+        "gap": 56.5
+      },
+      {
+        "a": "P03-1",
+        "b": "rim Y 44.25/1",
+        "gap": 56.5
+      },
+      {
+        "a": "P03-1",
+        "b": "rim X 44.25/1",
+        "gap": 56.5
+      },
+      {
+        "a": "P03-1",
+        "b": "P12-1",
+        "gap": 59.5
+      },
+      {
+        "a": "P13-1",
+        "b": "rim Y 44.25/-1",
+        "gap": 65
+      },
+      {
+        "a": "P13-1",
+        "b": "rim X 44.25/-1",
+        "gap": 65
+      },
+      {
+        "a": "P13-1",
+        "b": "rim Y 44.25/1",
+        "gap": 65
+      },
+      {
+        "a": "P13-1",
+        "b": "rim X 44.25/1",
+        "gap": 65
+      },
+      {
+        "a": "P06-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 66
+      },
+      {
+        "a": "P06-1",
+        "b": "rim X -52.25/-1",
+        "gap": 66
+      },
+      {
+        "a": "P06-1",
+        "b": "rim Y -52.25/1",
+        "gap": 66
+      },
+      {
+        "a": "P06-1",
+        "b": "rim X -52.25/1",
+        "gap": 66
+      },
+      {
+        "a": "P12-1",
+        "b": "P13-1",
+        "gap": 68
+      },
+      {
+        "a": "P04-1",
+        "b": "rim Y -52.25/1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-1",
+        "b": "rim Y 44.25/1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-2",
+        "b": "rim Y -52.25/-1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-2",
+        "b": "rim Y 44.25/-1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-3",
+        "b": "rim X -52.25/1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-3",
+        "b": "rim X 44.25/1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-4",
+        "b": "rim X -52.25/-1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-4",
+        "b": "rim X 44.25/-1",
+        "gap": 89.6
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail Y 1,-1",
+        "gap": 92.1
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail Y 1,1",
+        "gap": 92.1
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail Y -1,-1",
+        "gap": 92.1
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail Y -1,1",
+        "gap": 92.1
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail X -1,1",
+        "gap": 92.10000000000001
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail X 1,1",
+        "gap": 92.10000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail X -1,-1",
+        "gap": 92.10000000000001
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail X 1,-1",
+        "gap": 92.10000000000001
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail Y -1,1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-1",
+        "b": "L rail Y 1,1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail Y -1,-1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-2",
+        "b": "L rail Y 1,-1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail X 1,-1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-3",
+        "b": "L rail X 1,1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail X -1,-1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-4",
+        "b": "L rail X -1,1",
+        "gap": 96.89999999999999
+      },
+      {
+        "a": "P04-1",
+        "b": "P04-2",
+        "gap": 97.2
+      },
+      {
+        "a": "P04-3",
+        "b": "P04-4",
+        "gap": 97.2
+      },
+      {
+        "a": "P12-1",
+        "b": "rim Y -52.25/-1",
+        "gap": 97.5
+      },
+      {
+        "a": "P12-1",
+        "b": "rim X -52.25/-1",
+        "gap": 97.5
+      },
+      {
+        "a": "P12-1",
+        "b": "rim Y -52.25/1",
+        "gap": 97.5
+      },
+      {
+        "a": "P12-1",
+        "b": "rim X -52.25/1",
+        "gap": 97.5
+      }
+    ],
+    "internalMargins": [
+      {
+        "id": "P02-1",
+        "margin": [
+          0.29999999999999716,
+          0.29999999999999716,
+          36.5
+        ]
+      },
+      {
+        "id": "P03-1",
+        "margin": [
+          3.799999999999997,
+          0.7999999999999972,
+          29.5
+        ]
+      },
+      {
+        "id": "P06-1",
+        "margin": [
+          1.2999999999999972,
+          1.2999999999999972,
+          8
+        ]
+      },
+      {
+        "id": "P13-1",
+        "margin": [
+          0.7999999999999972,
+          2.799999999999997,
+          1
+        ]
+      }
+    ],
+    "outsideCavity": [],
+    "totalMass": 1171.3,
+    "cost": [
+      24900,
+      75425
+    ],
+    "priced": 2,
+    "unpriced": 8,
+    "overlaps": [],
+    "structure": [],
+    "outside": [],
+    "volume": 0.761572,
+    "oneU": [],
+    "cg": [
+      0,
+      0,
+      9.687078459830957
+    ],
+    "inertia": [
+      [
+        0.002017873996015823,
+        0,
+        0
+      ],
+      [
+        0,
+        0.0019816439960158227,
+        0
+      ],
+      [
+        0,
+        0,
+        0.0020404221333333336
+      ]
+    ]
+  }
+}

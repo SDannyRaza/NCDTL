@@ -1,0 +1,189 @@
+{
+  "benchmark": {
+    "actual": {
+      "r": [
+        7022.4652926640665,
+        -1400.0829675535488,
+        0.03995155416986173
+      ],
+      "v": [
+        1.893841014512944,
+        6.405893759209846,
+        4.534807250354739
+      ]
+    },
+    "expected": {
+      "r": [
+        7022.46529266,
+        -1400.08296755,
+        0.03995155
+      ],
+      "v": [
+        1.893841015,
+        6.405893759,
+        4.53480725
+      ]
+    },
+    "positionErrorKm": 6.820357775556241e-9,
+    "velocityErrorKmS": 6.380431028693883e-10,
+    "source": "https://dirsig-gitlab.cis.rit.edu/dirsig_public/dirsig-sdk/-/blob/2.0.1/thirdparty/sgp4/tcppver.out"
+  },
+  "nominal": {
+    "minimumClearance": 0.29999999999999716,
+    "outsideCavity": [],
+    "totalMass": 1171.3,
+    "cost": [
+      24900,
+      75425
+    ],
+    "priced": 2,
+    "unpriced": 8,
+    "overlaps": [],
+    "structure": [],
+    "outside": [],
+    "volume": 0.761572,
+    "oneU": [],
+    "cg": [
+      0,
+      0,
+      9.687078459830957
+    ],
+    "inertia": [
+      [
+        0.002017873996015823,
+        0,
+        0
+      ],
+      [
+        0,
+        0.0019816439960158227,
+        0
+      ],
+      [
+        0,
+        0,
+        0.0020404221333333336
+      ]
+    ],
+    "externalEnvelopeMm": [
+      100,
+      100,
+      113.5
+    ],
+    "allocatedMassKg": 1.1713,
+    "remainingToCourseTargetG": 128.70000000000005,
+    "remainingWith130gReserveG": -1.2999999999999545
+  },
+  "orbit": {
+    "altitudeKm": 564.0075372161459,
+    "nadirGsdM": 311.3791611714139,
+    "tiltDeg": 28.81,
+    "fovXDeg": 38.92002487057218,
+    "fovCircularDeg": 31.56765819509456,
+    "boresight": {
+      "angleDeg": 28.81,
+      "incidenceDeg": 31.63598751154086,
+      "slantKm": 652.5329754147469,
+      "groundRangeKm": 314.5874907728789,
+      "radialGsdM": 423.1308132509294,
+      "orthogonalGsdM": 360.25258017689157
+    },
+    "edge": {
+      "angleDeg": 44.59382909754728,
+      "incidenceDeg": 49.832297544285375,
+      "slantKm": 829.4418924719794,
+      "groundRangeKm": 583.1436400275152,
+      "radialGsdM": 709.9253524080012,
+      "orthogonalGsdM": 457.92104480223867
+    },
+    "secular": {
+      "q": 15.000000000000004,
+      "period": 5759.999999999999,
+      "nodeDegPerDay": 0.9856473320990794,
+      "solarDriftDeg": -4.324148897070301e-15,
+      "closureDeg": -1.1368683772161603e-13
+    },
+    "gsdLimitM": 450
+  },
+  "power": {
+    "sunPowerMaxW": 3.4789653634378137,
+    "assumedBusLoadW": 5,
+    "assumedSunMin": 60,
+    "assumedPeriodMin": 96,
+    "assumedEfficiency": 0.9,
+    "optimisticBalanceWh": -4.868931172905968
+  },
+  "frameBytes": 1310720,
+  "diag30": {
+    "sampleCount": 1751,
+    "coveragePct": 29.18332381496288,
+    "observed": 511,
+    "unobserved": 1240,
+    "repeatObserved": 511,
+    "worstScoreS": 2592000,
+    "medianScoreS": 2592000,
+    "p95ScoreS": 2592000,
+    "worstPoint": {
+      "lon": 61.25,
+      "lat": 29.5,
+      "windows": 0,
+      "uncensoredStarts": 0,
+      "scoreS": 2592000,
+      "maxInternalS": null
+    },
+    "horizonS": 2592000,
+    "cadenceS": 30,
+    "propagationSamples": 86401,
+    "opportunitySamples": 360
+  },
+  "diag10": {
+    "sampleCount": 1751,
+    "coveragePct": 29.52598515134209,
+    "observed": 517,
+    "unobserved": 1234,
+    "repeatObserved": 517,
+    "worstScoreS": 2592000,
+    "medianScoreS": 2592000,
+    "p95ScoreS": 2592000,
+    "worstPoint": {
+      "lon": 61.25,
+      "lat": 29.5,
+      "windows": 0,
+      "uncensoredStarts": 0,
+      "scoreS": 2592000,
+      "maxInternalS": null
+    },
+    "horizonS": 2592000,
+    "cadenceS": 10,
+    "propagationSamples": 259201,
+    "opportunitySamples": 1050
+  },
+  "fine": {
+    "imaging": {
+      "count": 90,
+      "maxGap": 80650,
+      "minGap": 90,
+      "meanGap": 28217.415730337078,
+      "score": 80650,
+      "edgeStart": 17740,
+      "edgeEnd": 62910
+    },
+    "communication": {
+      "count": 60,
+      "maxGap": 47850,
+      "minGap": 38550,
+      "meanGap": 43278.813559322036,
+      "score": 47850,
+      "edgeStart": 17610,
+      "edgeEnd": 20940
+    },
+    "samples": 259201
+  },
+  "link": {
+    "messagesDelivered": 60,
+    "completeImagesDelivered": 9,
+    "imageBacklogBytes": 65906752,
+    "totalCapacityBytes": 12960000
+  },
+  "old40mFeasible": 0
+}

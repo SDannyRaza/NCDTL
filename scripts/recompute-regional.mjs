@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {optimizeRegional,regionalDefaults,validateRegional,secularResidual} from '../src/optimization.js';
+const root=new URL('../',import.meta.url); const write=(path,obj)=>fs.writeFileSync(new URL(path,root),JSON.stringify(obj,null,2)+'\n');
+const result=optimizeRegional(regionalDefaults,p=>{if(p.completed%25===1||p.completed===p.total)console.log(p.stage,p.completed,p.total)});
+const best=result.rows[0]; if(!best)throw Error('No eligible orbit');
+const convergence=validateRegional(best,regionalDefaults,10); const fine={imaging:convergence.imaging,communication:convergence.communication,samples:convergence.samples};
+result.secularResidual=secularResidual(best);result.model='SGP4 secular-rate matched repeat Sun-synchronous design';
+write('src/regional-reference.json',result);write('src/regional-convergence.json',fine);write('research-results/Optimization_Reference_Run.json',result);write('research-results/Cadence_Convergence_10s.json',fine);
+const csv=(name,arr)=>fs.writeFileSync(new URL('research-results/'+name,root),arr.map(r=>r.map(x=>x??'').join(',')).join('\n')+'\n');
+const keys=['rank','altitudeKm','inclinationDeg','R','D','tiltDeg','gsdM','scoreS','maxGapS','windows','cadenceS'];csv('All_Orbit_Tilt_Trials.csv',[keys,...result.allScores.map(r=>keys.map(k=>r[k]))]);
+const utc=t=>new Date(Date.parse(regionalDefaults.epoch+'Z')+1000*t).toISOString();const base=['aos_utc','los_utc','duration_s','partial_start','partial_end'];const event=e=>[utc(e.start),utc(e.end),e.end-e.start,+e.partialStart,+e.partialEnd];
+csv('Pakistan_Imaging_Events.csv',[base,...result.validation.images.map(event)]);csv('IST_Communication_Events.csv',[[...base,'peak_elevation_deg','minimum_range_km'],...result.validation.passes.map(e=>[...event(e),e.max,e.minRange])]);
+console.log(JSON.stringify({best,screened:result.screened,combinations:result.combinations,validation:{imaging:result.validation.imaging,communication:result.validation.communication},fine,residual:result.secularResidual},null,2));

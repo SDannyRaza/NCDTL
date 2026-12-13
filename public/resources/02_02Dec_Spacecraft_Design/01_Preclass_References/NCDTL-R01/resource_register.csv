@@ -1,0 +1,30 @@
+﻿resource_id,component_id,component,manufacturer,title,url,access,purpose,review_date
+C01-R01,C01,ISISPACE 1U Structure,ISISPACE,Structure listing,https://www.cubesatshop.com/product/1-unit-cubesat-structure/,Public listing,Product photos and structure reference; direct fetch timed out,2026-11-20
+C01-R02,C01,ISISPACE 1U Structure,ISISPACE,Structure family options,https://www.cubesatshop.com/wp-content/uploads/2021/04/ISIS-STS-OS-0001-Structure_Family_Option_Sheet-02_00.pdf,Manufacturer document via third party,Options and mechanical configuration,2026-11-20
+C01-R03,C01,ISISPACE 1U Structure,ISISPACE,Original D05 brochure,https://www.isispace.nl/wp-content/uploads/2019/08/ISIS-CubeSat-Structures-Brochure-v2R-web_compressed.pdf,Legacy link failed,Timed out; request current revision,2026-11-20
+C02-R01,C02,ICEPS2 Type A,ISISPACE,EPS product,https://www.isispace.nl/product/compact-electrical-power-system/,Public listing,Specifications and product photograph,2026-11-20
+C02-R02,C02,ICEPS2 Type A,ISISPACE,ICEPS2 issue 1.2 (26 Jul 2024),https://isispace.nl/wp-content/uploads/2025/01/ISIS-ICEPS2-DSH-0001-ICEPS2_Datasheet-01_02.pdf,Public PDF link,Electrical and mechanical specifications; redistribution restricted,2026-11-20
+C03-R01,C03,Integrated battery,ISISPACE,EPS product,https://www.isispace.nl/product/compact-electrical-power-system/,Public listing,Type A configuration,2026-11-20
+C03-R02,C03,Integrated battery,ISISPACE,ICEPS2 issue 1.2,https://isispace.nl/wp-content/uploads/2025/01/ISIS-ICEPS2-DSH-0001-ICEPS2_Datasheet-01_02.pdf,Public PDF link,Battery configuration; overview also states 28.2 Wh minimum,2026-11-20
+C04-R01,C04,1U body-mounted solar panels,ISISPACE,Solar panel product,https://www.isispace.nl/product/small-satellite-solar-panels/,Public listing,Panel specifications and photos,2026-11-20
+C05-R01,C05,iOBC,ISISPACE,iOBC distributor listing,https://www.cubesatshop.com/product/isis-on-board-computer/,Public listing,Search indexed; direct fetch timed out,2026-11-20
+C05-R02,C05,iOBC,ISISPACE,iOBC datasheet listing,https://satsearch.co/products/isis-isis-on-board-computer,Public listing,Datasheet download listed,2026-11-20
+C05-R03,C05,iOBC,ISISPACE,Legacy D05 brochure,https://www.isispace.nl/wp-content/uploads/2016/02/iOBC-Brochure-v2.pdf,Legacy link failed,404; request replacement,2026-11-20
+C06-R01,C06,CW0017 reaction wheel,CubeSpace,Manufacturer portfolio,https://www.cubespace.co.za/products/,Public listing,Reaction wheel family,2026-11-20
+C06-R02,C06,CW0017 reaction wheel,CubeSpace,CW0017 listing,https://satsearch.co/products/cubespace-gen2-cube-wheel-cw0017,Public listing,Model-specific datasheet listed,2026-11-20
+C06-R03,C06,CW0017 reaction wheel,CubeSpace,Gen2 actuator datasheet,https://satcatalog.s3.amazonaws.com/components/1400/SatCatalog_-_CubeSpace_-_Gen2_CubeWheel_CW0017_-_Datasheet.pdf?lastmod=20231220125805,Manufacturer document via third party,Model performance; confirm revision,2026-11-20
+C07-R01,C07,CR0002 magnetorquer,CubeSpace,Manufacturer portfolio,https://www.cubespace.co.za/products/,Public listing,Magnetorquer family,2026-11-20
+C07-R02,C07,CR0002 magnetorquer,CubeSpace,CR0002 listing,https://satsearch.co/products/cubespace-gen2-cubetorquer-cr0002,Public listing,Model-specific datasheet listed,2026-11-20
+C07-R03,C07,CR0002 magnetorquer,CubeSpace,Gen2 actuator datasheet,https://satcatalog.s3.amazonaws.com/components/1400/SatCatalog_-_CubeSpace_-_Gen2_CubeWheel_CW0017_-_Datasheet.pdf?lastmod=20231220125805,Manufacturer document via third party,Shared family table; verify CR0002 column,2026-11-20
+C08-R01,C08,Gen2 CubeADCS Core,CubeSpace,Manufacturer portfolio,https://www.cubespace.co.za/products/,Public listing,ADCS family,2026-11-20
+C08-R02,C08,Gen2 CubeADCS Core,CubeSpace,Gen2 CubeADCS catalogue,https://satcatalog.s3.amazonaws.com/components/1399/SatCatalog_-_CubeSpace_-_Gen2_CubeADCS_-_Datasheet.pdf?lastmod=20240926131520,Manufacturer document via third party,Configurations and sensors,2026-11-20
+C08-R03,C08,Gen2 CubeADCS Core,CubeSpace,Core listing,https://satsearch.co/products/cubespace-gen2-cubeadcs-core,Public listing,Datasheet request and ICD listing,2026-11-20
+C09-R01,C09,TRXVU,ISISPACE,TRXVU listing,https://www.cubesatshop.com/product/isis-uhf-downlink-vhf-uplink-full-duplex-transceiver/,Public listing,Search indexed; direct fetch timed out,2026-11-20
+C09-R02,C09,TRXVU,ISISPACE,NASA communications survey,https://www.nasa.gov/smallsat-institute/sst-soa/soa-communications/,Public listing,"Secondary cross-check, not controlled ICD",2026-11-20
+C09-R03,C09,TRXVU,ISISPACE,Legacy option sheet,https://www.isispace.nl/wp-content/uploads/2020/03/ISIS.TRXVU_.OS_.001_i2.2-ISIS-VHF-UHF-Transceiver-Option-Sheet-from-REVC.pdf,Legacy link failed,404; request replacement,2026-11-20
+C10-R01,C10,VHF/UHF antenna 1U–3U,ISISPACE,Antenna product,https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/,Public listing,Manufacturer specifications and photos,2026-11-20
+C10-R02,C10,VHF/UHF antenna 1U–3U,ISISPACE,Antenna listing,https://www.cubesatshop.com/product/isis-deployable-antenna-system-for-1u-3u-cubesats/,Public listing,Additional product resources,2026-11-20
+C10-R03,C10,VHF/UHF antenna 1U–3U,ISISPACE,NASA communications survey,https://www.nasa.gov/smallsat-institute/sst-soa/soa-communications/,Public listing,Secondary cross-check,2026-11-20
+C11-R01,C11,KissCAM V2.0,MVP Aerospace,KissCAM products,https://mvpaerospace.com/products/,Public listing,"V2 product photos, datasheet and 3D model link",2026-11-20
+C11-R02,C11,KissCAM V2.0,MVP Aerospace,V2 manual rev 1.3 May 2025,https://mvpaerospace.com/wp-content/uploads/2025/10/mvp_camera_datasheet_v2_r13.pdf,Public PDF link,"Mechanical drawing, optical and command specs",2026-11-20
+C11-R03,C11,KissCAM V2.0,MVP Aerospace,KissCAM 3D model,https://mvpaerospace.com/wp-content/uploads/2023/04/kisscam.zip,CAD link listed; archive not inspected,Manufacturer-linked ZIP; validate contents and reuse terms,2026-11-20

@@ -1,0 +1,663 @@
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import course from "./course-index.json";
+import "./styles.css";
+import "./workspace.css";
+import "./institutional.css";
+import "./ui-refinement.css";
+import "./pitch-design.css";
+import "./release-design.css";
+const Simulation = lazy(() => import("./Simulation.jsx"));
+const Optimization = lazy(() => import("./Optimization.jsx"));
+const Academic = lazy(() => import("./Academic.jsx"));
+const Glossary = lazy(() => import("./Academic.jsx").then(m=>({default:m.Glossary})));
+const Payload = lazy(() => import("./Academic.jsx").then(m=>({default:m.Payload})));
+const AcademicTooltips = lazy(() => import("./Academic.jsx").then(m=>({default:m.AcademicTooltips})));
+const Week2Budgets = lazy(() => import("./Week2Budgets.jsx"));
+const PremiumDesigner = lazy(() => import("./PremiumDesigner.jsx"));
+const Week2Assembly = lazy(() => import("./Week2Assembly.jsx"));
+const Readiness = lazy(() => import("./Readiness.jsx"));
+const Week2Orbit = lazy(() => import("./Week2Orbit.jsx"));
+import {defaultWeek2Configuration} from './week2-data.js';
+
+const weeks = course.weeks;
+const symbols = {
+  home: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.4" />
+      <rect x="14" y="3" width="7" height="7" rx="1.4" />
+      <rect x="3" y="14" width="7" height="7" rx="1.4" />
+      <rect x="14" y="14" width="7" height="7" rx="1.4" />
+    </>
+  ),
+  orbit: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(-42 12 12)" />
+      <circle cx="19" cy="5" r="2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  cube: (
+    <>
+      <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" />
+    </>
+  ),
+  bus: (
+    <>
+      <rect x="6" y="6" width="12" height="12" rx="2" />
+      <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+      <path d="m10 14 4-4" />
+    </>
+  ),
+  radio: (
+    <>
+      <circle cx="12" cy="12" r="2" />
+      <path d="M8 8a5.7 5.7 0 0 0 0 8m8-8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14m14-14a10 10 0 0 1 0 14M12 14v8" />
+    </>
+  ),
+  verify: (
+    <>
+      <path d="m12 2 8 3v7c0 5-5 8-8 10-3-2-8-5-8-10V5z" />
+      <path d="m8 12 3 3 5-6" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
+    </>
+  ),
+  arrow: (
+    <>
+      <path d="M4 12h16m-6-6 6 6-6 6" />
+    </>
+  ),
+  back: (
+    <>
+      <path d="M20 12H4m6 6-6-6 6-6" />
+    </>
+  ),
+  menu: (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </>
+  ),
+  close: (
+    <>
+      <path d="m5 5 14 14M19 5 5 19" />
+    </>
+  ),
+  check: (
+    <>
+      <path d="m4 12 5 5L20 6" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+    </>
+  ),
+  file: (
+    <>
+      <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h8" />
+    </>
+  ),
+  reset: (
+    <>
+      <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+    </>
+  ),
+  launch: (
+    <>
+      <path d="M7 17 17 7M9 7h8v8M13 3h8v8M3 13v8h8" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" />
+      <path d="M3 12h18" />
+    </>
+  ),
+};
+const glyphs = ["orbit", "cube", "bus", "radio", "verify"];
+const weekHeroImages = [
+  "orbit-dynamics",
+  "engineering-budgets",
+  "spacecraft-bus",
+  "payload-comms-obsw",
+  "integration-verification",
+ ];
+const landingHeroImage = "digital-twin";
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const widths = [480, 768, 1280];
+function Artwork({ name, sizes, priority = false, className }) {
+  return <img className={className} src={asset(`images/cards/${name}-768.webp`)}
+    srcSet={widths.map(w => `${asset(`images/cards/${name}-${w}.webp`)} ${w}w`).join(", ")}
+    sizes={sizes} alt="" aria-hidden="true" draggable="false"
+    loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />;
+}
+// Keep the full text and search index off the initial route. Cache successful requests
+// for the session, but allow retry after transient network failure.
+const resourceCache = new Map();
+function loadJSON(path) {
+  if (!resourceCache.has(path)) {
+    const pending = fetch(asset(path)).then(r => {
+      if (!r.ok) throw new Error(`Unable to load resource (${r.status})`);
+      return r.json();
+    }).catch(e => { resourceCache.delete(path); throw e; });
+    resourceCache.set(path, pending);
+  }
+  return resourceCache.get(path);
+}
+class SimulationBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: false }; }
+  static getDerivedStateFromError() { return { error: true }; }
+  render() { return this.state.error ? <div className="loading-panel" role="alert">Unable to load this workspace. <button onClick={() => location.reload()}>Reload page</button></div> : this.props.children; }
+}
+function Icon({ name, size = 22, ...props }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {symbols[name] || symbols.file}
+    </svg>
+  );
+}
+function route() {
+  const h = location.hash.slice(1).split("?")[0];
+  if (h === "workspace") return "home";
+  if (h === "task-01") return "week-1/orbital-simulation";
+  if (h === "week-1") return sourceFromHash() ? "week-1/lecture" : "week-1/orbital-simulation";
+  return [
+    "home",
+    "week-1/references",
+    "week-1/lecture",
+    "week-1/optimization",
+    "week-1/mathematics",
+    "week-1/payload",
+    "week-1/glossary",
+    "week-1/task",
+    "week-1/orbital-simulation",
+    "week-2/components",
+    "week-2/assembly",
+    "week-2/reference-budgets",
+    "week-2/reference-assembly",
+    "week-2/orbit",
+    "week-2/readiness",
+    "week-2/lecture",
+    "week-2/references",
+    "week-2/task",
+    "resources",
+    ...weeks.map((w) => `week-${w.number}`),
+  ].includes(h)
+    ? h
+    : "home";
+}
+function sourceFromHash() {
+  return new URLSearchParams(location.hash.split("?")[1] || "").get("source") || "";
+}
+function sourceLink(w, s) {
+  const folder=s.path.split("/")[1];
+  const base = !w ? "resources" : w.number > 2 ? `week-${w.number}` : `week-${w.number}/${folder === "01_Preclass_References" ? "references" : folder === "02_Task_At_Briefing" ? "task" : "lecture"}`;
+  return `#${base}?source=${encodeURIComponent(s.id)}`;
+}
+function loadProgress() {
+  try {
+    return [...new Set(JSON.parse(
+      localStorage.getItem("ncdtl-react-progress") || "[]",
+    ).filter((n) => weeks.some((w) => w.number === n)))];
+  } catch {
+    return [];
+  }
+}
+const resourceURL = (s) =>
+  `${import.meta.env.BASE_URL}resources/${s.path.split("/").map(encodeURIComponent).join("/")}`;
+function ModuleNavigation({tabs, selected, week}) {
+  const studio = tabs.filter(t => !t.folder && t.id !== "glossary" && t.id !== "payload");
+  const study = tabs.filter(t => !studio.includes(t));
+  const studyActive = study.some(t => t.id === selected.id);
+  return <nav className="module-tabs pitch-module-tabs" aria-label={`Week ${week} sections`}>
+    <div className="pitch-tab-strip">{studio.map(t => <a key={t.id} href={t.href} className={selected.id===t.id?"current":""} aria-current={selected.id===t.id?"page":undefined}><Icon name={t.icon||"file"} size={16}/><span>{t.label}</span></a>)}</div>
+    <label className={`pitch-study-select ${studyActive?"current":""}`}><Icon name="book" size={17}/><select aria-label="Study materials and assignment" value={studyActive?selected.id:""} onChange={e=>{const target=study.find(t=>t.id===e.target.value);if(target)location.hash=target.href.slice(1)}}><option value="" disabled>Study &amp; task</option>{study.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+  </nav>;
+}
+function App() {
+  const [view, setView] = useState(route),
+    [sourceId, setSourceId] = useState(sourceFromHash),
+    [done, setDone] = useState(loadProgress),
+    [drawer, setDrawer] = useState(false),
+    [search, setSearch] = useState(""),
+    [openSearch, setOpenSearch] = useState(false);
+  const [presentation,setPresentation]=useState(false);
+  const heading = useRef(null);
+  const presentationTrigger=useRef(null);
+  const searchTrigger = useRef(null);
+  const drawerTrigger = useRef(null);
+  const closeSearch = () => { setOpenSearch(false); searchTrigger.current?.focus(); };
+  const closeDrawer = () => { setDrawer(false); drawerTrigger.current?.focus(); };
+  const [moduleRoute, subsection] = view.split("/");
+  const active = Number(moduleRoute.split("-")[1]) || 0;
+  const interactive = ["week-1/orbital-simulation","week-1/optimization","week-2/components","week-2/assembly"].includes(view);
+  useEffect(()=>{setPresentation(false)},[view]);
+  useEffect(()=>{if(!presentation)return;const escape=e=>{if(e.key==="Escape"){setPresentation(false);requestAnimationFrame(()=>presentationTrigger.current?.focus())}};window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[presentation]);
+  const [optimizationStudy, setOptimizationStudy] = useState(null);
+  const [week2Selection, setWeek2Selection] = useState(null);
+  useEffect(() => setWeek2Selection(null), [optimizationStudy?.selected, optimizationStudy?.result?.inputs]);
+  const [week2Configuration,setWeek2Configuration] = useState(defaultWeek2Configuration);
+  const [premiumConfiguration,setPremiumConfiguration] = useState({});
+  const [simulationConfig, setSimulationConfig] = useState(null);
+  const [candidateNotice, setCandidateNotice] = useState("");
+  const applyCandidate = (values, notice) => {
+    setSimulationConfig(previous => ({...previous, ...values}));
+    setCandidateNotice(notice);
+    location.hash = "week-1/orbital-simulation";
+  };
+  const legacyOpticsNote = <div className="candidate-notice" role="note"><span>Within the default 400–800 km search range, the standard XCAM C3D lens cannot achieve 40 m ground sampling distance (GSD) at nadir. The study uses a provisional 450 m nadir GSD limit.</span> <a href="#week-2/components">Inspect 1U hardware</a></div>;
+  const weekOneTabs = [
+    { id: "orbital-simulation", label: "Orbital simulation", href: "#week-1/orbital-simulation", hint: "Explore your orbit", icon: "orbit" },
+    { id: "optimization", label: "Orbit optimization", href: "#week-1/optimization", hint: "Design & compare", icon: "bus" },
+    { id: "mathematics", label: "Orbital mathematics", href: "#week-1/mathematics", icon: "orbit" },
+    { id: "payload", label: "Payload specifications", href: "#week-1/payload", icon: "cube" },
+    { id: "glossary", label: "Glossary", href: "#week-1/glossary", icon: "book" },
+    { id: "lecture", label: "Lecture", href: "#week-1/lecture", folder: "03_Lecture_Study_Copy", icon: "book" },
+    { id: "references", label: "Reference materials", href: "#week-1/references", folder: "01_Preclass_References" },
+    { id: "task", label: "Task 01", href: "#week-1/task", folder: "02_Task_At_Briefing" },
+  ];
+  const selectedTab = weekOneTabs.find(t => t.id === (subsection || "lecture"));
+  const weekTwoTabs = [
+    {id:"components",label:"Spacecraft designer",href:"#week-2/components",icon:"cube"},
+    {id:"reference-budgets",label:"D05 reference budgets",href:"#week-2/reference-budgets",icon:"bus"},
+    {id:"reference-assembly",label:"1U reference assembly",href:"#week-2/reference-assembly",icon:"cube"},
+    {id:"orbit",label:"Orbit & IST evidence",href:"#week-2/orbit",icon:"orbit"},
+    {id:"readiness",label:"Engineering readiness",href:"#week-2/readiness",icon:"verify"},
+    {id:"lecture",label:"Lecture",href:"#week-2/lecture",folder:"03_Lecture_Study_Copy",icon:"book"},
+    {id:"references",label:"Reference materials",href:"#week-2/references",folder:"01_Preclass_References",icon:"book"},
+    {id:"task",label:"Task 02",href:"#week-2/task",folder:"02_Task_At_Briefing",icon:"file"},
+  ];
+  const weekTwoSelectedTab=weekTwoTabs.find(t=>t.id===(subsection==="assembly"?"components":subsection||"components"))||weekTwoTabs[0];
+  const week = weeks.find((w) => w.number === active);
+  const pct = Math.round((done.length / weeks.length) * 100);
+  useEffect(() => {
+    const fn = () => {
+      let r = route();
+      if (location.hash && r === "home" && location.hash.split("?")[0] !== "#home")
+        history.replaceState(null, "", "#home");
+      if (location.hash === "#task-01") history.replaceState(null, "", "#week-1/orbital-simulation");
+      if (location.hash.split("?")[0] === "#week-1") history.replaceState(null, "", `#${r}${location.hash.includes("?") ? "?" + location.hash.split("?")[1] : ""}`);
+      setView(r);
+      setSourceId(sourceFromHash());
+      setDrawer(false);
+      setOpenSearch(false);
+    };
+    window.addEventListener("hashchange", fn);
+    fn();
+    return () => window.removeEventListener("hashchange", fn);
+  }, []);
+  useEffect(() => {
+    document.title = `${view === "home" ? "NCGSA CubeSat Digital Twin Laboratory" : view === "resources" ? "Course resources" : week?.title || "Overview"} | NCDTL`;
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    if (sourceId) {
+      const item = document.getElementById(sourceId);
+      if (item) { item.open = true; item.scrollIntoView({block:"start"}); item.querySelector("summary")?.focus({preventScroll:true}); }
+    }
+  }, [view, sourceId]);
+  useEffect(() => {
+    try {
+      localStorage.setItem("ncdtl-react-progress", JSON.stringify(done));
+    } catch {}
+  }, [done]);
+  useEffect(() => {
+    const fn = (e) => {
+      if (e.key === "Escape") {
+        if (drawer) closeDrawer();
+        if (openSearch) closeSearch();
+      }
+    };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, [drawer, openSearch]);
+  const toggle = (n) =>
+    setDone((old) =>
+      old.includes(n) ? old.filter((v) => v !== n) : [...old, n],
+    );
+  const q = search.trim().toLowerCase();
+  const [searchIndex, setSearchIndex] = useState(null);
+  const [searchError, setSearchError] = useState(false);
+  const [searchRetry, setSearchRetry] = useState(0);
+  useEffect(() => {
+    if (!openSearch || !q || searchIndex) return;
+    let live = true;
+    setSearchError(false);
+    loadJSON("course-content/search-index.json").then(data => { if (live) setSearchIndex(data); }, () => { if (live) setSearchError(true); });
+    return () => { live = false; };
+  }, [openSearch, Boolean(q), searchIndex, searchRetry]);
+  const results = useMemo(() => {
+    if (!q || !searchIndex) return [];
+    const match = s => `${s.name} ${searchIndex[s.id] || ""}`.toLowerCase().includes(q);
+    return [{w:null,title:"Course resources",m:course.shared.filter(match)}, ...weeks.map(w=>({w,title:w.title,m:w.sources.filter(match)}))].filter(({title,m})=>title.toLowerCase().includes(q)||m.length);
+  }, [q, searchIndex]);
+  const resultCount = results.reduce((total,r)=>total+Math.max(1,r.m.length),0);
+
+
+  return (
+    <>
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <div className={`app-shell ${view === "home" ? "landing-shell" : "workspace-shell"} ${interactive?"live-workspace":""} ${presentation?"presentation-mode":""}`}>
+        <header className="topbar global-header">
+          <div className="header-inner">
+            <button ref={drawerTrigger} className="icon-button mobile-menu" aria-controls="course-rail" aria-expanded={drawer} aria-label="Toggle course navigation" onClick={() => setDrawer(!drawer)}><Icon name="menu" /></button>
+            <a className="brand" href="#home" aria-label="NCDTL home">
+              <span className="brand-mark"><Icon name="cube" size={27}/></span>
+              <span><b>NCDTL<span className="brand-dot">.</span></b><small>CUBESAT DIGITAL TWIN LABORATORY</small></span>
+            </a>
+            <nav className="header-nav" aria-label="Primary navigation">
+              <a href="#home" className={view === "home" ? "current" : ""} aria-current={view === "home" ? "page" : undefined}>Overview</a>
+              <a href="#resources" className={view === "resources" ? "current" : ""} aria-current={view === "resources" ? "page" : undefined}>Course resources</a>
+            </nav>
+            <div className="top-right">
+              <button ref={searchTrigger} className="search-btn" aria-controls="course-search" aria-label="Search course" onClick={() => setOpenSearch(!openSearch)} aria-expanded={openSearch}><Icon name="search" size={19}/><span>Search course</span></button>
+              {week && <span className="header-active-module" aria-label={`Active module ${week.code}`}>{week.code}</span>}
+              <div className="progress-pill" aria-label={`${done.length} of ${weeks.length} weeks complete`}><span className="header-progress-ring" style={{"--percent":`${pct}%`}} aria-hidden="true"/><span>{done.length}/{weeks.length}<span className="progress-word"> complete</span></span></div>
+            </div>
+          </div>
+        </header>
+        <aside id="course-rail" className={`sidebar ${drawer ? "open" : ""}`} aria-label="Course navigation">
+          <div className="rail-mobile-links">
+            <a className={`rail-item ${view === "home" ? "selected" : ""}`} href="#home" onClick={() => setDrawer(false)}><Icon name="home"/>Overview</a>
+            <a className={`rail-item ${view === "resources" ? "selected" : ""}`} href="#resources" onClick={() => setDrawer(false)}><Icon name="book"/>Course resources</a>
+          </div>
+          <div className="rail-label rail-spaced">COURSE MODULES</div>
+          {weeks.map((w, i) => (
+            <a
+              key={w.code}
+              href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`}
+              onClick={() => setDrawer(false)}
+              className={`rail-item week-rail ${active === w.number ? "selected" : ""}`}
+              aria-current={active === w.number ? "page" : undefined}
+            >
+              <span className="rail-icon">
+                <Icon name={glyphs[i]} size={20} />
+              </span>
+              <span>
+                <small>
+                  {w.code} {done.includes(w.number) ? " / COMPLETE" : ""}
+                </small>
+                {w.title}
+              </span>
+            </a>
+          ))}
+          <div className="rail-bottom">
+            <div className="progress-label">
+              <span>Course progress</span>
+              <b>{pct}%</b>
+            </div>
+            <progress value={done.length} max={weeks.length} />
+            <small>
+              {done.length} of {weeks.length} weeks complete
+            </small>
+            <button
+              className="reset"
+              onClick={() => {
+                if (confirm("Reset all course progress?")) setDone([]);
+              }}
+            >
+              <Icon name="reset" size={15} /> Reset progress
+            </button>
+            <div className="institution">NCGSA · IST Islamabad</div>
+          </div>
+        </aside>
+        {drawer && (
+          <button
+            className="drawer-scrim"
+            aria-label="Close navigation"
+            onClick={closeDrawer}
+          />
+        )}
+        <div className="main-shell">
+          {openSearch && (
+            <section id="course-search" className="search-panel" aria-label="Search course">
+              <div className="search-input">
+                <Icon name="search" />
+                <input
+                  autoFocus
+                  value={search}
+                  placeholder="Search titles and source content"
+                  aria-label="Search course"
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+                <button
+                  className="icon-button"
+                  aria-label="Close search"
+                  onClick={closeSearch}
+                >
+                  <Icon name="close" />
+                </button>
+              </div>
+              {q && !searchIndex ? (
+                <div className="loading-panel" role="status">{searchError ? <>Search index unavailable. <button onClick={() => setSearchRetry(n=>n+1)}>Retry</button></> : "Loading course search…"}</div>
+              ) : q ? (
+                <>
+                  <div className="kicker" role="status">{resultCount} RESULTS</div>
+                  {results.length ? (
+                    results.map(({ w, title, m }) => (
+                      <div className="search-group" key={w?.code || "shared"}>
+                        <a className="search-result search-group-title" href={w ? `#week-${w.number}` : "#resources"} onClick={() => setOpenSearch(false)}>
+                          <b>{w ? `${w.code} · ${title}` : title}</b>
+                        </a>
+                        {m.map(s => <a className="search-file" key={s.id} href={sourceLink(w,s)} onClick={() => setOpenSearch(false)}><Icon name="file" size={16}/><span>{s.name}</span><Icon name="arrow" size={15}/></a>)}
+                      </div>
+                    ))
+                  ) : (
+                    <p>No results for “{search}”.</p>
+                  )}
+                </>
+              ) : (
+                <p>Enter a word or phrase to search course content.</p>
+              )}
+            </section>
+          )}
+          <main id="main" tabIndex={-1} className="main-content">
+            {interactive&&<div className="release-presentbar"><span>NCDTL-1 <span className="release-present-label"> / Educational engineering model</span></span><button ref={presentationTrigger} className="release-present-button" aria-pressed={presentation} onClick={()=>{setPresentation(v=>!v);window.scrollTo(0,0)}}>{presentation?"Exit presentation · Esc":"Presentation view"}</button></div>}
+            {view === "home" ? (
+              <>
+                <section className="landing-hero" aria-labelledby="home-heading">
+                  <Artwork className="landing-hero-art" name={landingHeroImage} sizes="(max-width: 620px) 100vw, (max-width: 1424px) 65vw, 850px" priority />
+                  <div className="landing-copy">
+                    <div className="kicker"><span className="eyebrow-line"/>NCGSA · INSTITUTE OF SPACE TECHNOLOGY</div>
+                    <h1 id="home-heading" tabIndex={-1} ref={heading}>{course.title}</h1>
+                    <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
+                    <p className="philosophy">{course.philosophy}</p>
+                    <div className="pitch-hero-meta"><span><i/>Academic simulation platform</span><span>1U · Pakistan EO mission</span></div>
+                  </div>
+                </section>
+                <aside className="landing-capabilities" aria-label="Dashboard capabilities and validation">
+                  <p><strong>We can compare imaging orbits, evaluate a candidate 1U design, and estimate downlink capacity.</strong> The dashboard shows which assumptions still need validation.</p>
+                  <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={17}/></a>
+                </aside>
+                <section className="section landing-modules" aria-labelledby="course-sections-heading">
+                  <div className="section-heading">
+                    <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading">Engineering modules</h2></div>
+                    <span className="section-note">{weeks.length} modules · 2 interactive workspaces</span>
+                  </div>
+                  <div className="landing-card-grid">
+                    {weeks.map((w, i) => (
+                      <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
+                        <div className="landing-card-media">
+                          <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" />
+                          <div className="landing-card-overlay" />
+                          <div className="landing-card-meta"><span className="landing-badge">{w.code}</span><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
+                        </div>
+                        <div className="landing-card-body">
+                          <h3>{w.title}</h3>
+                          <div className="card-date">{w.date}</div>
+                          <div className="landing-card-footer">
+                            <span className={`module-status ${done.includes(w.number) || i < 2 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : i === 0 ? "Simulation available" : i===1 ? "Designer available" : "Course materials available"}</span>
+                            <span className="landing-card-cta" aria-hidden="true"><Icon name="arrow" size={19}/></span>
+                          </div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+                <figure className="institutional-quote"><span aria-hidden="true" className="quote-rule"/><blockquote>“Cosmos is illuminated where you stand”</blockquote><figcaption>— Buddhist Philosophy</figcaption></figure>
+              </>
+            ) : view === "resources" ? (
+              <>
+                <div className="page-heading">
+                  <div className="kicker">COURSE LIBRARY</div>
+                  <h1 ref={heading} tabIndex={-1}>
+                    Course resources
+                  </h1>
+                  <p>{course.title}</p>
+                </div>
+                <Sources sources={course.shared} defaultOpen={sourceId} />
+              </>
+            ) : week ? (
+              <>
+                <div className={`page-heading week-page-heading ${week.number <= 2 ? "lab-page-heading" : ""}`} data-week={week.number}>
+                  <div className="week-banner-visual"><Artwork className="week-page-art" name={weekHeroImages[week.number - 1]} sizes="(max-width: 960px) 100vw, (max-width: 1450px) 80vw, 1220px" priority /></div>
+                  <div className="kicker"><span className="eyebrow-line"/>{week.code}</div>
+                  <h1 ref={heading} tabIndex={-1}>
+                    {week.title}
+                  </h1>
+                  <p>{week.date}</p>
+                  <div className="hero-actions">
+                    {week.number > 2 && <span className="status">Study materials available</span>}
+                    <button
+                      className="secondary"
+                      onClick={() => toggle(week.number)}
+                      aria-pressed={done.includes(week.number)}
+                    >
+                      <Icon name="check" />
+                      {done.includes(week.number)
+                        ? "Completed — undo"
+                        : "Mark as complete"}
+                    </button>
+                  </div>
+                </div>
+                {week.number === 1 ? (
+                  <>
+                    <ModuleNavigation tabs={weekOneTabs} selected={selectedTab} week={1}/>
+                    {selectedTab.id === "orbital-simulation" ? (
+                      <section aria-label="Orbital simulation workspace" className="module-panel">
+                        {legacyOpticsNote}{candidateNotice && <div className="candidate-notice" role="status"><span>{candidateNotice}</span><button onClick={() => setCandidateNotice("")} aria-label="Dismiss candidate information">Dismiss</button></div>}
+                        <SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading orbital simulation…</div>}><Simulation initialConfig={simulationConfig} onConfigChange={setSimulationConfig} /></Suspense></SimulationBoundary>
+                      </section>
+                    ) : ["mathematics","payload","glossary"].includes(selectedTab.id) ? (
+                      <section className="module-panel">{selectedTab.id!=="glossary"&&legacyOpticsNote}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading academic material…</div>}><AcademicTooltips/>{selectedTab.id === "mathematics" ? <Academic configuration={simulationConfig} onInspect={values=>{setSimulationConfig(values);location.hash="week-1/orbital-simulation";}}/> : selectedTab.id === "payload" ? <Payload/> : <Glossary/>}</Suspense></SimulationBoundary></section>
+                    ) : selectedTab.id === "optimization" ? (
+                      <section className="module-panel" aria-label="Orbit optimization workspace">{legacyOpticsNote}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading orbit optimization…</div>}><Optimization onApply={applyCandidate} savedStudy={optimizationStudy} onSaveStudy={setOptimizationStudy}/></Suspense></SimulationBoundary></section>
+                    ) : (
+                      <Sources key={selectedTab.id} sources={week.sources.filter(s => s.path.split("/")[1] === selectedTab.folder)} defaultOpen={sourceId || (selectedTab.id === "task" ? week.sources.find(s => s.name.includes("SGP4_Orbit_Dashboard"))?.id : undefined)} />
+                    )}
+                  </>
+                ) : week.number===2 ? (
+                  <>
+                    <ModuleNavigation tabs={weekTwoTabs} selected={weekTwoSelectedTab} week={2}/>
+                    {["components","reference-budgets","reference-assembly","orbit","readiness"].includes(weekTwoSelectedTab.id) ? <section className="module-panel" aria-label="Spacecraft design workspace">{weekTwoSelectedTab.id==="orbit"&&legacyOpticsNote}{["reference-budgets","reference-assembly"].includes(weekTwoSelectedTab.id)&&<div className="candidate-notice">D05 teaching baseline. Find the current 1U component set in Spacecraft designer.</div>}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading spacecraft design…</div>}>{weekTwoSelectedTab.id==="readiness"?<Readiness configuration={premiumConfiguration} candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined}/>:weekTwoSelectedTab.id==="components"?<PremiumDesigner configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration}/>:weekTwoSelectedTab.id==="reference-budgets"?<Week2Budgets configuration={week2Configuration} onConfigurationChange={setWeek2Configuration}/>:weekTwoSelectedTab.id==="reference-assembly"?<Week2Assembly configuration={week2Configuration}/>:<Week2Orbit candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined} configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration} onApplyCandidate={async (orbit,study)=>{const {configFor}=await import('./optimization.js');setWeek2Selection({candidate:orbit,study});applyCandidate(configFor(orbit,study,30),'Task 02 candidate ranked by revisit at individual targets. Camera pointing and radio link parameters are provisional.')}}/>}</Suspense></SimulationBoundary></section>
+                    : <Sources key={weekTwoSelectedTab.id} sources={week.sources.filter(s=>s.path.split("/")[1]===weekTwoSelectedTab.folder)} defaultOpen={sourceId}/>
+                    }
+                  </>
+                ) : <Sources sources={week.sources} defaultOpen={sourceId} />}
+                <div className="page-nav">
+                  <a
+                    href={
+                      week.number === 1
+                        ? "#home"
+                        : `#week-${week.number - 1}`
+                    }
+                  >
+                    <Icon name="back" />
+                    {week.number === 1 ? "Overview" : "Previous week"}
+                  </a>
+                  {week.number < 5 && (
+                    <a href={`#week-${week.number + 1}`}>
+                      Next week
+                      <Icon name="arrow" />
+                    </a>
+                  )}
+                </div>
+              </>
+            ) : null}
+            <InstitutionalFooter />
+          </main>
+        </div>
+      </div>
+    </>
+  );
+}
+const affiliations = [
+  {name:"URAAN Pakistan",file:"uraan.webp",url:"https://www.pc.gov.pk/web/uraan"},
+  {name:"Ministry of Planning, Development & Special Initiatives",file:"planning.webp",url:"https://www.pc.gov.pk/"},
+  {name:"Higher Education Commission",file:"hec.webp",url:"https://www.hec.gov.pk/"},
+  {name:"National Center of GIS & Space Applications",file:"ncgsa.webp",url:"https://ncgsa.org.pk/"},
+  {name:"Institute of Space Technology",file:"ist.webp",url:"https://ist.edu.pk/"},
+  {name:"Space Education Research Lab",file:"serl.webp",url:"https://ncgsa.org.pk/space-awareness-program/"}
+];
+function InstitutionalFooter(){return <footer className="institutional-footer" aria-label="Institutional information"><div className="institutional-intro"><div><div className="kicker">SPACE EDUCATION RESEARCH LAB</div><h2>NCGSA CubeSat Digital Twin Laboratory</h2></div><a className="secondary" href="https://ncgsa.org.pk/space-awareness-program/" target="_blank" rel="noopener noreferrer">Explore SERL <Icon name="arrow" size={17}/></a></div><div className="institutional-affiliation"><h3>Institutional affiliations</h3><div className="institutional-logo-grid">{affiliations.map(a=><a key={a.file} href={a.url} target="_blank" rel="noopener noreferrer" title={a.name} aria-label={a.name+" (opens in new tab)"}><img src={asset("logos/institutional/"+a.file)} alt={a.name} loading="lazy" decoding="async"/></a>)}</div></div><div className="institutional-contact"><div><div className="kicker">CONTACT THE LABORATORY</div><h3>Space Education Research Lab</h3><p>National Center of GIS &amp; Space Applications<br/>Institute of Space Technology, Islamabad</p></div><div className="institutional-contact-links"><a href="https://ncgsa.org.pk/" target="_blank" rel="noopener noreferrer"><Icon name="globe"/>ncgsa.org.pk</a><a href="https://ncgsa.org.pk/space-awareness-program/" target="_blank" rel="noopener noreferrer"><Icon name="book"/>Space education &amp; outreach</a><a href="https://ist.edu.pk/" target="_blank" rel="noopener noreferrer"><Icon name="home"/>Institute of Space Technology</a><span><Icon name="orbit"/>Islamabad Expressway, Islamabad, Pakistan</span></div></div><div className="institutional-bottom"><span>NCDTL · Educational simulation</span><span>NCGSA / IST</span></div></footer>}
+function Sources({ sources, defaultOpen }) {
+  return (
+    <section className="section">
+      <div className="section-heading">
+        <div>
+          <div className="kicker">SOURCE MATERIAL</div>
+          <h2>Course Documents</h2>
+        </div>
+        <span className="section-note">{sources.length} original files</span>
+      </div>
+      <div className="source-list">
+        {sources.map(s => <SourceItem key={s.id} source={s} defaultOpen={s.id === defaultOpen} />)}
+      </div>
+    </section>
+  );
+}
+function SourceItem({ source: s, defaultOpen }) {
+  const ref = useRef(null);
+  const [expanded,setExpanded] = useState(defaultOpen);
+  const [html,setHtml] = useState(null);
+  const [failed,setFailed] = useState(false);
+  const [retry,setRetry] = useState(0);
+  useEffect(() => { if (defaultOpen && ref.current) { ref.current.open = true; setExpanded(true); } }, [defaultOpen]);
+  useEffect(() => {
+    if (!expanded || !s.hasContent || html !== null) return;
+    let live = true;
+    setFailed(false);
+    loadJSON(`course-content/${s.id}.json`).then(data => { if(live) setHtml(data.content); }, () => { if(live) setFailed(true); });
+    return () => {live=false;};
+  }, [expanded, html, retry, s.id, s.hasContent]);
+  return <details id={s.id} ref={ref} className="source-item" onToggle={e=>setExpanded(e.currentTarget.open)}>
+    <summary><Icon name="file"/><span>{s.name}</span><small>{s.ext.slice(1).toUpperCase()}</small></summary>
+    {expanded && <div className="source-inner">
+      <a className="secondary" href={resourceURL(s)} download={s.name}><Icon name="download" size={18}/> {s.recoveryStatus ? "Download recovered text" : "Download original"}</a>
+      {s.ext === ".pdf" && <p><a href={resourceURL(s)} target="_blank" rel="noreferrer">Open original PDF study copy</a></p>}
+      {s.ext === ".png" && <img src={resourceURL(s)} alt={s.name} loading="lazy" decoding="async"/>}
+      {s.hasContent && (html !== null ? <div className="source-content" dangerouslySetInnerHTML={{__html:html}}/> : <div className="loading-panel" role="status">{failed ? <>Unable to load document preview. <button onClick={()=>setRetry(n=>n+1)}>Retry</button></> : "Loading document…"}</div>)}
+    </div>}
+  </details>;
+}
+createRoot(document.getElementById("root")).render(<App />);

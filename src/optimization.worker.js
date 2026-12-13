@@ -1,0 +1,2 @@
+import {optimizeRegional,validateRegional} from './optimization.js';
+self.onmessage=({data})=>{try{if(data.type==='validate'){self.postMessage({type:'validation',validation:validateRegional(data.row,data.p,30)});return;}const result=optimizeRegional(data.p,progress=>self.postMessage({type:'progress',progress}));self.postMessage({type:'result',result});}catch(e){self.postMessage({type:'error',message:e.message});}};
