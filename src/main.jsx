@@ -145,15 +145,16 @@ function Artwork({ name, sizes, priority = false, className }) {
 }
 
 function LandingHero({ heading }) {
-  const [paused, setPaused] = useState(false);
   function openModules() {
     const target = document.getElementById("course-sections-heading");
     target?.focus({preventScroll: true});
     target?.scrollIntoView({block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
   return (
-    <section className="landing-hero" data-motion={paused ? "paused" : "playing"} aria-labelledby="home-heading">
-      <Artwork className="landing-hero-art" name={landingHeroImage} sizes="(max-width: 620px) 100vw, (max-width: 1450px) 85vw, 1280px" priority />
+    <section className="landing-hero" aria-labelledby="home-heading">
+      <div className="landing-hero-visual">
+        <Artwork className="landing-hero-art" name={landingHeroImage} sizes="(max-width: 820px) 100vw, (max-width: 1650px) 76vw, 1280px" priority />
+      </div>
       <div className="landing-hero-light" aria-hidden="true" />
       <div className="landing-copy">
         <div className="kicker"><span className="eyebrow-line"/>NCGSA · Institute of Space Technology</div>
@@ -165,10 +166,6 @@ function LandingHero({ heading }) {
           <a href="#week-1/orbital-simulation">Open orbital simulator <Icon name="orbit" size={19}/></a>
         </div>
       </div>
-      <button className="hero-motion-control" type="button" onClick={() => setPaused(value => !value)}>
-        <span aria-hidden="true" className={paused ? "motion-play" : "motion-pause"}/>
-        {paused ? "Play animation" : "Pause animation"}
-      </button>
     </section>
   );
 }
@@ -266,6 +263,14 @@ function ModuleNavigation({tabs, selected, week}) {
     <label className={`pitch-study-select ${studyActive?"current":""}`}><Icon name="book" size={17}/><select aria-label="Study materials and assignment" value={studyActive?selected.id:""} onChange={e=>{const target=study.find(t=>t.id===e.target.value);if(target)location.hash=target.href.slice(1)}}><option value="" disabled>Study &amp; task</option>{study.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
   </nav>;
 }
+const presentationViews = [
+  ["week-1/optimization", "Orbit optimization"],
+  ["week-1/orbital-simulation", "Orbital simulation"],
+  ["week-2/components", "Spacecraft designer"],
+  ["week-2/orbit", "Orbit & IST evidence"],
+  ["week-2/readiness", "Engineering readiness"],
+];
+
 function App() {
   const [view, setView] = useState(route),
     [sourceId, setSourceId] = useState(sourceFromHash),
@@ -276,15 +281,29 @@ function App() {
   const [presentation,setPresentation]=useState(false);
   const heading = useRef(null);
   const presentationTrigger=useRef(null);
+  const presentationSelect=useRef(null);
   const searchTrigger = useRef(null);
   const drawerTrigger = useRef(null);
   const closeSearch = () => { setOpenSearch(false); searchTrigger.current?.focus(); };
   const closeDrawer = () => { setDrawer(false); drawerTrigger.current?.focus(); };
   const [moduleRoute, subsection] = view.split("/");
   const active = Number(moduleRoute.split("-")[1]) || 0;
-  const interactive = ["week-1/orbital-simulation","week-1/optimization","week-2/components","week-2/assembly"].includes(view);
-  useEffect(()=>{setPresentation(false)},[view]);
-  useEffect(()=>{if(!presentation)return;const escape=e=>{if(e.key==="Escape"){setPresentation(false);requestAnimationFrame(()=>presentationTrigger.current?.focus())}};window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[presentation]);
+  const presentationView = view === "week-2" || view === "week-2/assembly" ? "week-2/components" : view;
+  const canPresent = presentationViews.some(([route]) => route === presentationView);
+  const isPresenting = presentation && canPresent;
+  useEffect(() => {
+    if (!canPresent) setPresentation(false);
+  }, [canPresent]);
+  useEffect(() => {
+    if (!isPresenting) return;
+    const exitOnEscape = (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setPresentation(false);
+      requestAnimationFrame(() => presentationTrigger.current?.focus());
+    };
+    window.addEventListener("keydown", exitOnEscape);
+    return () => window.removeEventListener("keydown", exitOnEscape);
+  }, [isPresenting]);
   const [optimizationStudy, setOptimizationStudy] = useState(null);
   const [week2Selection, setWeek2Selection] = useState(null);
   useEffect(() => setWeek2Selection(null), [optimizationStudy?.selected, optimizationStudy?.result?.inputs]);
@@ -340,7 +359,8 @@ function App() {
   }, []);
   useEffect(() => {
     document.title = `${view === "home" ? "NCGSA CubeSat Digital Twin Laboratory" : view === "resources" ? "Course resources" : week?.title || "Overview"} | NCDTL`;
-    heading.current?.focus({ preventScroll: true });
+    const target = presentationSelect.current ?? heading.current;
+    target?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     if (sourceId) {
       const item = document.getElementById(sourceId);
@@ -397,7 +417,7 @@ function App() {
       >
         Skip to content
       </a>
-      <div className={`app-shell ${view === "home" ? "landing-shell" : "workspace-shell"} ${interactive?"live-workspace":""} ${presentation?"presentation-mode":""}`}>
+      <div className={`app-shell ${view === "home" ? "landing-shell" : "workspace-shell"} ${canPresent ? "live-workspace" : ""} ${isPresenting ? "presentation-mode" : ""}`}>
         <header className="topbar global-header">
           <div className="header-inner">
             <button ref={drawerTrigger} className="icon-button mobile-menu" aria-controls="course-rail" aria-expanded={drawer} aria-label="Toggle course navigation" onClick={() => setDrawer(!drawer)}><Icon name="menu" /></button>
@@ -512,7 +532,24 @@ function App() {
             </section>
           )}
           <main id="main" tabIndex={-1} className="main-content">
-            {interactive&&<div className="release-presentbar"><span>NCDTL-1 <span className="release-present-label"> / Educational engineering model</span></span><button ref={presentationTrigger} className="release-present-button" aria-pressed={presentation} onClick={()=>{setPresentation(v=>!v);window.scrollTo(0,0)}}>{presentation?"Exit presentation · Esc":"Presentation view"}</button></div>}
+            {canPresent && (
+              <div className="release-presentbar">
+                <span>NCDTL-1 <span className="release-present-label">/ Educational engineering model</span></span>
+                {isPresenting && (
+                  <select ref={presentationSelect} className="release-present-select" aria-label="Presentation workspace" value={presentationView} onChange={event => { location.hash = event.target.value; }}>
+                    {presentationViews.map(([route, label]) => <option key={route} value={route}>{label}</option>)}
+                  </select>
+                )}
+                <button
+                  ref={presentationTrigger}
+                  className="release-present-button"
+                  aria-pressed={isPresenting}
+                  onClick={() => { setPresentation(value => !value); window.scrollTo(0, 0); }}
+                >
+                  {isPresenting ? "Exit presentation" : "Presentation view"}
+                </button>
+              </div>
+            )}
             {view === "home" ? (
               <>
                 <LandingHero heading={heading} />
@@ -634,18 +671,24 @@ function App() {
   );
 }
 const affiliations = [
-  {name:"URAAN Pakistan",file:"uraan.webp",url:"https://www.pc.gov.pk/web/uraan"},
-  {name:"Ministry of Planning, Development & Special Initiatives",file:"planning.webp",url:"https://www.pc.gov.pk/"},
-  {name:"Higher Education Commission",file:"hec.webp",url:"https://www.hec.gov.pk/"},
-  {name:"National Center of GIS & Space Applications",file:"ncgsa.webp",url:"https://ncgsa.org.pk/"},
-  {name:"Institute of Space Technology",file:"ist.webp",url:"https://ist.edu.pk/"},
-  {name:"Space Education Research Lab",file:"serl.webp",url:"https://ncgsa.org.pk/space-awareness-program/"}
+  {name:"Ministry of Planning, Development & Special Initiatives",label:"Planning Ministry",file:"planning.webp",url:"https://www.pc.gov.pk/"},
+  {name:"URAAN Pakistan",label:"URAAN Pakistan",file:"uraan.webp",url:"https://www.pc.gov.pk/web/uraan"},
+  {name:"National Center of GIS & Space Applications",label:"NCGSA",file:"ncgsa.webp",url:"https://ncgsa.org.pk/"},
+  {name:"Higher Education Commission",label:"HEC",file:"hec.webp",url:"https://www.hec.gov.pk/"},
+  {name:"Institute of Space Technology",label:"IST",file:"ist.webp",url:"https://ist.edu.pk/"},
+  {name:"Space Education Research Lab",label:"SERL",file:"serl.webp",url:"https://ncgsa.org.pk/space-awareness-program/"}
 ];
 const footerReflections = {
   home: ["Cosmos is illuminated where you stand", "Opening reflection"],
   resources: ["A traceable source makes a result easier to verify.", "NCDTL · Course resources"],
-  1: ["Start with what the mission must observe. Then choose the orbit that makes it possible.", "NCDTL · Mission design"],
-  2: ["Every design choice has a cost in mass, energy, volume, or time.", "NCDTL · Engineering budgets"],
+  1: ["We need to look deeply to see that we are the Earth.", "Thích Nhất Hạnh", {
+    title: "Love Letter to the Earth",
+    url: "https://plumvillage.org/wp-content/uploads/2015/11/Touching-the-Earth-to-Mother-Earth-10-texts.pdf#page=1",
+  }],
+  2: ["To be is to inter-be.", "Thích Nhất Hạnh", {
+    title: "The Other Shore, p. 28",
+    url: "https://plumvillage.org/about/thich-nhat-hanh/biography/thich-nhat-hanh-full-biography#:~:text=To%20be%20is%20to%20inter%2Dbe",
+  }],
   3: ["A subsystem model earns its value when it explains how the spacecraft responds.", "NCDTL · Subsystem modelling"],
   4: ["An observation serves the mission when its data can be recovered and understood.", "NCDTL · Payload and communication"],
   5: ["Verification turns design intent into evidence.", "NCDTL · Integration and verification"],
@@ -654,14 +697,11 @@ const footerReflections = {
 const footerLinks = [
   ["Overview", "#home"],
   ["Course resources", "#resources"],
-  ["Orbital simulation", "#week-1/orbital-simulation"],
-  ["Spacecraft designer", "#week-2/components"],
   ["Engineering readiness", "#week-2/readiness"],
 ];
 
 function InstitutionalFooter({ week, view }) {
-  const [quotation, credit] = footerReflections[week?.number ?? view] ?? footerReflections.home;
-  const serl = affiliations[affiliations.length - 1];
+  const [quotation, credit, source] = footerReflections[week?.number ?? view] ?? footerReflections.home;
   function returnToTop() {
     document.getElementById("main")?.focus({preventScroll: true});
     window.scrollTo({top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -669,45 +709,49 @@ function InstitutionalFooter({ week, view }) {
   return (
     <footer className="institutional-footer" role="contentinfo" aria-label="Institutional information">
       <figure className="footer-reflection">
-        <span className="footer-quote-mark" aria-hidden="true">“</span>
-        <blockquote>“{quotation}”</blockquote>
-        <figcaption>{credit}</figcaption>
+        <blockquote cite={source?.url}>“{quotation}”</blockquote>
+        <figcaption>
+          {credit}{source && <> · <cite><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></cite></>}
+        </figcaption>
       </figure>
       <div className="footer-body">
         <div className="footer-columns">
-          <div className="footer-identity">
-            <span className="footer-lab-mark" aria-hidden="true"><Icon name="cube" size={25}/></span>
-            <h2>NCGSA CubeSat Digital Twin Laboratory</h2>
-            <p>Space Education Research Lab<br/>National Center of GIS &amp; Space Applications</p>
-          </div>
-          <nav className="footer-navigation" aria-label="Footer course navigation">
-            <h3>Explore NCDTL</h3>
-            <ul>{footerLinks.map(([label, href]) => <li key={href}><a href={href} aria-current={href === '#' + view ? 'page' : undefined}>{label}</a></li>)}</ul>
-          </nav>
-          <div className="footer-contact">
-            <h3>Laboratory and institute</h3>
-            <address>Institute of Space Technology<br/>Islamabad Expressway, Islamabad, Pakistan</address>
-            <div className="footer-external-links">
-              <a href={serl.url} target="_blank" rel="noopener noreferrer">Explore SERL <Icon name="arrow" size={15}/></a>
-              <a href="https://ncgsa.org.pk/" target="_blank" rel="noopener noreferrer">NCGSA</a>
-              <a href="https://ist.edu.pk/" target="_blank" rel="noopener noreferrer">IST</a>
+          <section className="footer-contact" aria-labelledby="footer-contact-heading">
+            <h3 id="footer-contact-heading">Contact information</h3>
+            <p className="footer-lab-name">Space Education Research Lab</p>
+            <address>Institute of Space Technology<br/>1, Islamabad Highway<br/>Islamabad 44000, Pakistan</address>
+            <div className="footer-contact-links">
+              <span>NCGSA Secretariat</span>
+              <a href="tel:+92519675799">+92 51 967 5799</a>
+              <a href="mailto:info@ncgsa.org.pk">info@ncgsa.org.pk</a>
             </div>
-          </div>
+          </section>
+          <section className="footer-social" aria-labelledby="footer-social-heading">
+            <h3 id="footer-social-heading">Get social</h3>
+            <ul className="footer-social-links">
+              <li><a href="https://pk.linkedin.com/company/serl-ncgsa" target="_blank" rel="noopener noreferrer"><span className="footer-social-icon" aria-hidden="true">in</span>LinkedIn</a></li>
+              <li><a href="https://www.youtube.com/@serl_ncgsa" target="_blank" rel="noopener noreferrer"><span className="footer-social-icon" aria-hidden="true"><i className="footer-video-icon" /></span>YouTube</a></li>
+            </ul>
+          </section>
+          <section className="footer-affiliations" aria-labelledby="footer-affiliations-heading">
+            <h3 id="footer-affiliations-heading">Affiliations</h3>
+            <ul className="institutional-logo-grid">
+              {affiliations.map(a => (
+                <li key={a.file}>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer" title={a.name} aria-label={a.name + " (opens in new tab)"}>
+                    <img src={asset("logos/institutional/" + a.file)} alt="" loading="lazy" decoding="async"/>
+                    <span>{a.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-        <section className="footer-affiliations" aria-labelledby="footer-affiliations-heading">
-          <h3 id="footer-affiliations-heading">Institutional affiliations</h3>
-          <ul className="institutional-logo-grid">
-            {affiliations.map(a => (
-              <li key={a.file}>
-                <a href={a.url} target="_blank" rel="noopener noreferrer" title={a.name} aria-label={a.name + " (opens in new tab)"}>
-                  <img src={asset("logos/institutional/" + a.file)} alt={a.name} loading="lazy" decoding="async"/>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
         <div className="footer-bottom">
           <span>NCDTL · Educational simulation</span>
+          <nav className="footer-navigation" aria-label="Footer course navigation">
+            <ul>{footerLinks.map(([label, href]) => <li key={href}><a href={href} aria-current={href === '#' + view ? 'page' : undefined}>{label}</a></li>)}</ul>
+          </nav>
           <button type="button" onClick={returnToTop}>Back to top <Icon className="footer-up-arrow" name="arrow" size={16}/></button>
         </div>
       </div>

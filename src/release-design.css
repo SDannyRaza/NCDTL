@@ -34,3 +34,32 @@
 /* Presentation route includes constraints, but hides repeated explanatory chrome. */
 .app-shell.presentation-mode .academic-sim-note{display:none}.app-shell.presentation-mode .sim .sim-context{margin:0 0 6px;padding-bottom:5px}.app-shell.presentation-mode .sim .sim-context p{display:none}
 @media(min-width:961px){.app-shell.live-workspace .main-content .pd .pd-heading .secondary{min-height:28px;padding:4px 8px}.app-shell.live-workspace .main-content .pd .pd-heading .kicker{line-height:1.3}.app-shell.live-workspace .release-presentbar{padding-bottom:3px}.app-shell.live-workspace .release-present-button{min-height:28px;padding:3px 8px}}
+
+.app-shell.presentation-mode .release-presentbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px) auto;
+  gap: 10px;
+  min-height: 57px;
+  padding: 7px 0;
+  border-bottom: 1px solid #263e50;
+  box-shadow: 0 5px 14px #090f1888;
+}
+
+.main-content .release-present-select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #486879;
+  border-radius: 6px;
+  background: #142838;
+  color: #e3f3fd;
+  font-size: 13px;
+}
+
+.presentation-mode .main-content .release-present-button { min-height: 40px; padding: 6px 10px; }
+
+@media (max-width: 540px) {
+  .app-shell.presentation-mode .release-presentbar { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .presentation-mode .release-presentbar > span { grid-column: 1 / -1; line-height: 1.25; }
+  .presentation-mode .main-content .release-present-select { font-size: 12px; }
+}
