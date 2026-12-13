@@ -7,6 +7,7 @@ import "./institutional.css";
 import "./ui-refinement.css";
 import "./pitch-design.css";
 import "./release-design.css";
+import "./home-and-footer.css";
 const Simulation = lazy(() => import("./Simulation.jsx"));
 const Optimization = lazy(() => import("./Optimization.jsx"));
 const Academic = lazy(() => import("./Academic.jsx"));
@@ -141,6 +142,35 @@ function Artwork({ name, sizes, priority = false, className }) {
     srcSet={widths.map(w => `${asset(`images/cards/${name}-${w}.webp`)} ${w}w`).join(", ")}
     sizes={sizes} alt="" aria-hidden="true" draggable="false"
     loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />;
+}
+
+function LandingHero({ heading }) {
+  const [paused, setPaused] = useState(false);
+  function openModules() {
+    const target = document.getElementById("course-sections-heading");
+    target?.focus({preventScroll: true});
+    target?.scrollIntoView({block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+  return (
+    <section className="landing-hero" data-motion={paused ? "paused" : "playing"} aria-labelledby="home-heading">
+      <Artwork className="landing-hero-art" name={landingHeroImage} sizes="(max-width: 620px) 100vw, (max-width: 1450px) 85vw, 1280px" priority />
+      <div className="landing-hero-light" aria-hidden="true" />
+      <div className="landing-copy">
+        <div className="kicker"><span className="eyebrow-line"/>NCGSA · Institute of Space Technology</div>
+        <h1 id="home-heading" tabIndex={-1} ref={heading}>{course.title}</h1>
+        <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
+        <p className="philosophy">{course.philosophy}</p>
+        <div className="landing-hero-actions">
+          <button type="button" onClick={openModules}>Explore the modules <Icon name="arrow" size={18}/></button>
+          <a href="#week-1/orbital-simulation">Open orbital simulator <Icon name="orbit" size={19}/></a>
+        </div>
+      </div>
+      <button className="hero-motion-control" type="button" onClick={() => setPaused(value => !value)}>
+        <span aria-hidden="true" className={paused ? "motion-play" : "motion-pause"}/>
+        {paused ? "Play animation" : "Pause animation"}
+      </button>
+    </section>
+  );
 }
 // Keep the full text and search index off the initial route. Cache successful requests
 // for the session, but allow retry after transient network failure.
@@ -485,46 +515,38 @@ function App() {
             {interactive&&<div className="release-presentbar"><span>NCDTL-1 <span className="release-present-label"> / Educational engineering model</span></span><button ref={presentationTrigger} className="release-present-button" aria-pressed={presentation} onClick={()=>{setPresentation(v=>!v);window.scrollTo(0,0)}}>{presentation?"Exit presentation · Esc":"Presentation view"}</button></div>}
             {view === "home" ? (
               <>
-                <section className="landing-hero" aria-labelledby="home-heading">
-                  <Artwork className="landing-hero-art" name={landingHeroImage} sizes="(max-width: 620px) 100vw, (max-width: 1424px) 65vw, 850px" priority />
-                  <div className="landing-copy">
-                    <div className="kicker"><span className="eyebrow-line"/>NCGSA · INSTITUTE OF SPACE TECHNOLOGY</div>
-                    <h1 id="home-heading" tabIndex={-1} ref={heading}>{course.title}</h1>
-                    <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
-                    <p className="philosophy">{course.philosophy}</p>
-                    <div className="pitch-hero-meta"><span><i/>Academic simulation platform</span><span>1U · Pakistan EO mission</span></div>
-                  </div>
-                </section>
-                <aside className="landing-capabilities" aria-label="Dashboard capabilities and validation">
-                  <p><strong>We can compare imaging orbits, evaluate a candidate 1U design, and estimate downlink capacity.</strong> The dashboard shows which assumptions still need validation.</p>
-                  <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={17}/></a>
-                </aside>
-                <section className="section landing-modules" aria-labelledby="course-sections-heading">
-                  <div className="section-heading">
-                    <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading">Engineering modules</h2></div>
-                    <span className="section-note">{weeks.length} modules · 2 interactive workspaces</span>
-                  </div>
-                  <div className="landing-card-grid">
-                    {weeks.map((w, i) => (
-                      <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
-                        <div className="landing-card-media">
-                          <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" />
-                          <div className="landing-card-overlay" />
-                          <div className="landing-card-meta"><span className="landing-badge">{w.code}</span><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
-                        </div>
-                        <div className="landing-card-body">
-                          <h3>{w.title}</h3>
-                          <div className="card-date">{w.date}</div>
-                          <div className="landing-card-footer">
-                            <span className={`module-status ${done.includes(w.number) || i < 2 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : i === 0 ? "Simulation available" : i===1 ? "Designer available" : "Course materials available"}</span>
-                            <span className="landing-card-cta" aria-hidden="true"><Icon name="arrow" size={19}/></span>
+                <LandingHero heading={heading} />
+                <div className="landing-content">
+                  <aside className="landing-capabilities" aria-label="Dashboard capabilities and validation">
+                    <p><strong>We can compare imaging orbits, evaluate a candidate 1U design, and estimate downlink capacity.</strong> The dashboard shows which assumptions still need validation.</p>
+                    <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={17}/></a>
+                  </aside>
+                  <section className="section landing-modules" aria-labelledby="course-sections-heading">
+                    <div className="section-heading">
+                      <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading" tabIndex={-1}>Engineering modules</h2></div>
+                      <span className="section-note">{weeks.length} modules · 2 interactive workspaces</span>
+                    </div>
+                    <div className="landing-card-grid">
+                      {weeks.map((w, i) => (
+                        <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
+                          <div className="landing-card-media">
+                            <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" />
+                            <div className="landing-card-overlay" />
+                            <div className="landing-card-meta"><span className="landing-badge">{w.code}</span><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
                           </div>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </section>
-                <figure className="institutional-quote"><span aria-hidden="true" className="quote-rule"/><blockquote>“Cosmos is illuminated where you stand”</blockquote><figcaption>— Buddhist Philosophy</figcaption></figure>
+                          <div className="landing-card-body">
+                            <h3>{w.title}</h3>
+                            <div className="card-date">{w.date}</div>
+                            <div className="landing-card-footer">
+                              <span className={`module-status ${done.includes(w.number) || i < 2 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : i === 0 ? "Simulation available" : i===1 ? "Designer available" : "Course materials available"}</span>
+                              <span className="landing-card-cta" aria-hidden="true"><Icon name="arrow" size={19}/></span>
+                            </div>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                </div>
               </>
             ) : view === "resources" ? (
               <>
@@ -604,7 +626,7 @@ function App() {
                 </div>
               </>
             ) : null}
-            <InstitutionalFooter />
+            <InstitutionalFooter week={week} view={view} />
           </main>
         </div>
       </div>
@@ -619,7 +641,79 @@ const affiliations = [
   {name:"Institute of Space Technology",file:"ist.webp",url:"https://ist.edu.pk/"},
   {name:"Space Education Research Lab",file:"serl.webp",url:"https://ncgsa.org.pk/space-awareness-program/"}
 ];
-function InstitutionalFooter(){return <footer className="institutional-footer" aria-label="Institutional information"><div className="institutional-intro"><div><div className="kicker">SPACE EDUCATION RESEARCH LAB</div><h2>NCGSA CubeSat Digital Twin Laboratory</h2></div><a className="secondary" href="https://ncgsa.org.pk/space-awareness-program/" target="_blank" rel="noopener noreferrer">Explore SERL <Icon name="arrow" size={17}/></a></div><div className="institutional-affiliation"><h3>Institutional affiliations</h3><div className="institutional-logo-grid">{affiliations.map(a=><a key={a.file} href={a.url} target="_blank" rel="noopener noreferrer" title={a.name} aria-label={a.name+" (opens in new tab)"}><img src={asset("logos/institutional/"+a.file)} alt={a.name} loading="lazy" decoding="async"/></a>)}</div></div><div className="institutional-contact"><div><div className="kicker">CONTACT THE LABORATORY</div><h3>Space Education Research Lab</h3><p>National Center of GIS &amp; Space Applications<br/>Institute of Space Technology, Islamabad</p></div><div className="institutional-contact-links"><a href="https://ncgsa.org.pk/" target="_blank" rel="noopener noreferrer"><Icon name="globe"/>ncgsa.org.pk</a><a href="https://ncgsa.org.pk/space-awareness-program/" target="_blank" rel="noopener noreferrer"><Icon name="book"/>Space education &amp; outreach</a><a href="https://ist.edu.pk/" target="_blank" rel="noopener noreferrer"><Icon name="home"/>Institute of Space Technology</a><span><Icon name="orbit"/>Islamabad Expressway, Islamabad, Pakistan</span></div></div><div className="institutional-bottom"><span>NCDTL · Educational simulation</span><span>NCGSA / IST</span></div></footer>}
+const footerReflections = {
+  home: ["Cosmos is illuminated where you stand", "Opening reflection"],
+  resources: ["A traceable source makes a result easier to verify.", "NCDTL · Course resources"],
+  1: ["Start with what the mission must observe. Then choose the orbit that makes it possible.", "NCDTL · Mission design"],
+  2: ["Every design choice has a cost in mass, energy, volume, or time.", "NCDTL · Engineering budgets"],
+  3: ["A subsystem model earns its value when it explains how the spacecraft responds.", "NCDTL · Subsystem modelling"],
+  4: ["An observation serves the mission when its data can be recovered and understood.", "NCDTL · Payload and communication"],
+  5: ["Verification turns design intent into evidence.", "NCDTL · Integration and verification"],
+};
+
+const footerLinks = [
+  ["Overview", "#home"],
+  ["Course resources", "#resources"],
+  ["Orbital simulation", "#week-1/orbital-simulation"],
+  ["Spacecraft designer", "#week-2/components"],
+  ["Engineering readiness", "#week-2/readiness"],
+];
+
+function InstitutionalFooter({ week, view }) {
+  const [quotation, credit] = footerReflections[week?.number ?? view] ?? footerReflections.home;
+  const serl = affiliations[affiliations.length - 1];
+  function returnToTop() {
+    document.getElementById("main")?.focus({preventScroll: true});
+    window.scrollTo({top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+  return (
+    <footer className="institutional-footer" role="contentinfo" aria-label="Institutional information">
+      <figure className="footer-reflection">
+        <span className="footer-quote-mark" aria-hidden="true">“</span>
+        <blockquote>“{quotation}”</blockquote>
+        <figcaption>{credit}</figcaption>
+      </figure>
+      <div className="footer-body">
+        <div className="footer-columns">
+          <div className="footer-identity">
+            <span className="footer-lab-mark" aria-hidden="true"><Icon name="cube" size={25}/></span>
+            <h2>NCGSA CubeSat Digital Twin Laboratory</h2>
+            <p>Space Education Research Lab<br/>National Center of GIS &amp; Space Applications</p>
+          </div>
+          <nav className="footer-navigation" aria-label="Footer course navigation">
+            <h3>Explore NCDTL</h3>
+            <ul>{footerLinks.map(([label, href]) => <li key={href}><a href={href} aria-current={href === '#' + view ? 'page' : undefined}>{label}</a></li>)}</ul>
+          </nav>
+          <div className="footer-contact">
+            <h3>Laboratory and institute</h3>
+            <address>Institute of Space Technology<br/>Islamabad Expressway, Islamabad, Pakistan</address>
+            <div className="footer-external-links">
+              <a href={serl.url} target="_blank" rel="noopener noreferrer">Explore SERL <Icon name="arrow" size={15}/></a>
+              <a href="https://ncgsa.org.pk/" target="_blank" rel="noopener noreferrer">NCGSA</a>
+              <a href="https://ist.edu.pk/" target="_blank" rel="noopener noreferrer">IST</a>
+            </div>
+          </div>
+        </div>
+        <section className="footer-affiliations" aria-labelledby="footer-affiliations-heading">
+          <h3 id="footer-affiliations-heading">Institutional affiliations</h3>
+          <ul className="institutional-logo-grid">
+            {affiliations.map(a => (
+              <li key={a.file}>
+                <a href={a.url} target="_blank" rel="noopener noreferrer" title={a.name} aria-label={a.name + " (opens in new tab)"}>
+                  <img src={asset("logos/institutional/" + a.file)} alt={a.name} loading="lazy" decoding="async"/>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <div className="footer-bottom">
+          <span>NCDTL · Educational simulation</span>
+          <button type="button" onClick={returnToTop}>Back to top <Icon className="footer-up-arrow" name="arrow" size={16}/></button>
+        </div>
+      </div>
+    </footer>
+  );
+}
 function Sources({ sources, defaultOpen }) {
   return (
     <section className="section">
