@@ -345,3 +345,43 @@ body{font-size:14px;line-height:1.6;font-feature-settings:"kern" 1}
   background: linear-gradient(0deg, #091724 9%, #091724f0 31%, #091724a8 57%, #09172418 96%);
  }
 }
+.main-content .pitch-module-tabs[data-week="4"] .pitch-tab-strip a{flex:1 1 auto;min-width:0;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.35}
+.main-content .pitch-module-tabs[data-week="4"] .pitch-tab-strip a svg{flex:none}
+.module-navigation-layout{container-type:inline-size;min-width:0}
+.pitch-workspace-select{display:none}
+@container (max-width:1050px){
+ .main-content .pitch-module-tabs[data-week="2"][data-workspaces="multiple"] .pitch-tab-strip{display:none}
+ .main-content .pitch-module-tabs[data-week="2"][data-workspaces="multiple"] .pitch-workspace-select{display:grid}
+}
+@container (max-width:590px){
+ .main-content .pitch-module-tabs[data-workspaces="multiple"] .pitch-tab-strip{display:none}
+ .main-content .pitch-module-tabs[data-workspaces="multiple"] .pitch-workspace-select{display:grid}
+}
+.main-content .pitch-module-tabs .pitch-workspace-select{flex:1;min-width:0;gap:3px;color:#a9bdcd;font-size:.7rem}
+.pitch-workspace-select select{width:100%;min-width:0;border:1px solid #385368;border-radius:6px;background:#122638;color:#e6f5ff;padding:6px 8px;min-height:42px;font:inherit;font-size:.79rem}
+.main-content .pitch-module-tabs:has(.pitch-workspace-select){align-items:end}
+.main-content .pitch-study-select select{min-height:42px}
+@media(max-width:1120px){
+ .app-shell.live-workspace .main-content .week-page-heading[data-week]{min-height:190px;padding:22px 25px;gap:8px}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] h1{font-size:clamp(26px,3.5vw,38px)}
+}
+@media(max-width:620px){
+ .app-shell.live-workspace .main-content .week-page-heading[data-week]{min-height:0;padding:19px 16px 16px;gap:8px;margin-bottom:13px}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] h1{max-width:24ch;font-size:clamp(23px,5.9vw,31px);text-wrap:initial}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] p{font-size:.79rem}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] .week-page-art{object-position:68% 45%}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] .week-banner-visual::after{background:linear-gradient(90deg,#091724ef 0%,#091724c9 50%,#09172444 100%),linear-gradient(0deg,#091724e8,transparent)}
+ .app-shell.live-workspace .main-content .week-page-heading[data-week] .hero-actions button{width:auto;min-height:42px}
+ .main-content .pitch-module-tabs{gap:.45rem}
+ .main-content .pitch-module-tabs .pitch-study-select{min-width:0;max-width:43%;padding-left:0}
+ .main-content .pitch-module-tabs .pitch-study-select svg{display:none}
+ .main-content .pitch-module-tabs .pitch-study-select select{width:100%;max-width:100%;font-size:.75rem}
+}
+@container (max-width:1050px){
+ .main-content .pitch-module-tabs[data-week="2"][data-workspaces="multiple"] .pitch-study-select{align-self:end}
+ .main-content .pitch-module-tabs[data-week="2"][data-workspaces="multiple"] .pitch-study-select select{min-height:42px!important}
+}
+@container (max-width:590px){
+ .main-content .pitch-module-tabs[data-workspaces="multiple"] .pitch-study-select{align-self:end;padding-right:0}
+ .main-content .pitch-module-tabs[data-workspaces="multiple"] .pitch-study-select select{min-height:42px!important}
+}

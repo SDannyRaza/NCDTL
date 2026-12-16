@@ -37,7 +37,7 @@
 
 .app-shell.presentation-mode .release-presentbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 250px) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px) auto;
   gap: 10px;
   min-height: 57px;
   padding: 7px 0;
@@ -60,6 +60,7 @@
 
 @media (max-width: 540px) {
   .app-shell.presentation-mode .release-presentbar { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
-  .presentation-mode .release-presentbar > span { grid-column: 1 / -1; line-height: 1.25; }
-  .presentation-mode .main-content .release-present-select { font-size: 12px; }
+  .presentation-mode .release-presentbar > span { grid-column: 1; line-height: 1.25; }
+  .presentation-mode .main-content .release-present-button { grid-column: 2; grid-row: 1; }
+  .presentation-mode .main-content .release-present-select { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
 }

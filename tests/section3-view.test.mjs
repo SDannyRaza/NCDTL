@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulateSection3} from '../src/section3-engine.js';
+import {plotData,bands,windowAt,ledger,eclipseInsight,referenceBalance} from '../src/section3-view.js';
+const r=simulateSection3({scenario:1});
+const series=[1,2,3,4].map(i=>[`face${i}_W`,'face','#fff']);
+test('Stage 2 shared zoom domain stays bounded',()=>{assert.deepEqual(windowAt(r,0,600),[0,600]);assert.deepEqual(windowAt(r,r.duration,600),[r.duration-600,r.duration]);});
+test('Stage 2 stack paths and downsampling preserve run boundaries',()=>{const p=plotData(r,{series,kind:'stack'},0,r.duration);assert.equal(p.ix[0],0);assert.equal(p.ix.at(-1),r.duration);assert.ok(p.ix.length<=1100);assert.equal(p.paths.length,4);assert.ok(p.paths.every(x=>x.endsWith('Z')&&!x.includes('NaN')));});
+test('Stage 2 eclipse bands match all elapsed interval flags',()=>{const e=bands(r.columns.eclipse,0,r.duration);assert.equal(e.reduce((n,[a,b])=>n+b-a,0),r.columns.eclipse.slice(0,r.duration).reduce((a,b)=>a+b,0));});
+test('Stage 2 cumulative ledger closes throughout the nominal run',()=>{for(let t=0;t<=r.duration;t+=31)assert.ok(ledger(r,t).pct<=1);});
+test('Stage 2 ledger excludes fault-injected battery energy, including t=0',()=>{const f=simulateSection3({scenario:3,limitSeconds:60,commands:[{t:0,type:'low',value:25}]});for(let t=0;t<=60;t++)assert.ok(Math.abs(ledger(f,t).residual)<1e-9);});
+test('Stage 2 eclipse insight reads actual full-resolution endpoints',()=>{const e=eclipseInsight(r,r.duration);assert.ok(e);assert.equal(e.drop,r.columns.soc_pct[e.start]-r.columns.soc_pct[e.end]);});
+test('Stage 2 independent lecture orbit fixture computed, not constant',()=>assert.ok(Math.abs(referenceBalance()+.237)<.00001));
+test('Stage 2 pointing chart has a readable minimum scale without changing telemetry',()=>{const p=plotData(r,{series:[['pointing_deg','error','#fff']],zero:true,minSpan:1},0,r.duration);assert.ok(p.hi-p.lo>=1);assert.ok(Math.max(...r.columns.pointing_deg)<0.00001);});

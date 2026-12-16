@@ -372,3 +372,21 @@
 @media (max-width: 480px) {
   .landing-hero-actions :is(a, button) { padding-inline: 11px; font-size: 12px; }
 }
+.landing-hero-actions .landing-demo-link{background:#b4e7fa;color:#102537;border-color:#b4e7fa}
+.landing-hero-actions .landing-demo-link:hover{background:#e2f7ff;color:#102537;border-color:#e2f7ff}
+.landing-hero-actions .landing-module-link{background:#132b40;color:#dceff8;border-color:#52748b}
+.landing-hero-actions .landing-module-link:hover{background:#1d3a50;border-color:#8cc5e2}
+@media (max-width:820px) {
+  .landing-shell .main-content .landing-hero{min-height:min(800px,calc(100svh - var(--header-h)));justify-content:center}
+  .landing-hero-visual{width:min(90%,600px)}
+}
+@media (max-width:480px) {
+  .landing-shell .main-content .landing-hero{min-height:0;padding-bottom:12px}
+  .landing-hero-visual{width:min(96%,390px);padding-top:5px}
+  .landing-shell .main-content .landing-copy{padding-bottom:26px}
+  .landing-shell .main-content .landing-copy .philosophy{line-height:1.5;margin:12px 0 16px}
+  .landing-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .landing-hero-actions .landing-demo-link{grid-column:1/-1;justify-content:space-between}
+  .landing-hero-actions :is(a,button){min-height:44px;min-width:0;white-space:normal;text-align:left}
+  .landing-hero-actions svg{flex:none}
+}

@@ -1,0 +1,46 @@
+﻿.shared-orbital-ui{margin:0;min-width:0}
+.shared-orbital-ui .timebox{margin-top:0}
+.shared-orbital-ui .sim-config-link{text-decoration:none}
+.shared-orbital-ui .timeread{min-height:1.5rem}
+.shared-orbital-ui .sim-ticks span{font-variant-numeric:tabular-nums}
+.shared-vis-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.shared-vis-card{min-width:0;display:flex;flex-direction:column;gap:.55rem;background:var(--surface,#101f2d);border:1px solid var(--line,#294457);border-radius:10px;padding:clamp(.75rem,1.5vw,1.05rem)}
+.shared-vis-card h3{font-size:1.12rem;margin:0}
+.shared-vis-card .bus-assembly,.shared-vis-card .bus-orbit{flex:1}
+.shared-vis-card .bus-assembly canvas{display:block;height:clamp(160px,22vw,270px);width:100%;object-fit:contain}
+.shared-vis-card .bus-orbit svg{height:clamp(160px,22vw,270px)}
+.shared-ground-workspace{min-width:0;border:1px solid var(--line,#294457);border-radius:10px;background:var(--surface,#101f2d);padding:clamp(.75rem,1.5vw,1.05rem)}
+.shared-ground-workspace > header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.shared-ground-workspace h3{margin:0}
+.shared-ground-switch,.shared-ground-toolbar,.shared-ground-legend{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.shared-ground-switch button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.shared-ground-toolbar{justify-content:space-between;color:var(--muted);font-size:.82rem;margin-bottom:.5rem}
+.shared-ground-toolbar label{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.shared-ground-toolbar select{max-width:100%}
+.shared-ground-canvas{border:1px solid var(--line,#294457);border-radius:7px;overflow:hidden;background:#0b1624}
+.shared-ground-map .shared-ground-canvas canvas{display:block;width:100%;height:clamp(300px,30vw,465px);touch-action:pan-y;cursor:crosshair}
+.shared-ground-caption{padding:8px 12px;font:12px/1.5 var(--mono,monospace);color:var(--muted);border-top:1px solid var(--line)}
+.shared-ground-legend{margin-top:.45rem;color:var(--muted);font:12px var(--mono,monospace)}
+.shared-ground-legend span::before{content:'━';color:#53c8d6;margin-right:.4rem}
+.shared-ground-legend span:nth-child(2)::before{color:#e3ad55}
+.shared-ground-legend span:nth-child(3)::before{color:#b5fff5}
+.shared-ground-legend span:nth-child(4)::before{content:'●';color:#f0b64d}
+.shared-facility{position:relative;min-width:0;border:1px solid var(--line,#294457);border-radius:7px;background:radial-gradient(ellipse at 52% 45%,#153748,#0a1723 70%);overflow:hidden}
+.shared-facility canvas{display:block;width:100%;height:auto;cursor:grab;max-height:465px;object-fit:contain}
+.shared-facility canvas:active{cursor:grabbing}
+.shared-facility .mission-view-tools{display:flex;gap:.5rem;flex-wrap:wrap;padding:.5rem .75rem;border-top:1px solid var(--line,#294457);background:#0b1624}
+@media(max-width:780px){.shared-vis-pair{grid-template-columns:1fr}}
+@media(max-width:680px){.shared-ground-map .shared-ground-canvas canvas{height:240px}.shared-vis-card .bus-orbit svg,.shared-vis-card .bus-assembly canvas{height:clamp(160px,50vw,230px)}}
+.shared-facility{align-self:start}
+.shared-facility canvas{max-height:none;max-width:900px;margin-inline:auto}
+.shared-vis-pair .shared-ground-map .shared-ground-canvas canvas{height:clamp(205px,27vw,340px)}
+.shared-facility .mission-view-tools button,.shared-ground-toolbar button{font:inherit;font-size:.82rem;padding:.45rem .75rem;min-height:36px;border:1px solid var(--line);border-radius:6px;background:#132638;color:var(--text)}
+@media(max-width:680px){.shared-vis-pair .shared-ground-map .shared-ground-canvas canvas{height:240px}}
+.bus-lab,.mission-lab{container-type:inline-size}
+@container (min-width:700px){
+ .bus-lab .shared-vis-pair,.mission-lab .shared-vis-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mission-lab .mission-chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container (max-width:699px){
+ .bus-lab .shared-vis-pair,.mission-lab .shared-vis-pair{grid-template-columns:1fr}
+}

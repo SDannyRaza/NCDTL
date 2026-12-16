@@ -1,0 +1,41 @@
+﻿.mission-pitch{--demo-line:#375463;--demo-muted:#adc4d0;--demo-cyan:#a0eadb;display:grid;gap:clamp(.7rem,1.45vh,1rem);color:#eef7fc}
+.mission-pitch :is(h2,h3,p,figure,dl,dd){margin:0}
+.pitch-demo-header{display:flex;align-items:end;justify-content:space-between;gap:1.1rem;flex-wrap:wrap;padding:clamp(.8rem,2vw,1.45rem);border:1px solid var(--demo-line);border-radius:12px;background:radial-gradient(ellipse at 100% 0,#1b4152,#101e2e 67%)}
+.pitch-demo-kicker{font-size:.76rem;font-weight:800;letter-spacing:.13em;color:var(--demo-cyan)}
+.pitch-demo-header h2{margin:.28rem 0 .37rem;font-size:clamp(1.8rem,4vw,3.35rem);letter-spacing:-.055em;line-height:1.05;text-wrap:balance}
+.pitch-demo-header :is(p:not(.pitch-demo-kicker)),.pitch-demo-story p,.pitch-demo-footer p,.pitch-demo-caption{color:var(--demo-muted);line-height:1.5}
+.pitch-demo-scenarios,.pitch-demo-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.mission-pitch button{border:1px solid var(--demo-line);border-radius:7px;padding:.5rem .75rem;background:#132737;color:inherit;font:inherit;min-height:2.5rem}
+.mission-pitch button:not(:disabled){cursor:pointer}
+.mission-pitch button:is(:hover,:focus-visible):not(:disabled),.mission-pitch button[aria-pressed=true]{border-color:var(--demo-cyan);background:#203f49}
+.mission-pitch button:disabled{color:#9db1c2;opacity:.68}
+.mission-pitch .pitch-demo-primary{color:#0a2730;background:var(--demo-cyan);border-color:var(--demo-cyan);font-weight:750}
+.mission-pitch .pitch-demo-primary:hover:not(:disabled){background:#c6fff3}
+.pitch-demo-steps{display:flex;gap:.45rem}
+.pitch-demo-steps button{flex:1;display:flex;align-items:center;gap:.55rem;text-align:left;min-width:0;line-height:1.1}
+.pitch-demo-steps button b{font-size:.75rem;letter-spacing:.06em;color:var(--demo-cyan)}
+.pitch-demo-steps [aria-current=step]{border-color:var(--demo-cyan);background:#214052;color:#f3fffe}
+.pitch-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;gap:.85rem}
+.pitch-demo-story,.pitch-demo-viewport{min-width:0;padding:clamp(.75rem,1.6vw,1.25rem);border:1px solid var(--demo-line);border-radius:12px;background:#101e2e}
+.pitch-demo-story{display:grid;gap:.72rem}
+.pitch-demo-story time{color:var(--demo-cyan);font:600 .82rem var(--mono,monospace)}
+.pitch-demo-story h3{font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.pitch-demo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.pitch-demo-metrics>div{display:grid;gap:.22rem;min-width:0;border:1px solid #2e4657;border-radius:7px;padding:.55rem;background:#0a1824}
+.pitch-demo-metrics dt,.pitch-demo-metrics small{font-size:.76rem;color:var(--demo-muted);overflow-wrap:anywhere}
+.pitch-demo-metrics dd{font-size:clamp(.95rem,1.85vw,1.45rem);font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+.pitch-demo-viewport .shared-ground-map .shared-ground-canvas canvas{height:clamp(195px,29vh,365px)}
+.pitch-demo-viewport .shared-facility canvas{max-height:clamp(205px,37vh,420px);object-fit:contain}
+.pitch-demo-caption{margin-top:.5rem!important;font-size:.79rem}
+.pitch-demo-receipt{display:grid;gap:.62rem}
+.pitch-demo-viewport .mission-preview-image{width:100%;height:clamp(190px,34vh,340px);object-fit:contain;background:#0b1724;image-rendering:auto}
+.pitch-demo-receipt figcaption{display:grid;gap:.16rem;color:var(--demo-muted)}
+.pitch-demo-receipt strong{color:var(--demo-cyan)}
+.pitch-demo-receipt code{font-size:.76rem;overflow-wrap:anywhere}
+.pitch-demo-queue{display:grid;gap:.65rem}
+.pitch-demo-queue>div{display:grid;gap:.35rem;padding:.45rem 0;border-bottom:1px solid var(--demo-line)}
+.pitch-demo-queue>div>div,.pitch-demo-footer{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+.pitch-demo-queue span,.pitch-demo-footer p{color:var(--demo-muted);font-size:.82rem}
+.pitch-demo-queue progress{width:100%;accent-color:var(--demo-cyan);height:.7rem}
+@media(max-width:900px){.pitch-demo-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.pitch-demo-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-demo-steps button:last-child:nth-child(odd){grid-column:1/-1}.pitch-demo-metrics{gap:.3rem}.pitch-demo-metrics>div{padding:.4rem}.pitch-demo-scenarios button,.pitch-demo-actions button{min-height:44px}}

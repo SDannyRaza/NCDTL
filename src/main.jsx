@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import course from "./course-index.json";
+import {WEEK_FOUR_TITLE, courseSourceLabel, normalizeWeekFourTitle} from "./week-four-title.js";
 import "./styles.css";
 import "./workspace.css";
 import "./institutional.css";
@@ -16,6 +17,9 @@ const Payload = lazy(() => import("./Academic.jsx").then(m=>({default:m.Payload}
 const AcademicTooltips = lazy(() => import("./Academic.jsx").then(m=>({default:m.AcademicTooltips})));
 const Week2Budgets = lazy(() => import("./Week2Budgets.jsx"));
 const PremiumDesigner = lazy(() => import("./PremiumDesigner.jsx"));
+const BusLab = lazy(() => import("./BusLab.jsx"));
+const MissionLab = lazy(() => import("./MissionLab.jsx"));
+const Section3Reference = lazy(() => import("./Section3Dashboard.jsx"));
 const Week2Assembly = lazy(() => import("./Week2Assembly.jsx"));
 const Readiness = lazy(() => import("./Readiness.jsx"));
 const Week2Orbit = lazy(() => import("./Week2Orbit.jsx"));
@@ -162,7 +166,8 @@ function LandingHero({ heading }) {
         <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
         <p className="philosophy">{course.philosophy}</p>
         <div className="landing-hero-actions">
-          <button type="button" onClick={openModules}>Explore the modules <Icon name="arrow" size={18}/></button>
+          <a className="landing-demo-link" href="#week-4/mission?demo=delivery">Launch mission demo <Icon name="arrow" size={18}/></a>
+          <button className="landing-module-link" type="button" onClick={openModules}>Explore the modules</button>
           <a href="#week-1/orbital-simulation">Open orbital simulator <Icon name="orbit" size={19}/></a>
         </div>
       </div>
@@ -210,6 +215,11 @@ function route() {
   if (h === "workspace") return "home";
   if (h === "task-01") return "week-1/orbital-simulation";
   if (h === "week-1") return sourceFromHash() ? "week-1/lecture" : "week-1/orbital-simulation";
+  if (h === "week-3") {
+    const source = weeks[2].sources.find(s => s.id === sourceFromHash());
+    return source ? sourceLink(weeks[2],source).slice(1).split("?")[0] : "week-3/bus";
+  }
+  if (h === "week-4") return sourceFromHash() ? "week-4/materials" : "week-4/mission";
   return [
     "home",
     "week-1/references",
@@ -229,6 +239,8 @@ function route() {
     "week-2/lecture",
     "week-2/references",
     "week-2/task",
+    "week-3/bus","week-3/reference-lab","week-3/lecture","week-3/references","week-3/task",
+    "week-4/mission","week-4/materials","week-4/task","week-4/lecture","week-4/references",
     "resources",
     ...weeks.map((w) => `week-${w.number}`),
   ].includes(h)
@@ -238,9 +250,14 @@ function route() {
 function sourceFromHash() {
   return new URLSearchParams(location.hash.split("?")[1] || "").get("source") || "";
 }
+function demoFromHash() {
+  if(route()!=="week-4/mission")return null;
+  const demo=new URLSearchParams(location.hash.split("?")[1]||"").get("demo");
+  return demo==="delivery"||demo==="priority"?demo:null;
+}
 function sourceLink(w, s) {
   const folder=s.path.split("/")[1];
-  const base = !w ? "resources" : w.number > 2 ? `week-${w.number}` : `week-${w.number}/${folder === "01_Preclass_References" ? "references" : folder === "02_Task_At_Briefing" ? "task" : "lecture"}`;
+  const base = !w ? "resources" : w.number > 3 ? `week-${w.number}` : `week-${w.number}/${folder === "01_Preclass_References" ? "references" : folder === "02_Task_At_Briefing" ? "task" : "lecture"}`;
   return `#${base}?source=${encodeURIComponent(s.id)}`;
 }
 function loadProgress() {
@@ -258,10 +275,13 @@ function ModuleNavigation({tabs, selected, week}) {
   const studio = tabs.filter(t => !t.folder && t.id !== "glossary" && t.id !== "payload");
   const study = tabs.filter(t => !studio.includes(t));
   const studyActive = study.some(t => t.id === selected.id);
-  return <nav className="module-tabs pitch-module-tabs" aria-label={`Week ${week} sections`}>
+  return <div className="module-navigation-layout"><nav className="module-tabs pitch-module-tabs" data-week={week} data-workspaces={studio.length>1?"multiple":"single"} aria-label={`Week ${week} sections`}>
     <div className="pitch-tab-strip">{studio.map(t => <a key={t.id} href={t.href} className={selected.id===t.id?"current":""} aria-current={selected.id===t.id?"page":undefined}><Icon name={t.icon||"file"} size={16}/><span>{t.label}</span></a>)}</div>
+    {studio.length>1&&<label className="pitch-workspace-select"><span>Workspace</span><select aria-label="Module workspace" value={studio.includes(selected)?selected.id:""} onChange={e=>{const target=studio.find(t=>t.id===e.target.value);if(target)location.hash=target.href.slice(1);}}>
+      <option value="" disabled>Choose workspace</option>{studio.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}
+    </select></label>}
     <label className={`pitch-study-select ${studyActive?"current":""}`}><Icon name="book" size={17}/><select aria-label="Study materials and assignment" value={studyActive?selected.id:""} onChange={e=>{const target=study.find(t=>t.id===e.target.value);if(target)location.hash=target.href.slice(1)}}><option value="" disabled>Study &amp; task</option>{study.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
-  </nav>;
+  </nav></div>;
 }
 const presentationViews = [
   ["week-1/optimization", "Orbit optimization"],
@@ -269,6 +289,9 @@ const presentationViews = [
   ["week-2/components", "Spacecraft designer"],
   ["week-2/orbit", "Orbit & IST evidence"],
   ["week-2/readiness", "Engineering readiness"],
+  ["week-3/bus", "Spacecraft bus simulator"],
+  ["week-3/reference-lab", "D05 bus reference lab"],
+  ["week-4/mission", WEEK_FOUR_TITLE],
 ];
 
 function App() {
@@ -278,7 +301,8 @@ function App() {
     [drawer, setDrawer] = useState(false),
     [search, setSearch] = useState(""),
     [openSearch, setOpenSearch] = useState(false);
-  const [presentation,setPresentation]=useState(false);
+  const [presentation,setPresentation]=useState(()=>Boolean(demoFromHash()));
+  const [demo,setDemo]=useState(demoFromHash);
   const heading = useRef(null);
   const presentationTrigger=useRef(null);
   const presentationSelect=useRef(null);
@@ -291,6 +315,11 @@ function App() {
   const presentationView = view === "week-2" || view === "week-2/assembly" ? "week-2/components" : view;
   const canPresent = presentationViews.some(([route]) => route === presentationView);
   const isPresenting = presentation && canPresent;
+  const exitPresentation=()=>{
+    if(demoFromHash())history.replaceState(null,"","#week-4/mission");
+    setPresentation(false);
+    window.scrollTo(0,0);
+  };
   useEffect(() => {
     if (!canPresent) setPresentation(false);
   }, [canPresent]);
@@ -298,7 +327,7 @@ function App() {
     if (!isPresenting) return;
     const exitOnEscape = (event) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      setPresentation(false);
+      exitPresentation();
       requestAnimationFrame(() => presentationTrigger.current?.focus());
     };
     window.addEventListener("keydown", exitOnEscape);
@@ -309,6 +338,8 @@ function App() {
   useEffect(() => setWeek2Selection(null), [optimizationStudy?.selected, optimizationStudy?.result?.inputs]);
   const [week2Configuration,setWeek2Configuration] = useState(defaultWeek2Configuration);
   const [premiumConfiguration,setPremiumConfiguration] = useState({});
+  const busSession=useRef(null);
+  const missionSession=useRef(null);
   const [simulationConfig, setSimulationConfig] = useState(null);
   const [candidateNotice, setCandidateNotice] = useState("");
   const applyCandidate = (values, notice) => {
@@ -339,6 +370,18 @@ function App() {
     {id:"task",label:"Task 02",href:"#week-2/task",folder:"02_Task_At_Briefing",icon:"file"},
   ];
   const weekTwoSelectedTab=weekTwoTabs.find(t=>t.id===(subsection==="assembly"?"components":subsection||"components"))||weekTwoTabs[0];
+  const weekThreeTabs=[
+    {id:"bus",label:"Bus simulator",href:"#week-3/bus",icon:"bus"},
+    {id:"reference-lab",label:"D05 bus reference lab",href:"#week-3/reference-lab",icon:"verify"},
+    ...weekTwoTabs.filter(t=>t.folder).map(t=>({...t,href:`#week-3/${t.id}`,label:t.id==="task"?"Task 03":t.label}))
+  ];
+  const weekThreeSelectedTab=weekThreeTabs.find(t=>t.id===subsection)||weekThreeTabs[0];
+  const weekFourTabs=[
+    {id:"mission",label:WEEK_FOUR_TITLE,href:"#week-4/mission",icon:"orbit"},
+    {id:"materials",label:"All study materials",href:"#week-4/materials",folder:"*"},
+    ...weekTwoTabs.filter(t=>t.folder).map(t=>({...t,href:`#week-4/${t.id}`,label:t.id==="task"?"Task 04":t.label}))
+  ];
+  const weekFourSelectedTab=weekFourTabs.find(t=>t.id===subsection)||weekFourTabs[0];
   const week = weeks.find((w) => w.number === active);
   const pct = Math.round((done.length / weeks.length) * 100);
   useEffect(() => {
@@ -349,6 +392,9 @@ function App() {
       if (location.hash === "#task-01") history.replaceState(null, "", "#week-1/orbital-simulation");
       if (location.hash.split("?")[0] === "#week-1") history.replaceState(null, "", `#${r}${location.hash.includes("?") ? "?" + location.hash.split("?")[1] : ""}`);
       setView(r);
+      const requestedDemo=demoFromHash();
+      setDemo(requestedDemo);
+      if(requestedDemo)setPresentation(true);
       setSourceId(sourceFromHash());
       setDrawer(false);
       setOpenSearch(false);
@@ -399,7 +445,7 @@ function App() {
   }, [openSearch, Boolean(q), searchIndex, searchRetry]);
   const results = useMemo(() => {
     if (!q || !searchIndex) return [];
-    const match = s => `${s.name} ${searchIndex[s.id] || ""}`.toLowerCase().includes(q);
+    const match = s => normalizeWeekFourTitle(`${courseSourceLabel(s.name)} ${searchIndex[s.id] || ""}`).toLowerCase().includes(q);
     return [{w:null,title:"Course resources",m:course.shared.filter(match)}, ...weeks.map(w=>({w,title:w.title,m:w.sources.filter(match)}))].filter(({title,m})=>title.toLowerCase().includes(q)||m.length);
   }, [q, searchIndex]);
   const resultCount = results.reduce((total,r)=>total+Math.max(1,r.m.length),0);
@@ -519,7 +565,7 @@ function App() {
                         <a className="search-result search-group-title" href={w ? `#week-${w.number}` : "#resources"} onClick={() => setOpenSearch(false)}>
                           <b>{w ? `${w.code} · ${title}` : title}</b>
                         </a>
-                        {m.map(s => <a className="search-file" key={s.id} href={sourceLink(w,s)} onClick={() => setOpenSearch(false)}><Icon name="file" size={16}/><span>{s.name}</span><Icon name="arrow" size={15}/></a>)}
+                        {m.map(s => <a className="search-file" key={s.id} href={sourceLink(w,s)} onClick={() => setOpenSearch(false)}><Icon name="file" size={16}/><span>{courseSourceLabel(s.name)}</span><Icon name="arrow" size={15}/></a>)}
                       </div>
                     ))
                   ) : (
@@ -544,7 +590,7 @@ function App() {
                   ref={presentationTrigger}
                   className="release-present-button"
                   aria-pressed={isPresenting}
-                  onClick={() => { setPresentation(value => !value); window.scrollTo(0, 0); }}
+                  onClick={() => { isPresenting?exitPresentation():setPresentation(true); window.scrollTo(0, 0); }}
                 >
                   {isPresenting ? "Exit presentation" : "Presentation view"}
                 </button>
@@ -555,13 +601,13 @@ function App() {
                 <LandingHero heading={heading} />
                 <div className="landing-content">
                   <aside className="landing-capabilities" aria-label="Dashboard capabilities and validation">
-                    <p><strong>We can compare imaging orbits, evaluate a candidate 1U design, and estimate downlink capacity.</strong> The dashboard shows which assumptions still need validation.</p>
+                    <p><strong>Follow a Pakistan imaging mission from orbit selection to checksum-verified delivery.</strong> Inspect the candidate 1U design, its simulated bus, and the assumptions behind the ground link.</p>
                     <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={17}/></a>
                   </aside>
                   <section className="section landing-modules" aria-labelledby="course-sections-heading">
                     <div className="section-heading">
                       <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading" tabIndex={-1}>Engineering modules</h2></div>
-                      <span className="section-note">{weeks.length} modules · 2 interactive workspaces</span>
+                      <span className="section-note">{weeks.length} modules · 4 interactive sections</span>
                     </div>
                     <div className="landing-card-grid">
                       {weeks.map((w, i) => (
@@ -575,7 +621,7 @@ function App() {
                             <h3>{w.title}</h3>
                             <div className="card-date">{w.date}</div>
                             <div className="landing-card-footer">
-                              <span className={`module-status ${done.includes(w.number) || i < 2 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : i === 0 ? "Simulation available" : i===1 ? "Designer available" : "Course materials available"}</span>
+                              <span className={`module-status ${done.includes(w.number) || i < 4 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : ["Orbital simulator","Spacecraft designer","Bus simulator","Mission simulator","Course materials"][i]}</span>
                               <span className="landing-card-cta" aria-hidden="true"><Icon name="arrow" size={19}/></span>
                             </div>
                           </div>
@@ -598,7 +644,7 @@ function App() {
               </>
             ) : week ? (
               <>
-                <div className={`page-heading week-page-heading ${week.number <= 2 ? "lab-page-heading" : ""}`} data-week={week.number}>
+                <div className={`page-heading week-page-heading ${week.number <= 3 ? "lab-page-heading" : ""}`} data-week={week.number}>
                   <div className="week-banner-visual"><Artwork className="week-page-art" name={weekHeroImages[week.number - 1]} sizes="(max-width: 960px) 100vw, (max-width: 1450px) 80vw, 1220px" priority /></div>
                   <div className="kicker"><span className="eyebrow-line"/>{week.code}</div>
                   <h1 ref={heading} tabIndex={-1}>
@@ -606,7 +652,7 @@ function App() {
                   </h1>
                   <p>{week.date}</p>
                   <div className="hero-actions">
-                    {week.number > 2 && <span className="status">Study materials available</span>}
+                    {week.number > 4 && <span className="status">Study materials available</span>}
                     <button
                       className="secondary"
                       onClick={() => toggle(week.number)}
@@ -642,7 +688,23 @@ function App() {
                     : <Sources key={weekTwoSelectedTab.id} sources={week.sources.filter(s=>s.path.split("/")[1]===weekTwoSelectedTab.folder)} defaultOpen={sourceId}/>
                     }
                   </>
-                ) : <Sources sources={week.sources} defaultOpen={sourceId} />}
+                ) : week.number===3 ? <>
+                  <ModuleNavigation tabs={weekThreeTabs} selected={weekThreeSelectedTab} week={3}/>
+                  {!weekThreeSelectedTab.folder
+                    ? <section className="module-panel" aria-label="Spacecraft bus workspace"><SimulationBoundary key={weekThreeSelectedTab.id}><Suspense fallback={<p role="status">Loading bus simulator…</p>}>
+                        {weekThreeSelectedTab.id==="bus"
+                          ? <BusLab orbit={simulationConfig} configuration={premiumConfiguration} session={busSession} missionSession={missionSession}/>
+                          : <Section3Reference orbit={simulationConfig} configuration={week2Configuration}/>}
+                      </Suspense></SimulationBoundary></section>
+                    : <Sources key={subsection} sources={week.sources.filter(s=>s.path.split("/")[1]===weekThreeSelectedTab.folder)} defaultOpen={sourceId||week.sources.find(s=>s.name==="NCDTL_L03.pdf")?.id}/>}
+                </> : week.number===4 ? <>
+                  <ModuleNavigation tabs={weekFourTabs} selected={weekFourSelectedTab} week={4}/>
+                  {weekFourSelectedTab.id==="mission"
+                    ? <section className="module-panel" aria-label={WEEK_FOUR_TITLE}><SimulationBoundary><Suspense fallback={<p role="status">Loading Week 4 workspace…</p>}>
+                        <MissionLab key={demo??"mission"} orbit={simulationConfig} configuration={premiumConfiguration} session={missionSession} busSession={busSession} launchDemo={demo} presenting={isPresenting} onOpenWorkspace={exitPresentation}/>
+                      </Suspense></SimulationBoundary></section>
+                    : <Sources key={weekFourSelectedTab.id} sources={weekFourSelectedTab.folder==="*"?week.sources:week.sources.filter(s=>s.path.split("/")[1]===weekFourSelectedTab.folder)} defaultOpen={sourceId}/>}
+                </> : <Sources sources={week.sources} defaultOpen={sourceId} />}
                 <div className="page-nav">
                   <a
                     href={
@@ -690,7 +752,7 @@ const footerReflections = {
     url: "https://plumvillage.org/about/thich-nhat-hanh/biography/thich-nhat-hanh-full-biography#:~:text=To%20be%20is%20to%20inter%2Dbe",
   }],
   3: ["A subsystem model earns its value when it explains how the spacecraft responds.", "NCDTL · Subsystem modelling"],
-  4: ["An observation serves the mission when its data can be recovered and understood.", "NCDTL · Payload and communication"],
+  4: ["An observation serves the mission when its data can be recovered and understood.", `NCDTL · ${WEEK_FOUR_TITLE}`],
   5: ["Verification turns design intent into evidence.", "NCDTL · Integration and verification"],
 };
 
@@ -764,7 +826,7 @@ function Sources({ sources, defaultOpen }) {
       <div className="section-heading">
         <div>
           <div className="kicker">SOURCE MATERIAL</div>
-          <h2>Course Documents</h2>
+          <h2>Course documents</h2>
         </div>
         <span className="section-note">{sources.length} original files</span>
       </div>
@@ -789,12 +851,12 @@ function SourceItem({ source: s, defaultOpen }) {
     return () => {live=false;};
   }, [expanded, html, retry, s.id, s.hasContent]);
   return <details id={s.id} ref={ref} className="source-item" onToggle={e=>setExpanded(e.currentTarget.open)}>
-    <summary><Icon name="file"/><span>{s.name}</span><small>{s.ext.slice(1).toUpperCase()}</small></summary>
+    <summary><Icon name="file"/><span>{courseSourceLabel(s.name)}</span><small>{s.ext.slice(1).toUpperCase()}</small></summary>
     {expanded && <div className="source-inner">
       <a className="secondary" href={resourceURL(s)} download={s.name}><Icon name="download" size={18}/> {s.recoveryStatus ? "Download recovered text" : "Download original"}</a>
       {s.ext === ".pdf" && <p><a href={resourceURL(s)} target="_blank" rel="noreferrer">Open original PDF study copy</a></p>}
       {s.ext === ".png" && <img src={resourceURL(s)} alt={s.name} loading="lazy" decoding="async"/>}
-      {s.hasContent && (html !== null ? <div className="source-content" dangerouslySetInnerHTML={{__html:html}}/> : <div className="loading-panel" role="status">{failed ? <>Unable to load document preview. <button onClick={()=>setRetry(n=>n+1)}>Retry</button></> : "Loading document…"}</div>)}
+      {s.hasContent && (html !== null ? <div className="source-content" dangerouslySetInnerHTML={{__html:normalizeWeekFourTitle(html)}}/> : <div className="loading-panel" role="status">{failed ? <>Unable to load document preview. <button onClick={()=>setRetry(n=>n+1)}>Retry</button></> : "Loading document…"}</div>)}
     </div>}
   </details>;
 }
