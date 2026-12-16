@@ -1,4 +1,4 @@
-﻿import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {busDefaults, busOrbit} from './bus-model.js';
@@ -9,13 +9,12 @@ import {archiveOffset, archiveQueue, archiveTarget, missionDefaults, targets} fr
 import {forecastMission} from './ground-station/forecast.js';
 import {STORAGE_BYTES} from './ground-station/receiver.js';
 import {GroundStationMap, GroundStationScene} from './GroundStationScene.jsx';
-import PlaybackTimeline from './PlaybackTimeline.jsx';
+import MissionTimeline from './MissionTimeline.jsx';
 import {OrbitFigure} from './BusStudies.jsx';
 import {AttitudeView,OrbitWindows} from './BusPlots.jsx';
 import {premiumInstances} from './premium-data.js';
 import {PAYLOAD,gsdAt,halfFovX,halfFovY} from './payload.js';
-import {WEEK_FOUR_TITLE} from './week-four-title.js';
-import MissionPitch from './MissionPitch.jsx';
+import MissionPitch,{pitchSteps} from './MissionPitch.jsx';
 import './bus-lab.css';
 import './mission-lab.css';
 
@@ -208,11 +207,13 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   const [settled,setSettled]=useState(()=>saved?.result?{result:saved.result,key:JSON.stringify(saved.config),runId:saved.runId}:null);
   const [time,setTime]=useState(preset?55:saved?.time??(busSaved?.pitch?busSaved.pitchTime:busSaved?.time)??0);
   const [speed,setSpeed]=useState(20),[playing,setPlaying]=useState(false);
+  const [tourSpeed,setTourSpeed]=useState(0);
+  const [panel,setPanel]=useState('overview');
   const [selectedPass,setSelectedPass]=useState(preset?1:saved?.selectedPass??null);
   const [commandTarget,setCommandTarget]=useState(null);
   const [galleryIndex,setGalleryIndex]=useState(null);
   const [visual,setVisual]=useState('both'),[equipment,setEquipment]=useState('mount');
-  const mapButton=useRef(null), sceneButton=useRef(null), ledger=useRef(null);
+  const mapButton=useRef(null), sceneButton=useRef(null);
   const config=useMemo(()=>({...baseConfig,orbit:{...baseConfig.orbit,...IST},mission:options}),[baseConfig,options]);
   const key=useMemo(()=>JSON.stringify(config),[config]);
   const active=settled?.key===key?settled:null;
@@ -221,6 +222,14 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   const t=Math.max(0,Math.min(time,result?.duration??0));
   const passes=useMemo(()=>columns?stationPasses(columns,IST.mask):[],[columns]);
   const pass=passes.find(p=>p.id===selectedPass)??passes.find(p=>p.start<=t&&t<=p.end)??passes[0];
+  const tourPass=passes.find(p=>p.id===selectedPass)??passes[0];
+  const tour=useMemo(()=>presenting&&result?pitchSteps(result,tourPass):[],[presenting,result,tourPass]);
+  const timelineStart=tour[0]?.time??0;
+  const lastStep=tour.at(-1);
+  const timelineEnd=['Verify','Compare'].includes(lastStep?.label)?lastStep.time
+    :presenting&&tourPass?Math.max(lastStep?.time??0,Math.ceil(tourPass.end)):result?.duration??0;
+  const cursor=Math.max(timelineStart,Math.min(t,timelineEnd));
+  const rate=presenting?tourSpeed:speed;
   const counts=useMemo(()=>passes.map(p=>{
     const begin=Math.ceil(p.start),end=Math.min(result.duration,Math.floor(p.end));
     const windows=intervals(result.columns.image_eligible,begin,end);
@@ -264,10 +273,17 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
 
   useEffect(()=>{
     if(!result||!playing)return;
-    if(t>=result.duration){setPlaying(false);return;}
-    const timer=setInterval(()=>setTime(p=>Math.min(result.duration,p+(speed===1?1:Math.max(1,Math.round(speed/4))))),speed===1?1000:250);
+    if(cursor>=timelineEnd){setPlaying(false);return;}
+    const delay=rate===0?500:rate===1?1000:250;
+    const timer=setInterval(()=>setTime(previous=>{
+      const second=Math.max(timelineStart,previous);
+      const slow=tour.some(step=>['Capture','Downlink'].includes(step.label)&&second>=step.time&&second<step.time+8);
+      const increment=rate===0?(slow?1:12):Math.max(1,Math.round(rate*delay/1000));
+      const next=tour.find(step=>step.time>second)?.time??timelineEnd;
+      return Math.min(timelineEnd,next,second+increment);
+    }),delay);
     return ()=>clearInterval(timer);
-  },[result,playing,speed,t>=result?.duration]);
+  },[result,playing,rate,timelineStart,timelineEnd,tour,cursor>=timelineEnd]);
 
   useEffect(()=>{
     if(!result)return;
@@ -282,7 +298,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
     const demo=demoRun(configuration,scenario);
     setBaseConfig(demo.baseConfig);
     setOptions(demo.options);
-    setTime(55);setSelectedPass(1);setGalleryIndex(null);setPlaying(false);
+    setTime(55);setSelectedPass(1);setGalleryIndex(null);setPlaying(false);setPanel('overview');
   }
   function useActive(){
     setBaseConfig({orbit:busOrbit(orbit),configuration,commands:busSaved?.pitch?[]:busSaved?.commands??[],settings:busSaved?.pitch?busDefaults:busSaved?.settings??busDefaults,scenario:'lab'});
@@ -304,48 +320,65 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   const cols={az:'azimuth_deg',el:'elevation_deg',margin:'ground_down_margin_dB',uplink:'ground_up_margin_dB'};
   const curve=(name,field,color='#7ddbd0')=>({name,values:columns[field],color});
   const start=Math.max(0,pass?Math.floor(pass.start)-40:t-300),end=Math.min(result?.duration??0,pass?Math.ceil(pass.end)+40:t+300);
-  function jumpToPanel(id) {
-    const panel=document.getElementById(id);
-    panel?.focus({preventScroll:true});
-    panel?.scrollIntoView({block:'start'});
+  function jumpToPanel(id,scroll=false) {
+    setPanel(id);
+    requestAnimationFrame(()=>{
+      const destination=document.getElementById('mission-panel-'+id);
+      destination?.focus({preventScroll:true});
+      if(scroll)document.getElementById('mission-controller')?.scrollIntoView({block:'start'});
+    });
+  }
+  function togglePlayback() {
+    if(!playing&&(t<timelineStart||t>=timelineEnd))setTime(timelineStart);
+    setPlaying(value=>!value);
   }
 
   if(presenting){
     if(!result)return <p className="mission-status" role={active?.error?'alert':'status'}>{active?.error??'Preparing mission walkthrough…'}</p>;
-    return <MissionPitch key={active.runId} result={result} orbit={config.orbit} pass={pass}
+    return <MissionPitch key={active.runId} result={result} orbit={config.orbit} steps={tour} time={cursor}
+      timeline={<MissionTimeline guided epoch={result.epoch} time={cursor} start={timelineStart} end={timelineEnd}
+        playing={playing} speed={tourSpeed} onPlay={togglePlayback} onSpeed={setTourSpeed} onSeek={seek}/>}
       scenario={baseConfig.scenario} onUseDelivery={()=>loadDemo('pitch')} onUsePriority={()=>loadDemo('priority')}
       onSeek={seek} onBus={openBus} onOpenWorkspace={onOpenWorkspace}
       onDownload={product=>download(active.runId+'-'+product.id+'-received.raw',product.receiver,'application/octet-stream')}
       onRenderImage={image=><ImagePreview image={image} dimensions={mission.dimensions}/>}/>;
   }
 
-  return <article className="mission-lab">
-    <header className="mission-heading"><div><span className="mission-kicker">Task 04</span>
-      <h2>Mission simulator</h2><p>Plan a capture with the selected orbit, camera, and bus. Track the image to the virtual Islamabad ground station.</p></div>
+  const workspaceHeader=<header className="mission-workspace-head"><div><h2>Mission simulator</h2><p>IST-GS-01 · {active?.runId??'Preparing run'} · {caption}</p></div>
       <div className="mission-actions"><button onClick={useActive}>Use Section 1 orbit</button><button onClick={()=>loadDemo('priority')}>Load priority queue demo</button><button className="mission-primary" onClick={()=>loadDemo('pitch')}>Load capture-to-delivery demo</button></div>
-    </header>
-    {result&&<nav className="mission-jump" aria-label="Jump to mission panel">
-      <button type="button" onClick={()=>jumpToPanel('mission-forecast')}>Forecast</button>
-      <button type="button" onClick={()=>jumpToPanel('mission-station')}>Ground station</button>
-      <button type="button" onClick={()=>jumpToPanel('mission-delivery')}>Target queue</button>
-    </nav>}
-    <nav className="mission-chain" aria-label="Shared mission inputs">
-      <a href="#week-1/orbital-simulation"><b>01 · Orbit</b><span>{fmt(baseConfig.orbit.alt,1)} km · {fmt(baseConfig.orbit.inc,2)}°</span></a>
-      <a href="#week-2/components"><b>02 · Hardware</b><span>Current 1U configuration</span></a>
-      <button disabled={!result} onClick={()=>openBus()}><b>03 · Bus replay</b><span>{result?utc(result.epoch,t):'Waiting for shared run'}</span></button>
-      <a href="#week-4/mission" aria-current="page"><b>04 · {WEEK_FOUR_TITLE}</b><span>{active?.runId??'Preparing run'} · IST-GS-01</span></a>
-    </nav>
+    </header>;
+  return <article className="mission-lab">
+    {!result&&workspaceHeader}
     {active?.error?<p className="mission-status" role="alert">{active.error}</p>:!result?<p className="mission-status" role="status">Computing the shared orbit and mission timeline…</p>:<>
-    <div className="shared-vis-pair">
+    <div id="mission-controller" className="mission-control-deck">
+      <MissionTimeline epoch={result.epoch} time={t} end={result.duration} playing={playing} speed={speed}
+        onSpeed={setSpeed} onSeek={seek} onPlay={togglePlayback}/>
+      <nav className="mission-workspace-tabs" aria-label="Mission workspace panels">
+        {[['overview','Overview'],['payload','Optical payload'],['ground','Ground link'],['delivery','Operations & delivery']].map(([id,label])=>
+          <button key={id} type="button" aria-controls={'mission-panel-'+id} aria-pressed={panel===id} onClick={()=>jumpToPanel(id)}>{label}</button>)}
+      </nav>
+    </div>
+    {workspaceHeader}
+    <div className="mission-live-strip">
+      <Metric name="Spacecraft mode" value={mission.modeLabels[read('mission_mode')]}/>
+      <Metric name="Station elevation" value={fmt(read(cols.el))} unit="°"/>
+      <Metric name="Downlink margin" value={fmt(read(cols.margin))} unit="dB"/>
+      <Metric name="Unique image bytes" value={fmt(read('received_B'),0)} unit="B"/>
+    </div>
+    <div id="mission-panel-overview" className="mission-workspace-panel" tabIndex={-1} hidden={panel!=='overview'}>
+    {panel==='overview'&&<><div className="shared-vis-pair">
       <section className="shared-vis-card"><h3>Orbit visualization</h3><OrbitFigure result={result} time={t}/></section>
       <section className="shared-vis-card"><h3>Spacecraft visualization</h3><AttitudeView parts={parts} q={[0,1,2,3].map(i=>read('q'+i))}/></section>
     </div>
-    <PlaybackTimeline epoch={result.epoch} time={t} duration={result.duration} playing={playing} speed={speed}
-      onSpeed={setSpeed} onSeek={seek} onPlay={()=>{if(t>=result.duration)setTime(0);setPlaying(v=>!v);}}>
-      <OrbitWindows result={result} time={t} onSeek={seek}/>
-    </PlaybackTimeline>
+    <OrbitWindows result={result} time={t} onSeek={seek}/>
     <NextActions forecast={forecast} epoch={result.epoch} onSeek={seek}/>
     {baseConfig.scenario==='priority'&&<p className="mission-footnote">Priority demo · 400 bit/s gross downlink and 9,600 B of onboard storage. Inspect LOS to compare delivered, partial, and storage-limited targets.</p>}
+    <nav className="mission-workspace-links" aria-label="Shared mission inputs">
+      <a href="#week-1/orbital-simulation">Section 1 orbit ↗</a><a href="#week-2/components">Section 2 spacecraft ↗</a>
+      <button type="button" onClick={()=>openBus()}>Section 3 bus replay ↗</button>
+    </nav></>}
+    </div>
+    <div id="mission-panel-payload" className="mission-workspace-panel" tabIndex={-1} hidden={panel!=='payload'}>
     <section className="mission-panel" aria-labelledby="optical-payload-title">
       <header className="mission-section-head"><div><h3 id="optical-payload-title">Optical payload</h3>
         <p>{camera?.name??'Camera absent'} · {inFocus.name} · {captureBlocks[read('capture_block')]}</p></div>
@@ -358,8 +391,14 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
       </div>}
       <p className="mission-footnote">The footprint follows spacecraft attitude. A target must stay inside the capture guard throughout the simulated exposure. Spacecraft pointing comes from Section 3 ADCS. The ground rotator uses its own slew limits.</p>
       <p className="mission-footnote">The selected frame generates <strong>{fmt(frameSize,0)} B</strong>. At {fmt(peakBytes,0)} B/s it needs at least {fmt(frameSize/peakBytes)} s of usable downlink before packet, priority-traffic and outage effects.</p>
+      {panel==='payload'&&<div className="mission-chart-grid">
+        <Trace title="Target pointing error" unit="deg" series={[curve('Scheduled target','target_error_deg')]} start={Math.max(0,t-120)} end={Math.min(result.duration,t+120)} time={t} onSeek={seek}/>
+        <Trace title="Target solar elevation" unit="deg" series={[curve('Target illumination','target_sun_deg','#e6b778')]} start={Math.max(0,t-120)} end={Math.min(result.duration,t+120)} time={t} onSeek={seek}/>
+      </div>}
     </section>
-    <section id="mission-station" tabIndex={-1} className="mission-panel mission-anchor" aria-labelledby="station-title">
+    </div>
+    <div id="mission-panel-ground" className="mission-workspace-panel" tabIndex={-1} hidden={panel!=='ground'}>
+    {panel==='ground'&&<><section id="mission-station" tabIndex={-1} className="mission-panel mission-anchor" aria-labelledby="station-title">
       <header className="mission-section-head"><div><span className="mission-kicker">Islamabad · 33.51981° N / 73.17582° E</span><h3 id="station-title">IST-GS-01 ground station</h3></div>
         <div className="shared-ground-switch" aria-label="Station view"><button aria-pressed={visual==='both'} onClick={()=>setVisual('both')}>Both views</button><button ref={sceneButton} aria-pressed={visual==='facility'} onClick={()=>setVisual('facility')}>3D ground facility</button><button ref={mapButton} aria-pressed={visual==='map'} onClick={()=>setVisual('map')}>2D ground track</button></div>
       </header>
@@ -396,8 +435,8 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         <button onClick={()=>seek(pass.peak)}>Peak elevation <b>{fmt(columns.elevation_deg[pass.peak])}°</b></button>
         <button onClick={()=>seek(Math.ceil(pass.end))}>{pass.partialEnd?'Run ends in contact':'LOS'} <b>{utc(result.epoch,pass.end).slice(11,19)}</b></button>
         {mission.imageTime!=null&&<button onClick={()=>seek(mission.imageTime)}>Image queued <b>{clock(mission.imageTime)}</b></button>}
-        {mission.products.filter(p=>p.hashes?.valid).map(p=><button key={p.id} onClick={()=>{setGalleryIndex(p.index);seek(p.completion);}}>Verified delivery <b>{clock(p.completion)}</b></button>)}
-        <button onClick={()=>{const next=stats?.windows[0];if(next)seek(next.start);ledger.current?.scrollIntoView({block:'start',behavior:'smooth'});}}>Inspect delivery ↓</button>
+        {mission.products.filter(p=>p.hashes?.valid).map(p=><button key={p.id} onClick={()=>{setGalleryIndex(p.index);seek(p.completion);jumpToPanel('delivery',true);}}>Verified delivery <b>{clock(p.completion)}</b></button>)}
+        <button onClick={()=>jumpToPanel('delivery',true)}>Inspect delivery →</button>
       </div>}
       <div className="mission-chart-grid">
         <Trace title="Sky elevation and mount pitch" unit="deg" series={[curve('Sky elevation',cols.el),curve('Mount pitch','mount_el_deg','#e6b778')]} {...{start,end,time:t,onSeek:seek}}/>
@@ -419,7 +458,19 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         {stats&&[['Commands',stats.upWindows],['Housekeeping',stats.healthWindows],['Imagery',stats.windows]].map(([label,windows])=><p key={label}><strong>{label}</strong> · {windows.map(w=>clock(w.start)+'–'+clock(w.end)).join(', ')||'No eligible interval'}</p>)}
       </details>
     </section>
-    <section id="mission-delivery" tabIndex={-1} ref={ledger} className="mission-panel mission-ledger mission-anchor" aria-labelledby="delivery-title"><header className="mission-section-head"><div><h3 id="delivery-title">Scenario operations and delivery</h3><p>{mission.plan.length} planned {mission.plan.length===1?'target':'targets'} · {mission.modeLabels[read('mission_mode')]} · SOC {fmt(read('soc_pct'))}%</p></div>
+    <section className="mission-panel" aria-label="Ground station configuration">
+      <details className="mission-facts"><summary>Ground station model settings</summary>
+        <p>Nominal slew rates, gain patterns and RF losses are teaching assumptions. This workspace uses simulated RF and software commands.</p>
+        <div className="mission-settings">{[['mount',['azRate','elRate','parkAz','parkEl']],['rf',['feedLoss','antennaTemp','rxTemp','polLoss','ebNo']]].flatMap(([group,fields])=>fields.map(name=>{
+          const [label,unit,min,max]=settingLabels[name];
+          return <label key={name}>{label} · {unit}<input type="number" min={min} max={max} step="any" defaultValue={options[group][name]} key={label+options[group][name]}
+            onBlur={e=>updateNumber(group,name,e.target.value)} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
+        }))}</div>
+      </details>
+    </section></>}
+    </div>
+    <div id="mission-panel-delivery" className="mission-workspace-panel" tabIndex={-1} hidden={panel!=='delivery'}>
+    <section id="mission-delivery" className="mission-panel mission-ledger mission-anchor" aria-labelledby="delivery-title"><header className="mission-section-head"><div><h3 id="delivery-title">Scenario operations and delivery</h3><p>{mission.plan.length} planned {mission.plan.length===1?'target':'targets'} · {mission.modeLabels[read('mission_mode')]} · SOC {fmt(read('soc_pct'))}%</p></div>
       <label>Operations mode<select value={options.auto?'automatic':'manual'} onChange={e=>setOptions(p=>({...p,auto:e.target.value==='automatic'}))}><option value="automatic">Automatic</option><option value="manual">Manual commands</option></select></label>
     </header>
       <div className="mission-operation-status" aria-label="Scenario status">
@@ -466,14 +517,6 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
       </details>
     </section>
     <section className="mission-panel">
-      <details className="mission-facts"><summary>Ground station model settings</summary>
-        <p>Nominal slew rates, gain patterns and RF losses are teaching assumptions. This workspace uses simulated RF and software commands.</p>
-        <div className="mission-settings">{[['mount',['azRate','elRate','parkAz','parkEl']],['rf',['feedLoss','antennaTemp','rxTemp','polLoss','ebNo']]].flatMap(([group,fields])=>fields.map(name=>{
-          const [label,unit,min,max]=settingLabels[name];
-          return <label key={name}>{label} · {unit}<input type="number" min={min} max={max} step="any" defaultValue={options[group][name]} key={label+options[group][name]}
-            onBlur={e=>updateNumber(group,name,e.target.value)} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
-        }))}</div>
-      </details>
       <div className="mission-actions">
         <button onClick={()=>download(active.runId+'-telemetry.csv',csv(result),'text/csv')}>Export telemetry CSV</button>
         <button onClick={()=>download(active.runId+'-events.json',JSON.stringify({schemaVersion:1,runId:active.runId,epochUtc:utc(result.epoch,0),
@@ -482,6 +525,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         <a href={import.meta.env.BASE_URL+'t04-ground-station-addendum.md'} download>Download T04 addendum and verification plan</a>
       </div>
     </section>
+    </div>
     </>}
   </article>;
 }

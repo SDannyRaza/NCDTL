@@ -1,4 +1,4 @@
-﻿.shared-orbital-ui{margin:0;min-width:0}
+.shared-orbital-ui{margin:0;min-width:0}
 .shared-orbital-ui .timebox{margin-top:0}
 .shared-orbital-ui .sim-config-link{text-decoration:none}
 .shared-orbital-ui .timeread{min-height:1.5rem}
@@ -39,7 +39,6 @@
 .bus-lab,.mission-lab{container-type:inline-size}
 @container (min-width:700px){
  .bus-lab .shared-vis-pair,.mission-lab .shared-vis-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
- .mission-lab .mission-chain{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @container (max-width:699px){
  .bus-lab .shared-vis-pair,.mission-lab .shared-vis-pair{grid-template-columns:1fr}

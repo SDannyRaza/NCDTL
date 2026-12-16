@@ -39,3 +39,7 @@
 .pitch-demo-queue progress{width:100%;accent-color:var(--demo-cyan);height:.7rem}
 @media(max-width:900px){.pitch-demo-grid{grid-template-columns:1fr}}
 @media(max-width:500px){.pitch-demo-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-demo-steps button:last-child:nth-child(odd){grid-column:1/-1}.pitch-demo-metrics{gap:.3rem}.pitch-demo-metrics>div{padding:.4rem}.pitch-demo-scenarios button,.pitch-demo-actions button{min-height:44px}}
+.pitch-demo-header{padding:clamp(.65rem,1.5vw,1rem);gap:.5rem}
+.pitch-demo-header h2{font-size:clamp(1.5rem,3.4vw,2.65rem)}
+.pitch-transfer{display:grid;gap:.35rem;margin-top:.5rem;color:var(--demo-cyan);font-size:.86rem}
+.pitch-transfer progress{width:100%;accent-color:var(--demo-cyan)}

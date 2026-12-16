@@ -3,7 +3,6 @@ import {GroundStationMap,GroundStationScene} from './GroundStationScene.jsx';
 import './mission-pitch.css';
 
 const number=(value,places=0)=>Number.isFinite(value)?value.toLocaleString(undefined,{maximumFractionDigits:places,minimumFractionDigits:places}):'—';
-const timestamp=(epoch,t)=>new Date(epoch+t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC';
 
 function metric(label,value,note) {
   return {label,value,note};
@@ -23,7 +22,7 @@ export function pitchSteps(result,pass) {
   ];
   if(mission.plan.length>1)steps.push({label:'Compare',title:'Compare the queue at loss of contact',
     time:pass?Math.min(duration,Math.ceil(pass.end)):duration});
-  return steps.filter(step=>step.time!=null&&step.time<c.time_s.length);
+  return steps.filter(step=>step.time!=null&&step.time<c.time_s.length).sort((a,b)=>a.time-b.time);
 }
 
 function Viewport({step,result,orbit,time,target,renderImage}) {
@@ -39,6 +38,8 @@ function Viewport({step,result,orbit,time,target,renderImage}) {
     <p className="pitch-demo-caption">{{uhf:'UHF array · 437 MHz imagery downlink',vhf:'VHF array · 145.9 MHz simulated command uplink',
       mount:`Rotator · ${number(c.mount_az_deg[time],1)}° azimuth · ${number(c.mount_el_deg[time],1)}° elevation`,
       site:'IST-GS-01 · Tartu reference antenna layout at the simulated Islamabad station'}[part]}.</p>
+    <div className="pitch-transfer"><strong>{number(c.received_B[time])} B received</strong>
+      <progress aria-label="Image bytes received" value={c.received_B[time]} max={mission.frameBytes*mission.plan.length}/></div>
   </div>;
   if(step.label==='Compare')return <div className="pitch-demo-viewport pitch-demo-queue" aria-label="Target queue outcomes">
     {mission.plan.map(target=>{
@@ -57,13 +58,12 @@ function Viewport({step,result,orbit,time,target,renderImage}) {
   </div>;
 }
 
-export default function MissionPitch({result,orbit,pass,onSeek,onOpenWorkspace,onUseDelivery,onUsePriority,onBus,onDownload,
+export default function MissionPitch({result,orbit,steps,time,timeline,onSeek,onOpenWorkspace,onUseDelivery,onUsePriority,onBus,onDownload,
   scenario,onRenderImage}) {
-  const steps=pitchSteps(result,pass);
-  const [index,setIndex]=useState(0);
+  const index=Math.max(0,steps.findLastIndex(item=>item.time<=time));
   const step=steps[Math.min(index,steps.length-1)];
-  const {columns:c,mission,epoch}=result;
-  const t=step.time;
+  const {columns:c,mission}=result;
+  const t=time;
   const target=mission.plan.find(p=>p.index===c.capture_target[t])??mission.plan[0];
   const fixtureLabel=mission.options.training?'Virtual D06-B radio settings':'Candidate radio settings · integration unverified';
   const panels={
@@ -89,16 +89,17 @@ export default function MissionPitch({result,orbit,pass,onSeek,onOpenWorkspace,o
     }
   };
   const {description,metrics}=panels[step.label];
-  function select(i) {setIndex(i);onSeek(steps[i].time);}
+  function select(i) {onSeek(steps[i].time);}
   return <section className="mission-pitch" aria-labelledby="mission-pitch-title">
     <header className="pitch-demo-header">
       <div><p className="pitch-demo-kicker">NCGSA · NCDTL-1</p><h2 id="mission-pitch-title">From orbit to image receipt</h2>
-        <p>Follow a simulated 1U Earth observation mission over Pakistan.</p></div>
+        <p>Play the simulation or scrub the timeline to follow the spacecraft, ground station, and image delivery together.</p></div>
       <div className="pitch-demo-scenarios" aria-label="Demonstration scenario">
         <button type="button" aria-pressed={scenario==='pitch'} onClick={onUseDelivery}>Capture to delivery</button>
         <button type="button" aria-pressed={scenario==='priority'} onClick={onUsePriority}>Priority queue</button>
       </div>
     </header>
+    {timeline}
     <nav className="pitch-demo-steps" aria-label="Mission walkthrough">
       {steps.map((item,i)=><button type="button" key={item.label} aria-current={i===index?'step':undefined} onClick={()=>select(i)}>
         <b>{String(i+1).padStart(2,'0')}</b><span>{item.label}</span>
@@ -106,7 +107,7 @@ export default function MissionPitch({result,orbit,pass,onSeek,onOpenWorkspace,o
     </nav>
     <div className="pitch-demo-grid">
       <div className="pitch-demo-story">
-        <time>{timestamp(epoch,t)}</time><h3>{step.title}</h3><p>{description}</p>
+        <h3>{step.title}</h3><p>{description}</p>
         <dl className="pitch-demo-metrics">{metrics.map(({label,value,note})=><div key={label}><dt>{label}</dt><dd>{value}</dd>{note&&<small>{note}</small>}</div>)}</dl>
         <div className="pitch-demo-actions">
           <button type="button" disabled={index===0} onClick={()=>select(index-1)}>Previous step</button>
