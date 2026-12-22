@@ -179,26 +179,47 @@
   color: #bfd4e2;
 }
 .kb-flashcard {
+  display: block !important;
   position: relative;
   width: min(100%, 680px);
+  height: auto !important;
   min-height: 240px;
   padding: 0 !important;
+  margin: 0 !important;
   background: transparent !important;
   border: 0 !important;
-  perspective: 1100px;
+  box-shadow: none !important;
+  perspective: 1200px;
   text-align: left;
+  white-space: normal !important;
+  overflow: visible !important;
+  cursor: pointer;
+}
+.kb-flashcard-inner {
+  display: grid;
+  width: 100%;
+  min-height: 240px;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kb-flashcard.is-flipped .kb-flashcard-inner {
+  transform: rotateY(180deg);
 }
 .kb-face {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: space-between;
-  gap: 0.8rem;
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 240px;
+  box-sizing: border-box;
   padding: 1.35rem 1.45rem;
   border: 1px solid #386279;
   border-radius: 13px;
   backface-visibility: hidden;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-backface-visibility: hidden;
   background: linear-gradient(155deg, #13283a, #0c1a27 82%);
   box-shadow: 0 14px 36px #040a1266;
 }
@@ -207,10 +228,8 @@
   border-color: #5ac4b799;
   background: linear-gradient(155deg, #11353b, #0c1d28 82%);
 }
-.kb-flashcard.is-flipped .kb-front { transform: rotateY(-180deg); }
-.kb-flashcard.is-flipped .kb-back { transform: rotateY(0deg); }
-.kb-prompt { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: #f4f9ff; line-height: 1.45; }
-.kb-answer { margin: 0; font-size: 1rem; color: #dff8f5; line-height: 1.55; }
+.kb-prompt { display: block; margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: #f4f9ff; line-height: 1.45; font-weight: 600; }
+.kb-answer { display: block; margin: 0; font-size: 1rem; color: #dff8f5; line-height: 1.55; font-weight: 450; }
 .kb-counter { font-size: 0.78rem; color: #9db8cb; font-variant-numeric: tabular-nums; }
 .kb-face small { color: #8eb3c9; font-size: 0.76rem; }
 
@@ -313,5 +332,5 @@
   .kb-def-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kb-face { transition: none; }
+  .kb-flashcard-inner { transition: none; }
 }

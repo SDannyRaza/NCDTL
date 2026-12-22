@@ -220,22 +220,24 @@ export default function KnowledgeBase({ initialModule = 'all' }) {
                 onClick={() => setFlipped((f) => !f)}
                 aria-label={flipped ? 'Show question' : 'Reveal answer'}
               >
-                <div className="kb-face kb-front">
-                  <div className="kb-card-head">
-                    <span className="kb-pill">Module {currentCard.mod.code} · {currentCard.tag}</span>
-                    <span className="kb-counter">{safeCardIdx + 1} / {allCards.length}</span>
-                  </div>
-                  <p className="kb-prompt">{currentCard.q}</p>
-                  <small>Click card to flip →</small>
-                </div>
-                <div className="kb-face kb-back">
-                  <div className="kb-card-head">
-                    <span className="kb-pill ok">Answer</span>
-                    <span className="kb-counter">{currentCard.tag}</span>
-                  </div>
-                  <p className="kb-answer">{currentCard.a}</p>
-                  <small>Click to flip back</small>
-                </div>
+                <span className="kb-flashcard-inner">
+                  <span className="kb-face kb-front">
+                    <span className="kb-card-head">
+                      <span className="kb-pill">Module {currentCard.mod.code} · {currentCard.tag}</span>
+                      <span className="kb-counter">{safeCardIdx + 1} / {allCards.length}</span>
+                    </span>
+                    <span className="kb-prompt">{currentCard.q}</span>
+                    <small>Click card to flip →</small>
+                  </span>
+                  <span className="kb-face kb-back">
+                    <span className="kb-card-head">
+                      <span className="kb-pill ok">Answer</span>
+                      <span className="kb-counter">{currentCard.tag}</span>
+                    </span>
+                    <span className="kb-answer">{currentCard.a}</span>
+                    <small>Click to flip back</small>
+                  </span>
+                </span>
               </button>
 
               <div className="kb-flash-actions">
