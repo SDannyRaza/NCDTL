@@ -121,7 +121,7 @@ export default function StkBusPanel({ result, time, inertia }) {
           <span className="stk-badge"><TermHint id="SEET" /></span>
           <span>5-Node Thermal (<TermHint id="Albedo" /> + Earth IR) &amp; Environmental Disturbance Torques</span>
         </span>
-        <span className="stk-badge ok">Phase C Calibrated Model</span>
+        <span className="stk-badge">Illustrative 5-Node SEET</span>
       </summary>
       <div className="stk-fold-body">
         <div className="stk-controls">
@@ -138,6 +138,9 @@ export default function StkBusPanel({ result, time, inertia }) {
             <input type="number" min="0.1" max="20" step="0.2" value={resDipole} onChange={e => setResDipole(Math.max(0.1, Number(e.target.value) || 1))} />
           </label>
         </div>
+        <p style={{ margin: '0 0 10px', fontSize: 11.5, color: '#95adc2' }}>
+          Model scope: representative 1U areas, conductances, and steady loads loosely coupled to the W03 2-node thermal run (not TVAC-calibrated). Disturbance torque drag uses static exponential density at 1.0× solar flux.
+        </p>
 
         {analysis && (
           <>

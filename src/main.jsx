@@ -179,7 +179,7 @@ function Artwork({ name, sizes, priority = false, className }) {
   return <img className={className} src={asset(`images/cards/${name}-768.webp`)}
     srcSet={widths.map(w => `${asset(`images/cards/${name}-${w}.webp`)} ${w}w`).join(", ")}
     sizes={sizes} alt="" aria-hidden="true" draggable="false"
-    loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />;
+    loading={priority ? "eager" : "lazy"} decoding={priority ? "sync" : "async"} fetchPriority={priority ? "high" : "auto"} />;
 }
 
 function LandingHero({ heading }) {
@@ -204,6 +204,12 @@ function LandingHero({ heading }) {
           <button className="landing-module-link" type="button" onClick={openModules}>Explore the modules</button>
           <a href="#week-1/orbital-simulation" onMouseEnter={() => prefetchWorkspace(1)} onFocus={() => prefetchWorkspace(1)}>Open orbital simulator <Icon name="orbit" size={19}/></a>
         </div>
+        <dl className="landing-hero-metrics" aria-label="Laboratory snapshot">
+          <div><dt>Spacecraft</dt><dd>1U Optical CubeSat</dd></div>
+          <div><dt>Modules</dt><dd>5 Coupled Stages</dd></div>
+          <div><dt>Cadence</dt><dd>1 s · 86,401 / 24 h</dd></div>
+          <div><dt>Verification</dt><dd>198 Tests Passing</dd></div>
+        </dl>
       </div>
     </section>
   );
@@ -705,19 +711,29 @@ function App() {
                 <LandingHero heading={heading} />
                 <div className="landing-content">
                   <aside className="landing-capabilities" aria-label="Dashboard capabilities and validation">
-                    <p><strong>Follow a Pakistan imaging mission from orbit selection to checksum-verified delivery.</strong> Inspect the candidate 1U design, its simulated bus, and the assumptions behind the ground link.</p>
-                    <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={17}/></a>
+                    <p><strong>Follow a Pakistan imaging mission from orbit selection to checksum-verified delivery.</strong> Inspect the candidate 1U design, coupled bus physics, and ground-link evidence.</p>
+                    <div className="landing-cap-links">
+                      <a href="#knowledge-base" onMouseEnter={() => prefetchWorkspace("kb")} onFocus={() => prefetchWorkspace("kb")}>Mission Knowledge Base <Icon name="book" size={16}/></a>
+                      <a href="#week-2/readiness">Engineering readiness <Icon name="arrow" size={16}/></a>
+                    </div>
                   </aside>
                   <section className="section landing-modules" aria-labelledby="course-sections-heading">
                     <div className="section-heading">
                       <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading" tabIndex={-1}>Engineering modules</h2></div>
                       <span className="section-note">{weeks.length} interactive modules</span>
                     </div>
+                    <ol className="landing-flow-strip" aria-label="Connected digital twin pipeline">
+                      <li>Orbit</li>
+                      <li>1U Design</li>
+                      <li>Bus Physics</li>
+                      <li>Payload &amp; RF</li>
+                      <li>Verification &amp; HIL</li>
+                    </ol>
                     <div className="landing-card-grid">
                       {weeks.map((w, i) => (
                         <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} onMouseEnter={() => prefetchWorkspace(w.number)} onFocus={() => prefetchWorkspace(w.number)} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
                           <div className="landing-card-media">
-                            <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" />
+                            <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" priority />
                             <div className="landing-card-overlay" />
                             <div className="landing-card-meta"><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
                           </div>

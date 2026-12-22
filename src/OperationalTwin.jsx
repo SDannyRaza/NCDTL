@@ -705,7 +705,7 @@ export default function OperationalTwin({ orbit, configuration, onEvidence }) {
           </div>
           <p style={{ fontSize: 12, color: '#9fb4c7', marginTop: 10 }}>
             Hardware frame contract (JSON per line): <code>{`{"soc_pct":78.2,"structure_C":21.5,"pointing_deg":0.42,"rssi_dBm":-106.4}`}</code>.
-            Clearly distinguished: Simulated FlatSat mode validates software loops; flight qualification requires real calibrated hardware.
+            Clearly distinguished: Simulated FlatSat mode validates software loops; the live twin reference couples <code>bus-physics.js</code> (excluding mission payload/radio load spikes). Flight qualification requires real calibrated hardware.
           </p>
         </>
       )}
@@ -829,7 +829,7 @@ export default function OperationalTwin({ orbit, configuration, onEvidence }) {
       {subTab === 'mc' && (
         <div>
           <p style={{ fontSize: 13, color: '#a9bacb', margin: '0 0 12px' }}>
-            Run a seeded Monte Carlo dispersion campaign inside a Web Worker perturbing <code>C<sub>d</sub></code> (±8%), mass (±3%), drag area (±5%), solar flux (±18%), Earth albedo (±0.05), RF EIRP (±1.2 dB), rain rate, and initial SOC (±2%) to quantify Phase C <code>3σ</code> margins.
+            Run a seeded Monte Carlo dispersion campaign inside a Web Worker perturbing <code>C<sub>d</sub></code> (±8%), mass (±3%), drag area (±5%), solar flux (±18%), Earth albedo (±0.05), RF EIRP (±1.2 dB), rain rate, and initial SOC (±2%) to quantify Phase C <code>3σ</code> margins. <em>Model scope:</em> RF margin and deorbit lifetime evaluate <code>rfPassPhysics</code> and <code>estimateDeorbitLifetime</code> directly per trial; minimum SOC and peak structure temperature use fast orbit-averaged analytic dispersion proxies rather than full 24 h <code>simulateBus</code> runs.
           </p>
           <div className="stk-controls">
             <label>Trials (N)

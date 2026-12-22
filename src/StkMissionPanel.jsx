@@ -143,6 +143,7 @@ export default function StkMissionPanel({ result, time, orbit, pass }) {
               ? `Satellite is moving away — radio waves stretch (${fmt(rfNow.dopplerKhz, 2)} kHz).`
               : 'Near peak overhead pass — Doppler crosses zero.'}{' '}
           Camera blur is <b>{fmt(optNow.smearPx, 2)} px</b> ({optNow.smearPx <= 1 ? 'sharp — under 1 px limit' : 'blurry — shorten exposure'}). Adding <TermHint id="FEC" /> coding helps offset <TermHint id="ITU-R P.618" /> rain loss.
+          {freqMHz > 437 && ' Note: S/X-Band links here keep the representative UHF baseline hardware (27 dBm TX, 2 dBi SC patch, 12 dBi GS antenna, 9.6 kbps); real S/X-Band missions use directional high-gain dishes.'}
         </p>
         <div className="stk-kpi-strip">
           <div>
@@ -151,7 +152,7 @@ export default function StkMissionPanel({ result, time, orbit, pass }) {
             <small>Rx {fmt(rfNow.receivedFreqMHz, 5)} MHz</small>
           </div>
           <div>
-            <span>Calibrated RF Margin</span>
+            <span>Representative RF Margin</span>
             <strong>{fmt(rfNow.marginDb, 2)} dB</strong>
             <small>{useItu ? 'ITU-R' : 'Airmass'} Gas {fmt(rfNow.gasLossDb, 2)} · Rain {fmt(rfNow.rainLossDb, 2)} dB · FEC +{fmt(rfNow.fecGainDb, 1)}</small>
           </div>
@@ -201,7 +202,7 @@ export default function StkMissionPanel({ result, time, orbit, pass }) {
               </svg>
               );
             })() : (
-              <p style={{ fontSize: 12, color: '#9fb4c7' }}>Select an active pass window to plot the 437 MHz Doppler S-curve.</p>
+              <p style={{ fontSize: 12, color: '#9fb4c7' }}>Select an active pass window to plot the {freqMHz >= 1000 ? `${(freqMHz / 1000).toFixed(1)} GHz` : `${freqMHz} MHz`} Doppler S-curve.</p>
             )}
             <div className="stk-table-wrap" style={{ marginTop: 10 }}>
               <table>

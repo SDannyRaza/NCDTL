@@ -1,0 +1,28 @@
+HOME 1600 [[112, 523, 448, 337], [576, 523, 448, 337], [1040, 523, 448, 337], [112, 875, 680, 337], [808, 875, 680, 337]] overflow False
+HOME 1440 [[29, 523, 450, 334], [495, 523, 450, 334], [961, 523, 450, 334], [29, 872, 683, 334], [728, 872, 683, 334]] overflow False
+HOME 1024 [[20, 511, 317, 284], [353, 511, 317, 284], [687, 511, 317, 284], [20, 810, 484, 284], [520, 810, 484, 284]] overflow False
+HOME 768 [[16, 546, 362, 302], [390, 546, 362, 302], [16, 859, 362, 302], [390, 859, 362, 302], [16, 1173, 736, 302]] overflow False
+HOME 390 [[12, 702, 366, 296], [12, 1010, 366, 296], [12, 1317, 366, 296], [12, 1625, 366, 296], [12, 1933, 366, 296]] overflow False
+HOME 320 [[12, 794, 296, 296], [12, 1102, 296, 296], [12, 1409, 296, 296], [12, 1717, 296, 296], [12, 2025, 296, 296]] overflow False
+WORKBENCH [[253, 460, 1158, 546]] [[420, 460, 742, 545]] [[1162, 460, 248, 545]]
+DESIGNER 1600 overflow False cards [[256, 231, 319, 306], [587, 231, 319, 306], [918, 231, 319, 306], [1249, 231, 319, 306], [256, 550, 429, 306], [697, 550, 429, 306], [1139, 550, 429, 306]] workbench [[256, -1919, 1312, 546]]
+DESIGNER 1440 overflow False cards [[253, 251, 281, 306], [545, 251, 281, 306], [838, 251, 281, 306], [1131, 251, 281, 306], [253, 569, 378, 306], [643, 569, 378, 306], [1033, 569, 378, 306]] workbench [[253, -1920, 1158, 546]]
+DESIGNER 1024 overflow False cards [[244, 717, 374, 306], [630, 717, 374, 306], [244, 1035, 374, 306], [630, 1035, 374, 306], [244, 1353, 374, 306], [630, 1353, 374, 306], [244, 1672, 759, 306]] workbench [[244, -1929, 759, 928]]
+DESIGNER 768 overflow False cards [[16, 799, 362, 306], [390, 799, 362, 306], [16, 1118, 362, 306], [390, 1118, 362, 306], [16, 1436, 362, 306], [390, 1436, 362, 306], [16, 1754, 736, 306]] workbench [[16, -1896, 736, 915]]
+DESIGNER 390 overflow False cards [[12, 1844, 366, 323], [12, 2179, 366, 323], [12, 2514, 366, 323], [12, 2850, 366, 323], [12, 3185, 366, 323], [12, 3520, 366, 323], [12, 3856, 366, 323]] workbench [[12, -1746, 366, 1423]]
+DESIGNER 320 overflow False cards [[12, 3656, 296, 323], [12, 3991, 296, 323], [12, 4326, 296, 323], [12, 4662, 296, 323], [12, 4997, 296, 323], [12, 5332, 296, 323], [12, 5668, 296, 323]] workbench [[12, -161, 296, 1437]]
+Tree selection, focus and exploded mode PASS
+Study navigation PASS
+VIEW week-1/orbital-simulation 1440 overflow False
+VIEW week-1/orbital-simulation 390 overflow False
+VIEW week-1/optimization 1440 overflow False
+VIEW week-1/optimization 390 overflow False
+VIEW week-1/mathematics 1440 overflow False
+VIEW week-1/mathematics 390 overflow False
+VIEW week-1/payload 1440 overflow False
+VIEW week-1/payload 390 overflow False
+VIEW week-2/reference-budgets 1440 overflow False
+VIEW week-2/reference-budgets 390 overflow False
+VIEW week-3 1440 overflow False
+VIEW week-3 390 overflow False
+PAGE ERRORS []

@@ -1,0 +1,21 @@
+{
+  "imaging": {
+    "count": 90,
+    "maxGap": 80650,
+    "minGap": 90,
+    "meanGap": 28217.415730337078,
+    "score": 80650,
+    "edgeStart": 17740,
+    "edgeEnd": 62910
+  },
+  "communication": {
+    "count": 60,
+    "maxGap": 47850,
+    "minGap": 38550,
+    "meanGap": 43278.813559322036,
+    "score": 47850,
+    "edgeStart": 17610,
+    "edgeEnd": 20940
+  },
+  "samples": 259201
+}

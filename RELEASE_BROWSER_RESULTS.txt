@@ -1,0 +1,14 @@
+DESKTOP [[251, 365, 1087, 531]] [[418, 409, 671, 369]] [[418, 833, 671, 63]] overflow False
+PRESENTATION [[16, 171, 1334, 584]] [[183, 215, 918, 476]] overflow False
+DESIGNER 1600 overflow False
+DESIGNER 1366 overflow False
+DESIGNER 1024 overflow False
+DESIGNER 768 overflow False
+DESIGNER 390 overflow False
+MOBILE TOUCH [['Assembled', 44], ['Cutaway / internal', 44], ['Exploded', 44], ['Selected component', 44], ['Focus view', 44], ['Show all', 44], ['Export OBJ', 44], ['Structure\nP01 · 1 unit', 44], ['Avionics\nP02 · 1 unit', 44], ['Battery\nP03 · 1 unit', 44], ['Solar array\nP04 · 4 units', 44], ['ADCS\nP06 · 1 unit', 44], ['Antenna\nP12 · 1 unit', 44], ['Optical payload\nP13 · 1 unit', 44], ['Front', 44], ['Side', 44], ['Near top', 44], ['Isometric', 44]]
+DESIGNER 320 overflow False
+AUDIT False
+ORBIT [[615, 490, 706, 380]] False
+ORBIT PRESENT [[456, 231, 876, 445]]
+OPT False
+ERRORS []

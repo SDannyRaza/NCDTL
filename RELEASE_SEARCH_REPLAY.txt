@@ -1,0 +1,2 @@
+Evaluating at 30 s 356 356
+Full regional search replay matched every ranked trial and selected 30-second validation exactly: 356 2848 564.0075372161459 28.81 80760

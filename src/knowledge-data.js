@@ -76,7 +76,7 @@ export const KB_MODULES = Object.freeze([
     ],
     labs: [
       { title: 'Compare SGP4 vs RK45 HPOP', goal: 'See how drag, C22/S22, and Sun/Moon pull an orbit away from zero-drag SGP4.', steps: ['Open STK Astrogator in Section 1.', 'Switch Atmosphere between Harris–Priester and Exponential.', 'Switch Solar flux scale from 1.0× to 4.0× (storm).'], expect: 'Position divergence jumps sharply during geomagnetic storms while RK45 stays within meters of RK4.', href: '#week-1/orbital-simulation' },
-      { title: 'Pass the FCC 5-Year Rule', goal: 'Size a drag sail for your active altitude.', steps: ['Inside STK Astrogator, locate Deorbit Lifetime.', 'Set Optional drag sail area to 0.0 m² and note nominal years.', 'Increase sail area until the badge turns green (FCC 5-Yr OK).'], expect: 'A 0.5 m² sail drops a 1U 564 km orbit well under 5 years.', href: '#week-1/orbital-simulation' },
+      { title: 'Pass the FCC 5-Year Rule', goal: 'Size a drag sail for your active altitude at solar minimum.', steps: ['Inside STK Astrogator, set Solar flux scale to Solar min (0.5×).', 'Locate Deorbit Lifetime, set Optional drag sail area to 0.0 m², and note nominal years (> 5 yr at 564 km).', 'Increase sail area until the badge turns green (FCC 5-Yr OK).'], expect: 'At solar min (0.5×), nominal 564 km takes ~6.1 yr (fails FCC), while a 0.5 m² sail drops it to ~0.19 yr (FCC 5-Yr OK). At nominal mean flux (1.0×), 564 km is already ~3.1 yr.', href: '#week-1/orbital-simulation' },
     ],
     definitions: [
       { term: 'CONOPS (Concept of Operations)', symbol: '—', source: 'D01 / L01', def: 'Defines how the mission operates end-to-end — target selection, imaging, onboard storage, downlink, ground operations, and constraints.' },

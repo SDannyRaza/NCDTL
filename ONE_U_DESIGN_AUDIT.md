@@ -1,0 +1,21 @@
+# NCDTL strict 1U design and visualization audit
+
+## Scope and sources
+Active assembly: 100 × 100 × 113.5 mm stowed 1U. The former 3U trade is superseded. Original course documents, orbit studies and D05 fixtures are preserved as historical/reference material, not as current payload predictions. AABB envelopes and procedural meshes are not manufacturer CAD. All nominal specifications and price references are linked in `src/premium-data.js` and `public/research/premium-component-register.json`. Product-family EUR ranges are not binding procurement quotes.
+
+- EnduroSat 1U structure: archived 2018 dimension drawing; 98 g historical allocation; obtain current STEP.
+- EXA ICEPS: vendor catalogue lists 96 × 96 × 25 mm and 100 g. Modular EPS/OBC/radio options must be specified.
+- EXA BA01/S: vendor listing 89 × 95 × 7 mm, 125 g nominal, 22.2 Wh; charge interface and variant unresolved.
+- EnduroSat 1U X/Y panel: distributor and historical datasheet, 2.4 W peak, 44 g allocation; panel body only, exact connector protrusions unresolved.
+- Serenum VAC02 RW25: 94 × 94 × 27 mm central unit, 414.4 g central; 424.3 g total package. External sensor models and harness are not placed; total mass is approximated at central unit for inertia. 0.6 mN m s and 0.2 mN m per axis. Exact sensor placement, rails and pointing unresolved.
+- ISISPACE VHF/UHF antenna: 98 × 98 × 7 mm stowed; 90 g allocation. No deployed model or validated radio interface.
+- CrystalSpace CS-101 Kikas: 42 × 25 × 45 mm, 50 g, 5 MP; selected lens, mounting, FOV, GSD, pointing, exposure and compression unknown. Full current product brief is manufacturer-requested. Comparison PDF is linked externally.
+
+## Geometry and budget
+7 distinct records, 10 instances, nominal/allocation mass 1063.3 g; excludes unresolved harness, mounts and other integration overhead except that VAC02 uses the total package mass. Partial two-component family price range EUR 24,900–75,425. Internal box volume sum 0.575407 L; not occupied/usable volume. All generated vertices contained in the nominal external envelope. Four component envelope intersections (ICEPS versus lateral panels) and 32 conservative simplified rail/rim intersections remain. Some frame contacts may be intended mounting interfaces; none are waived. The layout is not a verified assembly or flight release. Box-inertia estimate assumes uniform mass and ignores actual mass distribution. Centre of mass z ≈ +16.55 mm: provisional and potentially incompatible with a deployer requirement; not accepted as a flight mass-properties solution.
+
+## Graphics
+Week 2: assembled/cutaway/exploded/selected-component views, drag, zoom, view presets, body axes, native WebGL depth buffer with SVG fallback, approximate SVG polygon picking and export of the same procedural solids as OBJ in mm. GPU path and browser interactions remain untested here. Week 1: geographic orthographic globe remains the original canvas renderer; adds radial and velocity vectors, IST contact line, view presets, and enlarged shared default 1U mesh aligned to a conceptual instantaneous nadir/along-track frame. The inset uses default BOM, not live Week 2 quantity edits; no dynamic attitude propagation. No STK engine, imagery service, terrain, hardware-level CAD or equivalent certification is claimed. Reference: https://help.agi.com/stk/Content/training/WorkingWithVectors.htm.
+
+## Tests actually executed
+`npm test`: 38/38 passed after final source changes, including exact nominal local mesh envelope, all stowed transformed vertices, proper rotations, outward face normals, solar cosine cases, mass/cost arithmetic, collision visibility, and nadir frame handedness. All existing orbital/academic fixtures passed. JSX transpilation via TypeScript temporary harness passed; this is not a Vite production build. Chromium attempted navigation to local server and returned ERR_BLOCKED_BY_ADMINISTRATOR; no live graphics, WebGL, mobile layout or interaction claims. Windows native dependencies bundled as before, not executable on this Linux host. Production build and Windows launcher untested. No optimization rerun is justified until new camera geometry is set. Prior xScape50 optimization results are historical only.

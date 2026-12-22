@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ORB } from './orbit.js';
-import { SAMPLE_TLES, parseTLE, propagateHPOP, eclipseFactor, estimateDeorbitLifetime } from './stk-physics.js';
+import { STK_CONST, SAMPLE_TLES, parseTLE, propagateHPOP, eclipseFactor, estimateDeorbitLifetime } from './stk-physics.js';
 import { exportCCSDS_OEM, exportKML, exportCZML } from './stk-export.js';
 import { TermHint } from './TermHint.jsx';
 import './stk-panels.css';
@@ -137,7 +137,7 @@ export default function StkOrbitLab({ currentEpoch, onLoadTle }) {
       if (ec.state === 'Penumbra') penumbraCount++;
       penumbra.push([hHrs, ec.nu * 100]);
     }
-    const mu = 398600.4418;
+    const mu = STK_CONST.MU_KM3_S2;
     const ballistic = (cd * areaM2) / Math.max(0.05, massKg); // m^2/kg
     // Integrate secular drag decay da/dt = -rho * (Cd*A/m) * sqrt(mu * a) without J2 osculating aliasing
     let decayM = 0;
@@ -246,7 +246,7 @@ export default function StkOrbitLab({ currentEpoch, onLoadTle }) {
           <label>Solar flux scale (F10.7 proxy)
             <select value={solarFlux} onChange={e => setSolarFlux(Number(e.target.value))}>
               <option value={0.5}>Solar min (0.5×)</option>
-              <option value={1.0}>Nominal mean (1.0×)</option>
+              <option value={1.0}>Nominal mean (1.0× · F10.7≈150)</option>
               <option value={2.2}>Solar active (2.2×)</option>
               <option value={4.0}>Geomagnetic storm (4.0×)</option>
             </select>
@@ -357,7 +357,7 @@ export default function StkOrbitLab({ currentEpoch, onLoadTle }) {
             </div>
             <div className="stk-grid-2">
               <MiniLineChart
-                title="Altitude Evolution — SGP4 (B*=0) vs RK4 HPOP (Drag + SRP)"
+                title={`Altitude Evolution — SGP4 (B*=0) vs ${integrator.toUpperCase()} HPOP (Drag + SRP)`}
                 yLabel="km"
                 series={[
                   { label: 'HPOP (J2–J4 + Drag + SRP)', color: '#79ddd7', pts: comparison.altHpop },

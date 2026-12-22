@@ -8,16 +8,11 @@
 }
 
 @keyframes gt-drift {
-  0% { transform: scale(1.03) translate3d(0, 0, 0); }
-  100% { transform: scale(1.1) translate3d(-1.5%, -0.8%, 0); }
-}
-@keyframes gt-sweep {
-  0%, 100% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
-  20% { opacity: 1; }
-  55% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.045); }
 }
 @keyframes gt-stage-in {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes gt-timer {
@@ -73,16 +68,10 @@
   object-fit: cover;
   object-position: 70% 42%;
   opacity: 0.72;
-  will-change: transform;
-  animation: gt-drift 28s ease-in-out infinite alternate;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.guided-hero-sweep {
-  position: absolute;
-  inset: 0;
-  width: 38%;
-  background: linear-gradient(90deg, transparent, #8ae3ee14, transparent);
-  animation: gt-sweep 13s ease-in-out infinite;
-}
+.guided-hero:hover .guided-hero-art { transform: scale(1.02); }
+.guided-hero-sweep { display: none; }
 
 .guided-hero-top {
   display: flex;
@@ -289,7 +278,7 @@
 .guided-visual {
   padding: clamp(0.95rem, 1.8vw, 1.45rem);
   min-width: 0;
-  animation: gt-stage-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gt-stage-in 0.22s ease-out both;
 }
 .guided-story {
   display: grid;

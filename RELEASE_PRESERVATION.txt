@@ -1,0 +1,9 @@
+Exact byte-for-byte comparison against previous complete ZIP:
+src/orbit.js
+src/optimization.js
+src/premium-data.js
+src/premium-geometry.js
+src/payload.js
+src/regional-reference.json
+src/phase-reference.json
+src/regional-convergence.json

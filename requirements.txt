@@ -1,0 +1,3 @@
+# The dashboard is a frontend-only Node/Vite application; use package-lock.json.
+# Python is needed only for optional course-catalogue maintenance scripts.
+PyMuPDF>=1.24,<2

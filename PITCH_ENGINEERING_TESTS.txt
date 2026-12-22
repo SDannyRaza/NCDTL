@@ -1,0 +1,266 @@
+
+> ncdtl-mission-control@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Worked values trace actual SGP4 output, ENU range, solar vector and geodetic latitude
+ok 1 - Worked values trace actual SGP4 output, ENU range, solar vector and geodetic latitude
+  ---
+  duration_ms: 11.041464
+  type: 'test'
+  ...
+# Subtest: Academic equations render with KaTeX and every annotated symbol has a definition
+ok 2 - Academic equations render with KaTeX and every annotated symbol has a definition
+  ---
+  duration_ms: 76.029092
+  type: 'test'
+  ...
+# Subtest: All 356 candidates satisfy SGP4 secular solar precession and rational repeat constraints
+ok 3 - All 356 candidates satisfy SGP4 secular solar precession and rational repeat constraints
+  ---
+  duration_ms: 342.680872
+  type: 'test'
+  ...
+# Subtest: Propagated ascending-node crossings close over 1 and 30 days
+ok 4 - Propagated ascending-node crossings close over 1 and 30 days
+  ---
+  duration_ms: 1.190561
+  type: 'test'
+  ...
+# Subtest: Camera half-FOV follows smaller detector dimension; geometric horizon is respected
+ok 5 - Camera half-FOV follows smaller detector dimension; geometric horizon is respected
+  ---
+  duration_ms: 0.122544
+  type: 'test'
+  ...
+# Subtest: Independent line-of-sight ray geometry agrees with regional central-angle gate
+ok 6 - Independent line-of-sight ray geometry agrees with regional central-angle gate
+  ---
+  duration_ms: 117.567105
+  type: 'test'
+  ...
+# Subtest: Paper examples: HJ-1A 4 days, P6 5 days including cyclic closing gap
+ok 7 - Paper examples: HJ-1A 4 days, P6 5 days including cyclic closing gap
+  ---
+  duration_ms: 0.3127
+  type: 'test'
+  ...
+# Subtest: SSO at 500 km is retrograde with annual nodal precession
+ok 8 - SSO at 500 km is retrograde with annual nodal precession
+  ---
+  duration_ms: 0.896626
+  type: 'test'
+  ...
+# Subtest: Paper subcycles and cyclic closing gap
+ok 9 - Paper subcycles and cyclic closing gap
+  ---
+  duration_ms: 0.821703
+  type: 'test'
+  ...
+# Subtest: Candidate roots obey repeat and coverage constraints and Pareto dominance
+ok 10 - Candidate roots obey repeat and coverage constraints and Pareto dominance
+  ---
+  duration_ms: 12.863699
+  type: 'test'
+  ...
+# Subtest: Invalid searches are rejected
+ok 11 - Invalid searches are rejected
+  ---
+  duration_ms: 0.463035
+  type: 'test'
+  ...
+# Subtest: Original 40 m GSD constraint is infeasible for XCAM standard lens
+ok 12 - Original 40 m GSD constraint is infeasible for XCAM standard lens
+  ---
+  duration_ms: 4.076559
+  type: 'test'
+  ...
+# Subtest: 24 h propagation produces finite states
+ok 13 - 24 h propagation produces finite states
+  ---
+  duration_ms: 49.403119
+  type: 'test'
+  ...
+# Subtest: 168 h propagation produces finite states
+ok 14 - 168 h propagation produces finite states
+  ---
+  duration_ms: 98.745925
+  type: 'test'
+  ...
+# Subtest: 336 h propagation produces finite states
+ok 15 - 336 h propagation produces finite states
+  ---
+  duration_ms: 130.869092
+  type: 'test'
+  ...
+# Subtest: 720 h propagation produces finite states
+ok 16 - 720 h propagation produces finite states
+  ---
+  duration_ms: 283.192671
+  type: 'test'
+  ...
+# Subtest: Exact approved titles and all participant files preserved
+ok 17 - Exact approved titles and all participant files preserved
+  ---
+  duration_ms: 64.409839
+  type: 'test'
+  ...
+# Subtest: Mean orbital period at 500 km is plausible and increases with altitude
+ok 18 - Mean orbital period at 500 km is plausible and increases with altitude
+  ---
+  duration_ms: 0.386231
+  type: 'test'
+  ...
+# Subtest: Lazy course metadata, search and all document previews reproduce authoritative course data exactly
+ok 19 - Lazy course metadata, search and all document previews reproduce authoritative course data exactly
+  ---
+  duration_ms: 44.556603
+  type: 'test'
+  ...
+# Subtest: Responsive artwork variants exist and are smaller than original JPEGs at 768px
+ok 20 - Responsive artwork variants exist and are smaller than original JPEGs at 768px
+  ---
+  duration_ms: 5.066772
+  type: 'test'
+  ...
+# Subtest: 1U candidate records have traceable dimensions and prices in EUR
+ok 21 - 1U candidate records have traceable dimensions and prices in EUR
+  ---
+  duration_ms: 0.808386
+  type: 'test'
+  ...
+# Subtest: all seven meshes match the declared envelope and all stowed vertices are inside 1U
+ok 22 - all seven meshes match the declared envelope and all stowed vertices are inside 1U
+  ---
+  duration_ms: 6.488732
+  type: 'test'
+  ...
+# Subtest: proper rotations, outward solar normals and solar power
+ok 23 - proper rotations, outward solar normals and solar power
+  ---
+  duration_ms: 0.565231
+  type: 'test'
+  ...
+# Subtest: structure intersections and budget uncertainties remain explicit
+ok 24 - structure intersections and budget uncertainties remain explicit
+  ---
+  duration_ms: 5.173914
+  type: 'test'
+  ...
+# Subtest: nadir reference is right handed and camera minus Z points towards Earth
+ok 25 - nadir reference is right handed and camera minus Z points towards Earth
+  ---
+  duration_ms: 0.304078
+  type: 'test'
+  ...
+# Subtest: Five axial hardware layers total 96 mm and do not intersect one another
+ok 26 - Five axial hardware layers total 96 mm and do not intersect one another
+  ---
+  duration_ms: 0.205258
+  type: 'test'
+  ...
+# Subtest: Clearance checks detect reintroduced geometry conflicts and oversized panels
+ok 27 - Clearance checks detect reintroduced geometry conflicts and oversized panels
+  ---
+  duration_ms: 0.881927
+  type: 'test'
+  ...
+# Subtest: Reference full grid: 356 RSSOs, 2848 orbit/tilt combinations, ranked finite regional scores
+ok 28 - Reference full grid: 356 RSSOs, 2848 orbit/tilt combinations, ranked finite regional scores
+  ---
+  duration_ms: 0.806464
+  type: 'test'
+  ...
+# Subtest: Pakistan and RF event validation independently reproduces stored reference; 10 s convergence
+ok 29 - Pakistan and RF event validation independently reproduces stored reference; 10 s convergence
+  ---
+  duration_ms: 1308.870698
+  type: 'test'
+  ...
+# Subtest: Swept geometry agrees with single-angle regional gate; station coordinates do not define Pakistan imaging
+ok 30 - Swept geometry agrees with single-angle regional gate; station coordinates do not define Pakistan imaging
+  ---
+  duration_ms: 17.382541
+  type: 'test'
+  ...
+# Subtest: Small fresh optimization executes full worker-compatible search and returns separate timelines
+ok 31 - Small fresh optimization executes full worker-compatible search and returns separate timelines
+  ---
+  duration_ms: 148.099999
+  type: 'test'
+  ...
+# Subtest: 10 s phase refinement has 384 ranked trials and reproduces the XCAM optimum
+ok 32 - 10 s phase refinement has 384 ranked trials and reproduces the XCAM optimum
+  ---
+  duration_ms: 538.302282
+  type: 'test'
+  ...
+# Subtest: D05-C fixture values are reproduced without counting the battery twice
+ok 33 - D05-C fixture values are reproduced without counting the battery twice
+  ---
+  duration_ms: 2.213339
+  type: 'test'
+  ...
+# Subtest: component quantities and RF range update budgets and risks
+ok 34 - component quantities and RF range update budgets and risks
+  ---
+  duration_ms: 0.49868
+  type: 'test'
+  ...
+# Subtest: solar panel count changes the energy estimate and missing solar is flagged
+ok 35 - solar panel count changes the energy estimate and missing solar is flagged
+  ---
+  duration_ms: 0.250427
+  type: 'test'
+  ...
+# Subtest: selected premium camera preserves the Task 02 C11 mass and envelope
+ok 36 - selected premium camera preserves the Task 02 C11 mass and envelope
+  ---
+  duration_ms: 0.434023
+  type: 'test'
+  ...
+# Subtest: stock KissCAM wide-angle lens fails the 40 m nadir GSD constraint
+ok 37 - stock KissCAM wide-angle lens fails the 40 m nadir GSD constraint
+  ---
+  duration_ms: 0.295475
+  type: 'test'
+  ...
+# Subtest: every Week 2 academic equation renders
+ok 38 - every Week 2 academic equation renders
+  ---
+  duration_ms: 35.969778
+  type: 'test'
+  ...
+# Subtest: D05-C RF fixture and XCAM raw image pass equivalents
+ok 39 - D05-C RF fixture and XCAM raw image pass equivalents
+  ---
+  duration_ms: 0.938832
+  type: 'test'
+  ...
+# Subtest: per-target diagnostic exposes uncovered Pakistan samples hidden by the any-part score
+ok 40 - per-target diagnostic exposes uncovered Pakistan samples hidden by the any-part score
+  ---
+  duration_ms: 222.545742
+  type: 'test'
+  ...
+# Subtest: Historical per-target study remains archived and is not used as current XCAM results
+ok 41 - Historical per-target study remains archived and is not used as current XCAM results
+  ---
+  duration_ms: 2.540872
+  type: 'test'
+  ...
+# Subtest: 30-day baseline and selected orbit have separate imaging and RF events with a shared comparison basis
+ok 42 - 30-day baseline and selected orbit have separate imaging and RF events with a shared comparison basis
+  ---
+  duration_ms: 587.355824
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2406.976509

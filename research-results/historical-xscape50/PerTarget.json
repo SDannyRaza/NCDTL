@@ -1,0 +1,1097 @@
+{
+  "modelVersion": 1,
+  "generatedUtc": "2026-12-09T04:57:12.036Z",
+  "settingsDigestSha256": "8684a0a047d48b642cd073fd80c8e75bc21edae7a260d020f4a0b0e9e52d3299",
+  "settings": {
+    "inputs": {
+      "low": 400,
+      "high": 800,
+      "days": 30,
+      "tilt": 35.48,
+      "lap": 10,
+      "gsd": 40,
+      "ltan": 10.5,
+      "phase": 0,
+      "epoch": "2026-11-23T00:00:00",
+      "horizon": 30,
+      "coverage": false
+    },
+    "link": {
+      "frequencyMHz": 437,
+      "txDbm": 27,
+      "spacecraftGainDbi": 0,
+      "groundGainDbi": 12,
+      "otherLossDb": 3,
+      "receiverThresholdDbm": -115,
+      "rateBps": 9600,
+      "efficiency": 0.6,
+      "usableSeconds": 300,
+      "messageBytes": 128,
+      "imageBytes": 1228800
+    }
+  },
+  "source": "Expanded Lecture 02 pp4-7,32-34; D05-C; Week1 xScape50 geometry",
+  "scope": "bounded SSO repeat candidates; 30 s; fixed epoch, LTAN, phase and tilt cap; Week 1 xScape50 footprint",
+  "summaries": {
+    "baseline": {
+      "sampleCount": 1751,
+      "coveragePct": 100,
+      "observed": 1751,
+      "unobserved": 0,
+      "repeatObserved": 1751,
+      "worstScoreS": 346560,
+      "medianScoreS": 346530,
+      "p95ScoreS": 346530,
+      "worstPoint": {
+        "lon": 62.5,
+        "lat": 25.25,
+        "windows": 12,
+        "uncensoredStarts": 12,
+        "scoreS": 346560,
+        "maxInternalS": 346560
+      },
+      "horizonS": 2592000,
+      "cadenceS": 30,
+      "propagationSamples": 86401,
+      "opportunitySamples": 259
+    },
+    "selected": {
+      "sampleCount": 1751,
+      "coveragePct": 24.50028555111365,
+      "observed": 429,
+      "unobserved": 1322,
+      "repeatObserved": 429,
+      "worstScoreS": 2592000,
+      "medianScoreS": 2592000,
+      "p95ScoreS": 2592000,
+      "worstPoint": {
+        "lon": 61,
+        "lat": 29.75,
+        "windows": 0,
+        "uncensoredStarts": 0,
+        "scoreS": 2592000,
+        "maxInternalS": null
+      },
+      "horizonS": 2592000,
+      "cadenceS": 30,
+      "propagationSamples": 86401,
+      "opportunitySamples": 240
+    },
+    "kissCam": {
+      "sampleCount": 1751,
+      "coveragePct": 100,
+      "observed": 1751,
+      "unobserved": 0,
+      "repeatObserved": 1751,
+      "worstScoreS": 80820,
+      "medianScoreS": 80670,
+      "p95ScoreS": 80790,
+      "worstPoint": {
+        "lon": 61,
+        "lat": 29.75,
+        "windows": 60,
+        "uncensoredStarts": 60,
+        "scoreS": 80820,
+        "maxInternalS": 80820
+      },
+      "horizonS": 2592000,
+      "cadenceS": 30,
+      "propagationSamples": 86401,
+      "opportunitySamples": 2220
+    }
+  },
+  "searchResult": {
+    "rows": [
+      {
+        "orbit": {
+          "a": 7020.454425077585,
+          "h": 642.317425077586,
+          "i": 97.96824429765017,
+          "node": 1.9910637972947664e-7,
+          "q": 14.750000000000005,
+          "period": 5857.627118644066,
+          "recoveredMeanA": 7017.499529938947,
+          "keplerianPeriod": 5854.082210350801,
+          "firstOrderI": 97.95528667274681,
+          "R": 59,
+          "D": 4,
+          "gsd": 38.53904550465516,
+          "width": 1225.1079510915038,
+          "effective": 1126.2933728299065,
+          "spacing": 679.2375709420082,
+          "days": [
+            0
+          ],
+          "gaps": [
+            4
+          ],
+          "max": 4,
+          "min": 4,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 257820,
+          "medianScoreS": 257760,
+          "p95ScoreS": 257790,
+          "worstPoint": {
+            "lon": 66,
+            "lat": 29.75,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 257820,
+            "maxInternalS": 257820
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 336
+        },
+        "rfPrecheck": {
+          "passes": 97,
+          "messageCapable": 90,
+          "capacityBytes": 19288800,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 97,
+          "messagesDelivered": 90,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19440000
+        }
+      },
+      {
+        "orbit": {
+          "a": 7023.3972643574525,
+          "h": 645.2602643574523,
+          "i": 97.98000387732536,
+          "node": 1.99106379729471e-7,
+          "q": 14.740740740740739,
+          "period": 5861.306532663318,
+          "recoveredMeanA": 7020.444136672204,
+          "keplerianPeriod": 5857.7634738300885,
+          "firstOrderI": 97.96704004256371,
+          "R": 398,
+          "D": 27,
+          "gsd": 38.71561586144714,
+          "width": 1231.0110336224543,
+          "effective": 1131.7778344838798,
+          "spacing": 100.69099669743338,
+          "days": [
+            0,
+            4,
+            7,
+            8,
+            11,
+            12,
+            15,
+            16,
+            19,
+            20,
+            23
+          ],
+          "gaps": [
+            4,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "max": 4,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 257970,
+          "medianScoreS": 257940,
+          "p95ScoreS": 257970,
+          "worstPoint": {
+            "lon": 61,
+            "lat": 29.75,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 257970,
+            "maxInternalS": 257970
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 335
+        },
+        "rfPrecheck": {
+          "passes": 101,
+          "messageCapable": 94,
+          "capacityBytes": 19267200,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 101,
+          "messagesDelivered": 95,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19310400
+        }
+      },
+      {
+        "orbit": {
+          "a": 7023.9093770546715,
+          "h": 645.7723770546722,
+          "i": 97.9820515706249,
+          "node": 1.9910637972947826e-7,
+          "q": 14.739130434782611,
+          "period": 5861.946902654867,
+          "recoveredMeanA": 7020.956556926491,
+          "keplerianPeriod": 5858.404165853214,
+          "firstOrderI": 97.96908665579302,
+          "R": 339,
+          "D": 23,
+          "gsd": 38.746342623280334,
+          "width": 1232.038595912259,
+          "effective": 1132.7325926315832,
+          "spacing": 118.21538845303388,
+          "days": [
+            0,
+            4,
+            7,
+            8,
+            11,
+            12,
+            15,
+            16,
+            19
+          ],
+          "gaps": [
+            4,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "max": 4,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258000,
+          "medianScoreS": 257970,
+          "p95ScoreS": 258000,
+          "worstPoint": {
+            "lon": 62.5,
+            "lat": 26,
+            "windows": 14,
+            "uncensoredStarts": 14,
+            "scoreS": 258000,
+            "maxInternalS": 258000
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 335
+        },
+        "rfPrecheck": {
+          "passes": 100,
+          "messageCapable": 95,
+          "capacityBytes": 19375200,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 100,
+          "messagesDelivered": 95,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19396800
+        }
+      },
+      {
+        "orbit": {
+          "a": 7024.637276608644,
+          "h": 646.5002766086441,
+          "i": 97.98496275151273,
+          "node": 1.9910637972947958e-7,
+          "q": 14.736842105263158,
+          "period": 5862.857142857143,
+          "recoveredMeanA": 7021.684893624005,
+          "keplerianPeriod": 5859.314863876581,
+          "firstOrderI": 97.97199630179702,
+          "R": 280,
+          "D": 19,
+          "gsd": 38.79001659651865,
+          "width": 1233.4992953698597,
+          "effective": 1134.0898333753587,
+          "spacing": 143.12505959135174,
+          "days": [
+            0,
+            4,
+            7,
+            8,
+            11,
+            12,
+            15
+          ],
+          "gaps": [
+            4,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "max": 4,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258030,
+          "medianScoreS": 258000,
+          "p95ScoreS": 258030,
+          "worstPoint": {
+            "lon": 61.75,
+            "lat": 28.75,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 258030,
+            "maxInternalS": 258030
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 335
+        },
+        "rfPrecheck": {
+          "passes": 100,
+          "messageCapable": 94,
+          "capacityBytes": 19245600,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 100,
+          "messagesDelivered": 94,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19418400
+        }
+      },
+      {
+        "orbit": {
+          "a": 7025.75375526577,
+          "h": 647.6167552657712,
+          "i": 97.9894295305511,
+          "node": 1.9910637972947182e-7,
+          "q": 14.733333333333336,
+          "period": 5864.253393665158,
+          "recoveredMeanA": 7022.802042770442,
+          "keplerianPeriod": 5860.711817127154,
+          "firstOrderI": 97.9764607272399,
+          "R": 221,
+          "D": 15,
+          "gsd": 38.85700531594627,
+          "width": 1235.7401282989765,
+          "effective": 1136.172029245962,
+          "spacing": 181.33491712931442,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            8,
+            11,
+            12
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258090,
+          "medianScoreS": 258060,
+          "p95ScoreS": 258090,
+          "worstPoint": {
+            "lon": 61.5,
+            "lat": 29.25,
+            "windows": 16,
+            "uncensoredStarts": 16,
+            "scoreS": 258090,
+            "maxInternalS": 258090
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 340
+        },
+        "rfPrecheck": {
+          "passes": 100,
+          "messageCapable": 96,
+          "capacityBytes": 19310400,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 100,
+          "messagesDelivered": 96,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19310400
+        }
+      },
+      {
+        "orbit": {
+          "a": 7026.569923847508,
+          "h": 648.4329238475088,
+          "i": 97.99269598950865,
+          "node": 1.9910637972947574e-7,
+          "q": 14.730769230769232,
+          "period": 5865.2741514360305,
+          "recoveredMeanA": 7023.61870148035,
+          "keplerianPeriod": 5861.733088566477,
+          "firstOrderI": 97.97972546618038,
+          "R": 383,
+          "D": 26,
+          "gsd": 38.90597543085053,
+          "width": 1237.3784980706598,
+          "effective": 1137.694471729782,
+          "spacing": 104.6345083174373,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            8,
+            11,
+            15,
+            18,
+            19,
+            22,
+            23
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            1,
+            3,
+            4,
+            3,
+            1,
+            3,
+            1,
+            3
+          ],
+          "max": 4,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258150,
+          "medianScoreS": 258120,
+          "p95ScoreS": 258120,
+          "worstPoint": {
+            "lon": 63.25,
+            "lat": 25.5,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 258150,
+            "maxInternalS": 258150
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 338
+        },
+        "rfPrecheck": {
+          "passes": 101,
+          "messageCapable": 94,
+          "capacityBytes": 19310400,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 101,
+          "messagesDelivered": 94,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19267200
+        }
+      },
+      {
+        "orbit": {
+          "a": 7027.683262724018,
+          "h": 649.546262724019,
+          "i": 97.99715334972255,
+          "node": 1.9910637972947548e-7,
+          "q": 14.727272727272728,
+          "period": 5866.666666666666,
+          "recoveredMeanA": 7024.732708924919,
+          "keplerianPeriod": 5863.126304724256,
+          "firstOrderI": 97.98418048080705,
+          "R": 162,
+          "D": 11,
+          "gsd": 38.97277576344114,
+          "width": 1239.6137802102412,
+          "effective": 1139.7716710353106,
+          "spacing": 247.3766462072746,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            8
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258180,
+          "medianScoreS": 258150,
+          "p95ScoreS": 258180,
+          "worstPoint": {
+            "lon": 61.5,
+            "lat": 29.25,
+            "windows": 16,
+            "uncensoredStarts": 16,
+            "scoreS": 258180,
+            "maxInternalS": 258180
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 336
+        },
+        "rfPrecheck": {
+          "passes": 104,
+          "messageCapable": 96,
+          "capacityBytes": 19396800,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 104,
+          "messagesDelivered": 96,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19332000
+        }
+      },
+      {
+        "orbit": {
+          "a": 7028.681803278745,
+          "h": 650.5448032787449,
+          "i": 98.00115264558023,
+          "node": 1.9910637972948252e-7,
+          "q": 14.72413793103448,
+          "period": 5867.915690866511,
+          "recoveredMeanA": 7025.731849093163,
+          "keplerianPeriod": 5864.375957803324,
+          "firstOrderI": 97.9881776736177,
+          "R": 427,
+          "D": 29,
+          "gsd": 39.03268819672469,
+          "width": 1241.6189471303762,
+          "effective": 1141.6351084587393,
+          "spacing": 93.85249809268966,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            8,
+            11,
+            14,
+            15,
+            18,
+            21,
+            22,
+            25,
+            26
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258240,
+          "medianScoreS": 258210,
+          "p95ScoreS": 258240,
+          "worstPoint": {
+            "lon": 61.25,
+            "lat": 29.5,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 258240,
+            "maxInternalS": 258240
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 342
+        },
+        "rfPrecheck": {
+          "passes": 101,
+          "messageCapable": 95,
+          "capacityBytes": 19202400,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 101,
+          "messagesDelivered": 95,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19332000
+        }
+      },
+      {
+        "orbit": {
+          "a": 7029.292196978029,
+          "h": 651.1551969780289,
+          "i": 98.00359807671818,
+          "node": 1.991063797294765e-7,
+          "q": 14.72222222222222,
+          "period": 5868.67924528302,
+          "recoveredMeanA": 7026.342609319682,
+          "keplerianPeriod": 5865.1398967500945,
+          "firstOrderI": 97.99062181951159,
+          "R": 265,
+          "D": 18,
+          "gsd": 39.06931181868174,
+          "width": 1242.8448490514395,
+          "effective": 1142.7743979280986,
+          "spacing": 151.22647805878674,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            11,
+            14,
+            15
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            4,
+            3,
+            1,
+            3
+          ],
+          "max": 4,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258270,
+          "medianScoreS": 258240,
+          "p95ScoreS": 258270,
+          "worstPoint": {
+            "lon": 61,
+            "lat": 29.75,
+            "windows": 14,
+            "uncensoredStarts": 14,
+            "scoreS": 258270,
+            "maxInternalS": 258270
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 338
+        },
+        "rfPrecheck": {
+          "passes": 101,
+          "messageCapable": 94,
+          "capacityBytes": 19288800,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 101,
+          "messagesDelivered": 94,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19224000
+        }
+      },
+      {
+        "orbit": {
+          "a": 7030.000419559696,
+          "h": 651.8634195596956,
+          "i": 98.00643612454444,
+          "node": 1.9910637972948172e-7,
+          "q": 14.72,
+          "period": 5869.565217391304,
+          "recoveredMeanA": 7027.051257164979,
+          "keplerianPeriod": 5866.026315118182,
+          "firstOrderI": 97.99345837640804,
+          "R": 368,
+          "D": 25,
+          "gsd": 39.111805173581736,
+          "width": 1244.2673918831701,
+          "effective": 1144.0964703708164,
+          "spacing": 108.89950186298502,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            10,
+            11,
+            14,
+            15,
+            18,
+            21,
+            22
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258300,
+          "medianScoreS": 258300,
+          "p95ScoreS": 258300,
+          "worstPoint": {
+            "lon": 61,
+            "lat": 29.75,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 258300,
+            "maxInternalS": 258300
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 338
+        },
+        "rfPrecheck": {
+          "passes": 103,
+          "messageCapable": 93,
+          "capacityBytes": 19267200,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 103,
+          "messagesDelivered": 93,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19180800
+        }
+      },
+      {
+        "orbit": {
+          "a": 7031.822381995944,
+          "h": 653.6853819959438,
+          "i": 98.01374061525557,
+          "node": 1.991063797294828e-7,
+          "q": 14.714285714285714,
+          "period": 5871.844660194175,
+          "recoveredMeanA": 7028.874313590716,
+          "keplerianPeriod": 5868.306906457187,
+          "firstOrderI": 98.00075903307486,
+          "R": 103,
+          "D": 7,
+          "gsd": 39.22112291975663,
+          "width": 1247.927810839392,
+          "effective": 1147.4985374196347,
+          "spacing": 389.07783189882025,
+          "days": [
+            0,
+            3,
+            4
+          ],
+          "gaps": [
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258420,
+          "medianScoreS": 258360,
+          "p95ScoreS": 258390,
+          "worstPoint": {
+            "lon": 64.25,
+            "lat": 25.25,
+            "windows": 12,
+            "uncensoredStarts": 12,
+            "scoreS": 258420,
+            "maxInternalS": 258420
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 341
+        },
+        "rfPrecheck": {
+          "passes": 103,
+          "messageCapable": 94,
+          "capacityBytes": 19072800,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 103,
+          "messagesDelivered": 94,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19159200
+        }
+      },
+      {
+        "orbit": {
+          "a": 7033.7215141519955,
+          "h": 655.5845141519953,
+          "i": 98.02135966209185,
+          "node": 1.9910637972948114e-7,
+          "q": 14.708333333333332,
+          "period": 5874.220963172806,
+          "recoveredMeanA": 7030.774586016174,
+          "keplerianPeriod": 5870.684407378479,
+          "firstOrderI": 98.00837408577586,
+          "R": 353,
+          "D": 24,
+          "gsd": 39.335070849119724,
+          "width": 1251.7445066569203,
+          "effective": 1151.046118007997,
+          "spacing": 113.52695944923083,
+          "days": [
+            0,
+            3,
+            4,
+            7,
+            10,
+            11,
+            13,
+            14,
+            17,
+            20,
+            21
+          ],
+          "gaps": [
+            3,
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            3,
+            3,
+            1,
+            3
+          ],
+          "max": 3,
+          "min": 1,
+          "raan": 219.48158649999823,
+          "e": 0,
+          "arg": 0,
+          "ma": 0,
+          "pareto": false,
+          "tilt": 35.48
+        },
+        "summary": {
+          "sampleCount": 1751,
+          "coveragePct": 100,
+          "observed": 1751,
+          "unobserved": 0,
+          "repeatObserved": 1751,
+          "worstScoreS": 258510,
+          "medianScoreS": 258480,
+          "p95ScoreS": 258510,
+          "worstPoint": {
+            "lon": 61.75,
+            "lat": 25.25,
+            "windows": 15,
+            "uncensoredStarts": 15,
+            "scoreS": 258510,
+            "maxInternalS": 258510
+          },
+          "horizonS": 2592000,
+          "cadenceS": 30,
+          "propagationSamples": 86401,
+          "opportunitySamples": 343
+        },
+        "rfPrecheck": {
+          "passes": 103,
+          "messageCapable": 95,
+          "capacityBytes": 19180800,
+          "oneImageCapacity": true
+        },
+        "communication": {
+          "passes": 103,
+          "messagesDelivered": 95,
+          "wholeImagesDelivered": 15,
+          "capacityBytes": 19180800
+        }
+      }
+    ],
+    "eligible": 241,
+    "screened": 243,
+    "coverageRejected": 2,
+    "rfRejected": 0,
+    "inputs": {
+      "low": 400,
+      "high": 800,
+      "days": 30,
+      "tilt": 35.48,
+      "lap": 10,
+      "gsd": 40,
+      "ltan": 10.5,
+      "phase": 0,
+      "epoch": "2026-11-23T00:00:00",
+      "horizon": 30,
+      "coverage": false
+    },
+    "search": "bounded SSO repeat candidates; 30 s; fixed epoch, LTAN, phase and tilt cap; Week 1 xScape50 footprint"
+  }
+}

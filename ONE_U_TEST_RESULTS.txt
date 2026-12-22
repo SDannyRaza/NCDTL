@@ -1,0 +1,242 @@
+
+> ncdtl-mission-control@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Worked values trace actual SGP4 output, ENU range, solar vector and geodetic latitude
+ok 1 - Worked values trace actual SGP4 output, ENU range, solar vector and geodetic latitude
+  ---
+  duration_ms: 14.251733
+  type: 'test'
+  ...
+# Subtest: Academic equations render with KaTeX and every annotated symbol has a definition
+ok 2 - Academic equations render with KaTeX and every annotated symbol has a definition
+  ---
+  duration_ms: 82.055776
+  type: 'test'
+  ...
+# Subtest: All 243 candidates satisfy SGP4 secular solar precession and rational repeat constraints
+ok 3 - All 243 candidates satisfy SGP4 secular solar precession and rational repeat constraints
+  ---
+  duration_ms: 389.108981
+  type: 'test'
+  ...
+# Subtest: Propagated ascending-node crossings close over 1 and 30 days
+ok 4 - Propagated ascending-node crossings close over 1 and 30 days
+  ---
+  duration_ms: 1.754972
+  type: 'test'
+  ...
+# Subtest: Camera half-FOV recovers specified 120 km spherical swath; geometric horizon is respected
+ok 5 - Camera half-FOV recovers specified 120 km spherical swath; geometric horizon is respected
+  ---
+  duration_ms: 0.167858
+  type: 'test'
+  ...
+# Subtest: Independent line-of-sight ray geometry agrees with regional central-angle gate
+ok 6 - Independent line-of-sight ray geometry agrees with regional central-angle gate
+  ---
+  duration_ms: 134.49125
+  type: 'test'
+  ...
+# Subtest: Paper examples: HJ-1A 4 days, P6 5 days including cyclic closing gap
+ok 7 - Paper examples: HJ-1A 4 days, P6 5 days including cyclic closing gap
+  ---
+  duration_ms: 0.181408
+  type: 'test'
+  ...
+# Subtest: SSO at 500 km is retrograde with annual nodal precession
+ok 8 - SSO at 500 km is retrograde with annual nodal precession
+  ---
+  duration_ms: 1.102849
+  type: 'test'
+  ...
+# Subtest: Paper subcycles and cyclic closing gap
+ok 9 - Paper subcycles and cyclic closing gap
+  ---
+  duration_ms: 0.992256
+  type: 'test'
+  ...
+# Subtest: Candidate roots obey repeat and coverage constraints and Pareto dominance
+ok 10 - Candidate roots obey repeat and coverage constraints and Pareto dominance
+  ---
+  duration_ms: 10.500692
+  type: 'test'
+  ...
+# Subtest: Invalid searches are rejected
+ok 11 - Invalid searches are rejected
+  ---
+  duration_ms: 0.455904
+  type: 'test'
+  ...
+# Subtest: 24 h propagation produces finite states
+ok 12 - 24 h propagation produces finite states
+  ---
+  duration_ms: 43.279404
+  type: 'test'
+  ...
+# Subtest: 168 h propagation produces finite states
+ok 13 - 168 h propagation produces finite states
+  ---
+  duration_ms: 104.560811
+  type: 'test'
+  ...
+# Subtest: 336 h propagation produces finite states
+ok 14 - 336 h propagation produces finite states
+  ---
+  duration_ms: 107.339231
+  type: 'test'
+  ...
+# Subtest: 720 h propagation produces finite states
+ok 15 - 720 h propagation produces finite states
+  ---
+  duration_ms: 319.205047
+  type: 'test'
+  ...
+# Subtest: Exact approved titles and all participant files preserved
+ok 16 - Exact approved titles and all participant files preserved
+  ---
+  duration_ms: 43.283986
+  type: 'test'
+  ...
+# Subtest: Mean orbital period at 500 km is plausible and increases with altitude
+ok 17 - Mean orbital period at 500 km is plausible and increases with altitude
+  ---
+  duration_ms: 0.229719
+  type: 'test'
+  ...
+# Subtest: Lazy course metadata, search and all document previews reproduce authoritative course data exactly
+ok 18 - Lazy course metadata, search and all document previews reproduce authoritative course data exactly
+  ---
+  duration_ms: 29.69369
+  type: 'test'
+  ...
+# Subtest: Responsive artwork variants exist and are smaller than original JPEGs at 768px
+ok 19 - Responsive artwork variants exist and are smaller than original JPEGs at 768px
+  ---
+  duration_ms: 2.209704
+  type: 'test'
+  ...
+# Subtest: 1U candidate records have traceable dimensions and prices in EUR
+ok 20 - 1U candidate records have traceable dimensions and prices in EUR
+  ---
+  duration_ms: 1.215536
+  type: 'test'
+  ...
+# Subtest: all seven meshes match the declared envelope and all stowed vertices are inside 1U
+ok 21 - all seven meshes match the declared envelope and all stowed vertices are inside 1U
+  ---
+  duration_ms: 22.085086
+  type: 'test'
+  ...
+# Subtest: proper rotations, outward solar normals and solar power
+ok 22 - proper rotations, outward solar normals and solar power
+  ---
+  duration_ms: 1.431344
+  type: 'test'
+  ...
+# Subtest: structure intersections and budget uncertainties remain explicit
+ok 23 - structure intersections and budget uncertainties remain explicit
+  ---
+  duration_ms: 13.579719
+  type: 'test'
+  ...
+# Subtest: nadir reference is right handed and camera minus Z points towards Earth
+ok 24 - nadir reference is right handed and camera minus Z points towards Earth
+  ---
+  duration_ms: 0.753343
+  type: 'test'
+  ...
+# Subtest: Reference full grid: 243 RSSOs, 1944 orbit/tilt combinations, ranked finite regional scores
+ok 25 - Reference full grid: 243 RSSOs, 1944 orbit/tilt combinations, ranked finite regional scores
+  ---
+  duration_ms: 0.97473
+  type: 'test'
+  ...
+# Subtest: Pakistan and RF event validation independently reproduces stored reference; 10 s convergence
+ok 26 - Pakistan and RF event validation independently reproduces stored reference; 10 s convergence
+  ---
+  duration_ms: 1132.030188
+  type: 'test'
+  ...
+# Subtest: Swept geometry agrees with single-angle regional gate; station coordinates do not define Pakistan imaging
+ok 27 - Swept geometry agrees with single-angle regional gate; station coordinates do not define Pakistan imaging
+  ---
+  duration_ms: 17.769038
+  type: 'test'
+  ...
+# Subtest: Small fresh optimization executes full worker-compatible search and returns separate timelines
+ok 28 - Small fresh optimization executes full worker-compatible search and returns separate timelines
+  ---
+  duration_ms: 184.094051
+  type: 'test'
+  ...
+# Subtest: D05-C fixture values are reproduced without counting the battery twice
+ok 29 - D05-C fixture values are reproduced without counting the battery twice
+  ---
+  duration_ms: 2.269803
+  type: 'test'
+  ...
+# Subtest: component quantities and RF range update budgets and risks
+ok 30 - component quantities and RF range update budgets and risks
+  ---
+  duration_ms: 0.364548
+  type: 'test'
+  ...
+# Subtest: solar panel count changes the energy estimate and missing solar is flagged
+ok 31 - solar panel count changes the energy estimate and missing solar is flagged
+  ---
+  duration_ms: 0.162279
+  type: 'test'
+  ...
+# Subtest: selected premium camera preserves the Task 02 C11 mass and envelope
+ok 32 - selected premium camera preserves the Task 02 C11 mass and envelope
+  ---
+  duration_ms: 0.291751
+  type: 'test'
+  ...
+# Subtest: stock KissCAM wide-angle lens fails the 40 m nadir GSD constraint
+ok 33 - stock KissCAM wide-angle lens fails the 40 m nadir GSD constraint
+  ---
+  duration_ms: 0.266223
+  type: 'test'
+  ...
+# Subtest: every Week 2 academic equation renders
+ok 34 - every Week 2 academic equation renders
+  ---
+  duration_ms: 22.332361
+  type: 'test'
+  ...
+# Subtest: D05-C RF fixture and image pass equivalents reproduce the published example
+ok 35 - D05-C RF fixture and image pass equivalents reproduce the published example
+  ---
+  duration_ms: 0.733253
+  type: 'test'
+  ...
+# Subtest: per-target diagnostic exposes uncovered Pakistan samples hidden by the any-part score
+ok 36 - per-target diagnostic exposes uncovered Pakistan samples hidden by the any-part score
+  ---
+  duration_ms: 326.216273
+  type: 'test'
+  ...
+# Subtest: cached Task 02 bounded search has exact settings provenance and a fully observed winner
+ok 37 - cached Task 02 bounded search has exact settings provenance and a fully observed winner
+  ---
+  duration_ms: 71.380496
+  type: 'test'
+  ...
+# Subtest: 30-day baseline and selected orbit have separate imaging and RF events with a shared comparison basis
+ok 38 - 30-day baseline and selected orbit have separate imaging and RF events with a shared comparison basis
+  ---
+  duration_ms: 563.648103
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1840.656979

@@ -1,0 +1,6 @@
+Compared all original files against NCDTL_1U_Professional_UI_Complete_Windows.zip.
+Byte-identical: 840
+Missing: []
+Changed originals: ['src/PremiumDesigner.jsx', 'src/main.jsx']
+New presentation stylesheet: src/pitch-design.css.
+Engineering model modules, numerical results, component records, resources, geometry generation and tests unchanged.
