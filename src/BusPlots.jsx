@@ -105,7 +105,13 @@ export function Trace({result,definition,time,start,end,onSeek}) {
   const plot=useMemo(()=>makePlot(result.columns,series,start,end),[result,series,start,end]);
   const active=plot.x(time);
   return <article className="bus-trace"><header><h4>{title}</h4><span>{unit}</span></header>
-    <svg viewBox="0 0 480 138" role="img" aria-label={title+' over elapsed mission time, '+unit}
+    <svg viewBox="0 0 480 138" role="img" tabIndex={0} aria-label={title+' over elapsed mission time, '+unit+'. Use arrow keys to move the mission cursor.'}
+      onKeyDown={event=>{
+        const offset={ArrowLeft:-1,ArrowRight:1,PageUp:60,PageDown:-60}[event.key];
+        if(offset===undefined&&event.key!=='Home'&&event.key!=='End')return;
+        event.preventDefault();
+        onSeek(event.key==='Home'?start:event.key==='End'?end:Math.min(end,Math.max(start,time+offset)));
+      }}
       onClick={e=>{const matrix=e.currentTarget.getScreenCTM();if(!matrix)return;
         const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
         onSeek(Math.min(end,Math.max(start,Math.round(start+(p.x-50)*(end-start)/410))));}}>

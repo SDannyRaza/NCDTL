@@ -4,7 +4,7 @@
 .mission-kicker{display:block;color:var(--mission-accent);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
 .mission-lab :is(p,dd,dt){line-height:1.55}
 .mission-lab p{color:var(--mission-muted)}
-.mission-actions,.mission-view-tools,.mission-events,.mission-equipment,.mission-legend{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap}
+.mission-actions,.mission-view-tools,.mission-events,.mission-equipment{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap}
 .mission-lab :is(button,select,input[type=number]){color:var(--mission-ink);border:1px solid #3c5c70;border-radius:8px;background:#132638;font:inherit}
 .mission-lab :is(button,select,input[type=number]){padding:.46rem .7rem}
 .mission-lab button:not(:disabled){cursor:pointer}
@@ -19,7 +19,7 @@
 .mission-section-head h3{font-size:clamp(1.25rem,2.35vw,1.85rem);letter-spacing:-.035em}
 .mission-section-head p{margin-top:.22rem}
 .mission-station-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(245px,1fr);gap:1rem}
-.mission-inspector,.mission-product,.mission-trace{min-width:0;border:1px solid var(--mission-border);border-radius:12px;background:#0c1925;overflow:hidden}
+.mission-inspector,.mission-product{min-width:0;border:1px solid var(--mission-border);border-radius:12px;background:#0c1925;overflow:hidden}
 .mission-view-tools :is(button,a),.mission-equipment button{font-size:.79rem}
 .mission-inspector,.mission-product{padding:.9rem;display:grid;align-content:start;gap:.65rem}
 .mission-inspector h4,.mission-product h4{font-size:1.12rem}
@@ -35,12 +35,6 @@
 .mission-events{margin:.72rem 0}
 .mission-events button{font-size:.84rem}.mission-events b{color:var(--mission-accent)}
 .mission-chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.75rem}
-.mission-trace{padding:.55rem}
-.mission-trace figcaption{display:flex;justify-content:space-between;gap:.25rem;font-size:.83rem}
-.mission-trace svg{display:block;width:100%;cursor:crosshair}
-.mission-trace svg text{fill:#aac5d5;font:9px system-ui}
-.mission-trace figcaption span,.mission-legend{color:var(--mission-muted);font-size:.73rem}
-.mission-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.35rem}
 .mission-facts{margin:.8rem 0;color:var(--mission-muted)}
 .mission-facts summary{color:var(--mission-ink);font-weight:680;cursor:pointer;margin-bottom:.65rem}
 .mission-facts p{margin:.5rem 0}
@@ -99,9 +93,9 @@
 .mission-workspace-head{display:flex;align-items:end;justify-content:space-between;gap:.65rem 1rem;flex-wrap:wrap}
 .mission-workspace-head h2{font-size:clamp(1.35rem,3vw,2.05rem);line-height:1.1;margin-bottom:.25rem}
 .mission-workspace-head p{font-size:.81rem}
-.mission-control-deck{display:grid;gap:.48rem;min-width:0;scroll-margin-top:75px}
-.mission-workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;padding:.32rem;border:1px solid #2e475b;background:#0d1b28;border-radius:8px}
-.app-shell .mission-lab .mission-workspace-tabs button{min-width:0;min-height:42px;padding:.45rem .5rem;font-weight:650;line-height:1.23;border-color:transparent;background:transparent}
+.mission-control-deck{display:grid;gap:.3rem;min-width:0;scroll-margin-top:75px}
+.mission-workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem;padding:.24rem;border:1px solid #2e475b;background:#0d1b28;border-radius:8px}
+.app-shell .mission-lab .mission-workspace-tabs button{min-width:0;min-height:36px;padding:.34rem .5rem;font-weight:650;line-height:1.2;border-color:transparent;background:transparent}
 .app-shell .mission-lab .mission-workspace-tabs button[aria-pressed=true]{background:#224855;color:#edfffc;border-color:#6ab5b7}
 .mission-live-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
 .mission-live-strip .mission-metric{padding:.55rem .7rem}
@@ -110,7 +104,7 @@
 .mission-workspace-panel[hidden]{display:none!important}
 .mission-workspace-links{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap;font-size:.85rem}
 @media(min-width:961px) and (min-height:690px){
- .mission-control-deck{position:sticky;top:66px;z-index:5;background:#0a1520;padding-bottom:.35rem}
+ .mission-control-deck{position:sticky;top:66px;z-index:5;background:#0a1520;padding-bottom:.22rem}
 }
 @media(max-width:620px){
  .mission-workspace-head .mission-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}

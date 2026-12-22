@@ -64,3 +64,176 @@
   .presentation-mode .main-content .release-present-button { grid-column: 2; grid-row: 1; }
   .presentation-mode .main-content .release-present-select { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
 }
+
+/* UI/UX polish: keyboard search hint, loading indicator pulse, scrollbars, and rendering containment. */
+.search-btn .search-kbd{margin-left:4px;padding:2px 6px;border:1px solid #355066;border-radius:4px;background:#0d1824;color:#9cc0d6;font:600 10px/1.2 var(--release-ui);letter-spacing:.03em}
+@media(max-width:1100px){.search-btn .search-kbd{display:none}}
+.search-clear{padding:6px 10px;min-height:34px!important;font-size:12px;color:#b8cfe0;background:#132334;border:1px solid #355066;border-radius:6px}
+.search-clear:hover{border-color:var(--cyan,#90cce5);color:#eef7ff}
+.search-panel,.source-content{scrollbar-width:thin;scrollbar-color:#345264 #0c1520}
+.loading-panel{border-color:#2d4559;background:#101e2c;color:#c2d4e3}
+@keyframes ncdtl-pulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.loading-indicator{animation:ncdtl-pulse 1.35s ease-in-out infinite}
+.app-shell .rail-item,.main-content .pitch-module-tabs .pitch-tab-strip a,.release-present-button,.search-btn{transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.source-item{content-visibility:auto;contain-intrinsic-size:auto 56px}
+.source-item[open]{content-visibility:visible}
+.main-content .pd .pd-svg:focus-visible{outline:2px solid #9dd9f1;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.loading-indicator{animation:none!important}.app-shell .rail-item,.main-content .pitch-module-tabs .pitch-tab-strip a,.release-present-button,.search-btn{transition:none!important}}
+/* Right-align presentation trigger when left label is omitted, and keep week banners uniform, taller, and gently animated. */
+.release-presentbar{justify-content:flex-end}
+.app-shell.presentation-mode .release-presentbar{grid-template-columns:minmax(0,380px) auto;justify-content:end}
+.landing-card-meta{justify-content:flex-end}
+
+@keyframes ncdtl-banner-drift{
+  0%{transform:scale(1.02) translate3d(0,0,0)}
+  100%{transform:scale(1.09) translate3d(-1.4%,-0.8%,0)}
+}
+@keyframes ncdtl-banner-sweep{
+  0%,100%{transform:translateX(-120%) skewX(-18deg);opacity:0}
+  20%{opacity:1}
+  55%{transform:translateX(220%) skewX(-18deg);opacity:0}
+}
+@keyframes ncdtl-rise-in{
+  from{opacity:0;transform:translate3d(0,12px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes ncdtl-dot-breathe{
+  0%,100%{box-shadow:0 0 0 0 #79ddd744}
+  50%{box-shadow:0 0 0 5px #79ddd700}
+}
+
+.main-content .week-page-heading[data-week]{
+  transition:border-color .35s ease,box-shadow .35s ease;
+}
+.main-content .week-page-heading[data-week]:hover{
+  border-color:#4b7896;
+  box-shadow:0 14px 36px #040a1277;
+}
+.main-content .week-page-heading[data-week] .week-banner-visual::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  width:42%;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,#90cce514,transparent);
+  animation:ncdtl-banner-sweep 14s ease-in-out infinite;
+}
+.main-content .week-page-heading[data-week] .week-page-art{
+  will-change:transform;
+  animation:ncdtl-banner-drift 28s ease-in-out infinite alternate;
+}
+.main-content .week-page-heading[data-week] h1,
+.main-content .week-page-heading[data-week] .hero-actions{
+  animation:ncdtl-rise-in .52s cubic-bezier(.22,1,.36,1) both;
+}
+.main-content .week-page-heading[data-week] .hero-actions{
+  animation-delay:.08s;
+}
+@media(min-width:961px){
+  .app-shell.live-workspace .main-content .week-page-heading[data-week],
+  .main-content .week-page-heading[data-week]{
+    min-height:clamp(245px,23vw,320px);
+    height:clamp(245px,23vw,320px);
+    padding:clamp(24px,2.8vw,38px) clamp(26px,3vw,40px);
+    gap:12px;
+    align-content:end;
+    grid-template-rows:auto auto;
+  }
+  .main-content .week-page-heading[data-week] h1{
+    grid-row:1;
+    font-size:clamp(26px,2.75vw,40px);
+    line-height:1.12;
+    max-width:26ch;
+  }
+  .main-content .week-page-heading[data-week] .hero-actions{
+    grid-row:2;
+  }
+}
+
+/* Dynamic landing cards */
+.main-content .landing-card{
+  transition:transform .36s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .36s ease;
+  animation:ncdtl-rise-in .55s cubic-bezier(.22,1,.36,1) both;
+  will-change:transform;
+}
+.main-content .landing-card:nth-child(2){animation-delay:.07s}
+.main-content .landing-card:nth-child(3){animation-delay:.14s}
+.main-content .landing-card:nth-child(4){animation-delay:.21s}
+.main-content .landing-card:nth-child(5){animation-delay:.28s}
+.main-content .landing-card:hover,
+.main-content .landing-card:focus-visible{
+  transform:translateY(-6px);
+  border-color:#4e83a2;
+  box-shadow:0 18px 38px #040b1399,0 0 0 1px #79ddd722,0 0 28px #5cc8ee1a;
+}
+.main-content .landing-card .landing-card-image{
+  transition:transform .65s cubic-bezier(.22,1,.36,1),filter .45s ease;
+  will-change:transform;
+}
+.main-content .landing-card:hover .landing-card-image,
+.main-content .landing-card:focus-visible .landing-card-image{
+  transform:scale(1.07);
+  filter:brightness(1.08) saturate(1.08);
+}
+.main-content .landing-card .landing-card-cta{
+  transition:transform .28s cubic-bezier(.22,1,.36,1),color .25s ease;
+}
+.main-content .landing-card:hover .landing-card-cta,
+.main-content .landing-card:focus-visible .landing-card-cta{
+  transform:translateX(4px);
+  color:#9de4ff;
+}
+.main-content .landing-card .card-symbol{
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease;
+}
+.main-content .landing-card:hover .card-symbol{
+  transform:scale(1.08);
+  border-color:#68b8d6;
+}
+.main-content .module-status.available .module-status-dot{
+  animation:ncdtl-dot-breathe 3.2s ease-in-out infinite;
+}
+
+/* Section 2 Engineering Readiness visual polish */
+.main-content .release-audit-stats>div{
+  background:linear-gradient(160deg,#112232,#0b1723);
+  transition:background-color .22s ease;
+}
+.main-content .release-audit-stats>div:hover{background:#152a3d}
+.main-content .release-audit-stats strong{color:#8ee7dc}
+.main-content .release-audit section{
+  background:linear-gradient(160deg,#10202e,#0b1723);
+  border-color:#2e4c60;
+}
+.main-content .release-audit tbody tr:hover{background:#172c3f88}
+.main-content .release-disposition{
+  display:inline-flex;
+  align-items:center;
+  padding:.22rem .6rem;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  border:1px solid #3c5c70;
+  background:#122534;
+  color:#b6d4e5;
+}
+.main-content .release-disposition.tone-ok{color:#8ff0e3;border-color:#5ac4b788;background:#10383b}
+.main-content .release-disposition.tone-warn{color:#f8cd89;border-color:#f5bf7066;background:#302719}
+.main-content .release-disposition.tone-bad{color:#ffaaaa;border-color:#ff8c8c88;background:#3d1d24}
+
+@media(prefers-reduced-motion:reduce){
+  .main-content .week-page-heading[data-week] .week-page-art,
+  .main-content .week-page-heading[data-week] .week-banner-visual::before,
+  .main-content .week-page-heading[data-week] h1,
+  .main-content .week-page-heading[data-week] .hero-actions,
+  .main-content .landing-card,
+  .main-content .module-status.available .module-status-dot{
+    animation:none!important;
+  }
+  .main-content .landing-card:hover,
+  .main-content .landing-card:hover .landing-card-image{
+    transform:none!important;
+  }
+}

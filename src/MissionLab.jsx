@@ -1,6 +1,5 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import {renderCachedKatex} from './MathFormula.jsx';
 import {busDefaults, busOrbit} from './bus-model.js';
 import {pitchOrbit} from './bus-studies.js';
 import {IST, intervals, stationPasses, stationSource} from './ground-station/access.js';
@@ -11,10 +10,12 @@ import {STORAGE_BYTES} from './ground-station/receiver.js';
 import {GroundStationMap, GroundStationScene} from './GroundStationScene.jsx';
 import MissionTimeline from './MissionTimeline.jsx';
 import {OrbitFigure} from './BusStudies.jsx';
-import {AttitudeView,OrbitWindows} from './BusPlots.jsx';
+import {AttitudeView,OrbitWindows,Trace} from './BusPlots.jsx';
 import {premiumInstances} from './premium-data.js';
 import {PAYLOAD,gsdAt,halfFovX,halfFovY} from './payload.js';
+import {payloadGraphs,trackingGraphs} from './mission-graphs.js';
 import MissionPitch,{pitchSteps} from './MissionPitch.jsx';
+import StkMissionPanel from './StkMissionPanel.jsx';
 import './bus-lab.css';
 import './mission-lab.css';
 
@@ -65,39 +66,8 @@ function Metric({name,value,unit,sub}) {
 }
 
 function Equation({tex}) {
-  return <div className="mission-equation" dangerouslySetInnerHTML={{__html:katex.renderToString(tex,{displayMode:true})}}/>;
-}
-
-function Trace({title,unit,series,start,end,time,onSeek}) {
-  const w=360,h=120,x=t=>30+315*(t-start)/Math.max(1,end-start);
-  let min=Infinity,max=-Infinity;
-  for(const {values} of series)for(let t=start;t<=end;t++){
-    const v=values[t];if(Number.isFinite(v)){min=Math.min(min,v);max=Math.max(max,v);}
-  }
-  if(!Number.isFinite(min)){min=0;max=1;}
-  if(max===min){min-=1;max+=1;}
-  const y=v=>93-76*(v-min)/(max-min);
-  const stride=Math.max(1,Math.floor((end-start)/350));
-  return <figure className="mission-trace"><figcaption><strong>{title}</strong><span>{unit}</span></figcaption>
-    <svg viewBox="0 0 360 120" role="img" aria-label={title}
-      onClick={e=>{const b=e.currentTarget.getBoundingClientRect();onSeek(Math.round(start+(end-start)*Math.min(1,Math.max(0,((e.clientX-b.left)*w/b.width-30)/315))));}}>
-      <rect x="29" y="15" width="317" height="80" rx="3" fill="#0a1925"/>
-      {[0,.5,1].map(k=><g key={k}><line x1="30" x2="345" y1={y(min+k*(max-min))} y2={y(min+k*(max-min))} stroke="#294251"/>
-        <text x="25" y={y(min+k*(max-min))+3} textAnchor="end">{fmt(min+k*(max-min),0)}</text></g>)}
-      {series.map(({name,values,color})=>{
-        let d='',pen=false;
-        for(let t=start;t<=end;t=Math.min(end,t+stride)){
-          if(!Number.isFinite(values[t]))pen=false;
-          else{d+=(pen?'L':'M')+x(t)+' '+y(values[t]);pen=true;}
-          if(t===end)break;
-        }
-        return <path key={name} d={d} stroke={color} strokeWidth="1.8" fill="none"/>;
-      })}
-      {time>=start&&time<=end&&<line x1={x(time)} x2={x(time)} y1="15" y2="95" stroke="#ecf5ff" strokeDasharray="3 4"/>}
-      <text x="30" y="112">{clock(start)}</text><text x="345" y="112" textAnchor="end">{clock(end)}</text>
-    </svg>
-    <div className="mission-legend">{series.map(({name,color})=><span key={name}><i style={{backgroundColor:color}}/>{name}</span>)}</div>
-  </figure>;
+  const html=useMemo(()=>renderCachedKatex(tex,{displayMode:true}),[tex]);
+  return <div className="mission-equation" dangerouslySetInnerHTML={{__html:html}}/>;
 }
 
 function ImagePreview({image,dimensions}) {
@@ -206,7 +176,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   const [options,setOptions]=useState(()=>preset?.options??saved?.config?.mission??missionDefaults);
   const [settled,setSettled]=useState(()=>saved?.result?{result:saved.result,key:JSON.stringify(saved.config),runId:saved.runId}:null);
   const [time,setTime]=useState(preset?55:saved?.time??(busSaved?.pitch?busSaved.pitchTime:busSaved?.time)??0);
-  const [speed,setSpeed]=useState(20),[playing,setPlaying]=useState(false);
+  const [speed,setSpeed]=useState(1),[playing,setPlaying]=useState(false);
   const [tourSpeed,setTourSpeed]=useState(0);
   const [panel,setPanel]=useState('overview');
   const [selectedPass,setSelectedPass]=useState(preset?1:saved?.selectedPass??null);
@@ -224,10 +194,9 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   const pass=passes.find(p=>p.id===selectedPass)??passes.find(p=>p.start<=t&&t<=p.end)??passes[0];
   const tourPass=passes.find(p=>p.id===selectedPass)??passes[0];
   const tour=useMemo(()=>presenting&&result?pitchSteps(result,tourPass):[],[presenting,result,tourPass]);
-  const timelineStart=tour[0]?.time??0;
+  const timelineStart=0;
   const lastStep=tour.at(-1);
-  const timelineEnd=['Verify','Compare'].includes(lastStep?.label)?lastStep.time
-    :presenting&&tourPass?Math.max(lastStep?.time??0,Math.ceil(tourPass.end)):result?.duration??0;
+  const timelineEnd=presenting&&tourPass?Math.max(lastStep?.time??0,Math.ceil(tourPass.end)):result?.duration??0;
   const cursor=Math.max(timelineStart,Math.min(t,timelineEnd));
   const rate=presenting?tourSpeed:speed;
   const counts=useMemo(()=>passes.map(p=>{
@@ -277,8 +246,9 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
     const delay=rate===0?500:rate===1?1000:250;
     const timer=setInterval(()=>setTime(previous=>{
       const second=Math.max(timelineStart,previous);
-      const slow=tour.some(step=>['Capture','Downlink'].includes(step.label)&&second>=step.time&&second<step.time+8);
-      const increment=rate===0?(slow?1:12):Math.max(1,Math.round(rate*delay/1000));
+      // Guided playback advances one committed second per frame so the ground mount
+      // never appears to jump over intermediate pointing states.
+      const increment=rate===0?1:Math.max(1,Math.round(rate*delay/1000));
       const next=tour.find(step=>step.time>second)?.time??timelineEnd;
       return Math.min(timelineEnd,next,second+increment);
     }),delay);
@@ -318,7 +288,6 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
     setOptions(prev=>({...prev,[group]:{...prev[group],[name]:Math.min(hi,Math.max(lo,Number(value)))}}));
   };
   const cols={az:'azimuth_deg',el:'elevation_deg',margin:'ground_down_margin_dB',uplink:'ground_up_margin_dB'};
-  const curve=(name,field,color='#7ddbd0')=>({name,values:columns[field],color});
   const start=Math.max(0,pass?Math.floor(pass.start)-40:t-300),end=Math.min(result?.duration??0,pass?Math.ceil(pass.end)+40:t+300);
   function jumpToPanel(id,scroll=false) {
     setPanel(id);
@@ -336,6 +305,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
   if(presenting){
     if(!result)return <p className="mission-status" role={active?.error?'alert':'status'}>{active?.error??'Preparing mission walkthrough…'}</p>;
     return <MissionPitch key={active.runId} result={result} orbit={config.orbit} steps={tour} time={cursor}
+      pass={tourPass} start={timelineStart} end={timelineEnd} parts={parts}
       timeline={<MissionTimeline guided epoch={result.epoch} time={cursor} start={timelineStart} end={timelineEnd}
         playing={playing} speed={tourSpeed} onPlay={togglePlayback} onSpeed={setTourSpeed} onSeek={seek}/>}
       scenario={baseConfig.scenario} onUseDelivery={()=>loadDemo('pitch')} onUsePriority={()=>loadDemo('priority')}
@@ -370,6 +340,23 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
       <section className="shared-vis-card"><h3>Orbit visualization</h3><OrbitFigure result={result} time={t}/></section>
       <section className="shared-vis-card"><h3>Spacecraft visualization</h3><AttitudeView parts={parts} q={[0,1,2,3].map(i=>read('q'+i))}/></section>
     </div>
+    <div className="shared-vis-pair" style={{marginTop:14}}>
+      <section className="shared-vis-card">
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginBottom:8}}>
+          <h3 style={{margin:0}}>Optical payload</h3>
+          <button type="button" style={{fontSize:11,padding:'4px 8px',minHeight:28}} onClick={()=>jumpToPanel('payload',true)}>Full view →</button>
+        </div>
+        <GroundStationMap columns={columns} time={t} period={result.period} epoch={result.epoch} station={config.orbit}
+          fov={config.orbit.fov} tilt={config.orbit.tilt} hasCamera={Boolean(camera)} target={inFocus} onFacility={()=>jumpToPanel('ground',true)}/>
+      </section>
+      <section className="shared-vis-card">
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginBottom:8}}>
+          <h3 style={{margin:0}}>Ground link</h3>
+          <button type="button" style={{fontSize:11,padding:'4px 8px',minHeight:28}} onClick={()=>jumpToPanel('ground',true)}>Full view →</button>
+        </div>
+        <GroundStationScene az={read('mount_az_deg')} el={read('mount_el_deg')} selected={equipment} onSelect={equipmentClick}/>
+      </section>
+    </div>
     <OrbitWindows result={result} time={t} onSeek={seek}/>
     <NextActions forecast={forecast} epoch={result.epoch} onSeek={seek}/>
     {baseConfig.scenario==='priority'&&<p className="mission-footnote">Priority demo · 400 bit/s gross downlink and 9,600 B of onboard storage. Inspect LOS to compare delivered, partial, and storage-limited targets.</p>}
@@ -392,8 +379,8 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
       <p className="mission-footnote">The footprint follows spacecraft attitude. A target must stay inside the capture guard throughout the simulated exposure. Spacecraft pointing comes from Section 3 ADCS. The ground rotator uses its own slew limits.</p>
       <p className="mission-footnote">The selected frame generates <strong>{fmt(frameSize,0)} B</strong>. At {fmt(peakBytes,0)} B/s it needs at least {fmt(frameSize/peakBytes)} s of usable downlink before packet, priority-traffic and outage effects.</p>
       {panel==='payload'&&<div className="mission-chart-grid">
-        <Trace title="Target pointing error" unit="deg" series={[curve('Scheduled target','target_error_deg')]} start={Math.max(0,t-120)} end={Math.min(result.duration,t+120)} time={t} onSeek={seek}/>
-        <Trace title="Target solar elevation" unit="deg" series={[curve('Target illumination','target_sun_deg','#e6b778')]} start={Math.max(0,t-120)} end={Math.min(result.duration,t+120)} time={t} onSeek={seek}/>
+        {payloadGraphs.map(definition=><Trace key={definition[0]} result={result} definition={definition}
+          start={Math.max(0,t-120)} end={Math.min(result.duration,t+120)} time={t} onSeek={seek}/>)}
       </div>}
     </section>
     </div>
@@ -439,10 +426,8 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         <button onClick={()=>jumpToPanel('delivery',true)}>Inspect delivery →</button>
       </div>}
       <div className="mission-chart-grid">
-        <Trace title="Sky elevation and mount pitch" unit="deg" series={[curve('Sky elevation',cols.el),curve('Mount pitch','mount_el_deg','#e6b778')]} {...{start,end,time:t,onSeek:seek}}/>
-        <Trace title="Achieved azimuth and pointing error" unit="deg" series={[curve('Mount azimuth','mount_az_deg'),curve('Pointing error','tracking_error_deg','#e6b778')]} {...{start,end,time:t,onSeek:seek}}/>
-        <Trace title="Directional RF margin" unit="dB" series={[curve('Downlink',cols.margin),curve('Uplink',cols.uplink,'#e6b778')]} {...{start,end,time:t,onSeek:seek}}/>
-        <Trace title="Slant range" unit="km" series={[curve('Satellite range','range_km')]} {...{start,end,time:t,onSeek:seek}}/>
+        {trackingGraphs.map(definition=><Trace key={definition[0]} result={result} definition={definition}
+          {...{start,end,time:t,onSeek:seek}}/>)}
       </div>
       <details className="mission-facts"><summary>RF terms, assumptions, and scheduled windows</summary>
         <div className="mission-metrics">
@@ -458,6 +443,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         {stats&&[['Commands',stats.upWindows],['Housekeeping',stats.healthWindows],['Imagery',stats.windows]].map(([label,windows])=><p key={label}><strong>{label}</strong> · {windows.map(w=>clock(w.start)+'–'+clock(w.end)).join(', ')||'No eligible interval'}</p>)}
       </details>
     </section>
+    <StkMissionPanel result={result} time={t} orbit={result.orbit} pass={pass}/>
     <section className="mission-panel" aria-label="Ground station configuration">
       <details className="mission-facts"><summary>Ground station model settings</summary>
         <p>Nominal slew rates, gain patterns and RF losses are teaching assumptions. This workspace uses simulated RF and software commands.</p>

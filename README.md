@@ -27,6 +27,22 @@ Open the URL shown in the terminal (normally http://localhost:5173/). **Overview
 
 This complete Windows package contains source files and Windows x64 `node_modules` recovered from your original uploaded project, with matching locked versions. It does not contain an old `dist` folder or Vite cache. If replacing a previous checkout, do not overwrite your only copy of personal changes. Extract into a clean directory and install dependencies there.
 
+## Task 03 · Spacecraft bus simulator
+
+Section 3 opens at `#week-3/bus`. It reads the Section 1 orbit and Section 2 installed component quantities, panel poses, inertia tensor, EPS efficiency and core-load assumption. The default run covers two orbital periods. Use the mission clock to inspect an eclipse or station acquisition, or choose the Section 1 time cursor as the initial epoch. The spacecraft state initializes at the chosen start time.
+
+Select **Load pitch run** to open the two-orbit window beginning at 03:14 UTC on 25 November 2026. It uses the archived 278-revolution / 19-day Sun-synchronous candidate and your installed Section 2 hardware. The three event buttons jump to an eclipse, a Pakistan imaging opportunity, and a later IST visibility pass. **Return to lab run** restores the lab orbit, experiment settings and cursor.
+
+Select **Run SAFE demonstration** to inspect the first 80 seconds of a separate run on the pitch orbit. It applies bench SOC setpoints at T+20 s and T+50 s and submits recovery requests at T+35 s and T+65 s. The display shows power demand, inhibited loads and the actual checks evaluated at each command. The run JSON records those checks and its CSV contains the per-second load inhibition flags.
+
+In **Antenna & RF**, select a pass and jump to mask entry, peak elevation or mask exit. The panel displays the off-axis angle from the assumed +Z antenna mount and the Section 2 boresight link-budget estimate. The **IST Islamabad visibility** pitch card opens this panel directly. An installed gain pattern is still required to evaluate off-axis link performance.
+
+The **D05 bus reference lab** at `#week-3/reference-lab` uses the component set from **Section 2 → D05 reference budgets**. It includes the Lecture 03 scenarios, a guided walkthrough, and an assumption-based radio experiment. Both Section 3 workspaces are available in presentation view.
+
+The **Command and fault console** supports the Lecture 03 demonstrations. Inject 20% SOC, request recovery, set the bench SOC to 30%, then request recovery again under healthy conditions. The thermal disturbance adds 2 W for 600 s. Use the fixed-target control setting for the 10° attitude experiment. The lecture verification table evaluates the D06-A reference hardware separately from the installed commercial stack. The model equations panel documents assumed and unresolved parameters.
+
+The telemetry CSV contains one UTC row per second. Each row records the instantaneous state and the inputs applied over the following second. The run JSON includes the orbit, selected configuration, numerical settings, sensor seed, ordered commands, events and reference checks. Pass that JSON to `simulateBus` in `src/bus-model.js` to reproduce the histories. Run `node --test tests/bus.test.mjs` for the Task 03 checks.
+
 ## Task 01
 
 - Default duration: 14 days (336 hours), 30-second cadence, 40,321 sampled states including the initial epoch. Select 24 hours, 7 days, 14 days or 30 days. The 150,000-interval limit prevents excessive memory use; use 10–60 seconds for 14 days, or 30–60 seconds for 30 days.

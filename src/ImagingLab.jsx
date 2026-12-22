@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import './imaging-lab.css';
 import {HALF_FOV,RE} from './optimization.js';
-import reference from './regional-reference.json';
+import reference from './regional-reference-summary.json';
 
 export default function ImagingLab({Equation,Term}){
  const [h,setH]=useState(reference.rows[0].h),[tilt,setTilt]=useState(reference.rows[0].tilt);

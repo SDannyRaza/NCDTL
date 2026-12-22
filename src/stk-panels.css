@@ -1,0 +1,321 @@
+/* Shared STK / Phase C-E engineering panels — strictly matched to NCDTL dark aerospace theme. */
+.stk-panel {
+  margin: 18px 0;
+  border: 1px solid #2b4254;
+  border-radius: 10px;
+  background: #101d2b;
+  padding: 18px 20px;
+  color: #edf3f9;
+}
+.stk-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.stk-panel-head h3 {
+  margin: 4px 0 3px;
+  font-family: var(--release-heading, "Century Gothic", Manrope, sans-serif);
+  font-size: clamp(18px, 1.7vw, 22px);
+  color: #eef5fb;
+}
+.stk-panel-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #a9bacb;
+  max-width: 72ch;
+  line-height: 1.55;
+}
+.stk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid #35586e;
+  background: #142b3c;
+  color: #9ed9ef;
+  font: 600 11px/1.3 var(--release-ui, Manrope, sans-serif);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.stk-badge.warn {
+  border-color: #795e35;
+  background: #2b2419;
+  color: #f5bf70;
+}
+.stk-badge.ok {
+  border-color: #367b74;
+  background: #11302f;
+  color: #84e8dd;
+}
+.stk-badge.bad {
+  border-color: #82444a;
+  background: #2c191d;
+  color: #ffa3a3;
+}
+.stk-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: #263b4c;
+  border: 1px solid #263b4c;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0 16px;
+}
+.stk-kpi-strip > div {
+  background: #0d1824;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+.stk-kpi-strip span {
+  font-size: 11px;
+  color: #9fb4c7;
+}
+.stk-kpi-strip strong {
+  font-size: clamp(16px, 1.45vw, 20px);
+  color: #e6f4fb;
+  font-variant-numeric: tabular-nums;
+}
+.stk-kpi-strip small {
+  font-size: 11px;
+  color: #8ca4b8;
+}
+.stk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.stk-card {
+  background: #0c1622;
+  border: 1px solid #253a4c;
+  border-radius: 8px;
+  padding: 14px;
+  min-width: 0;
+}
+.stk-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #d6e7f2;
+  letter-spacing: .01em;
+}
+.stk-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: flex-end;
+  margin: 10px 0 14px;
+}
+.stk-controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #a9bacb;
+}
+.stk-controls :is(input, select, textarea) {
+  background: #09131e;
+  color: #edf3f9;
+  border: 1px solid #30475a;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font-size: 12px;
+  min-height: 36px;
+}
+.stk-controls textarea {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  width: 100%;
+  min-height: 60px;
+}
+.stk-tle-box {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.stk-tle-box textarea {
+  background: #09131e;
+  color: #b7e4f8;
+  border: 1px solid #314b60;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: 12px/1.6 ui-monospace, Consolas, monospace;
+  resize: vertical;
+  min-height: 64px;
+}
+.stk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #263a4b;
+  border-radius: 7px;
+  margin-top: 10px;
+}
+.stk-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stk-table-wrap th,
+.stk-table-wrap td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #213444;
+  text-align: left;
+  vertical-align: top;
+}
+.stk-table-wrap thead th {
+  background: #142636;
+  color: #a9d5eb;
+  font-weight: 600;
+}
+.stk-table-wrap tbody tr:nth-child(even) {
+  background: #0e1a27;
+}
+.stk-fold {
+  border: 1px solid #2b4254;
+  border-radius: 10px;
+  background: #101d2b;
+  margin: 16px 0;
+}
+.stk-fold > summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-weight: 650;
+  color: #e4f2fb;
+  list-style: none;
+}
+.stk-fold > summary::-webkit-details-marker { display: none; }
+.stk-fold > summary .stk-fold-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stk-fold[open] > summary {
+  border-bottom: 1px solid #253a4c;
+}
+.stk-fold-body {
+  padding: 16px 18px;
+}
+.stk-flux-bar {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 74px;
+  gap: 8px;
+  align-items: center;
+  margin: 7px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stk-flux-bar i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #182a3b;
+  overflow: hidden;
+}
+.stk-flux-bar em {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.stk-flux-bar b {
+  text-align: right;
+  color: #d9ecf8;
+}
+.stk-overlay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #0d1824;
+  border-top: 1px solid #263949;
+  align-items: center;
+  font-size: 11px;
+}
+.stk-overlay-bar button[aria-pressed="true"] {
+  background: #1f3c51;
+  border-color: #63a4c4;
+  color: #dff4ff;
+}
+.stk-overlay-bar .stk-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  min-height: 31px;
+  border: 1px dashed #4a6f87;
+  border-radius: 5px;
+  background: #10202e;
+  color: #b7dcf0;
+  cursor: pointer;
+}
+.stk-overlay-bar .stk-file-label:hover {
+  border-color: #90cce5;
+  color: #eef9ff;
+}
+.stk-overlay-bar input[type="file"] {
+  display: none;
+}
+@media (max-width: 900px) {
+  .stk-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stk-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .stk-kpi-strip { grid-template-columns: 1fr; }
+  .stk-panel { padding: 14px; }
+}
+
+/* Student-friendly polish: subtle acronym tooltips, visual tier separation, and 1-line insights. */
+.nc-term {
+  text-decoration: underline dotted #79ddd7aa;
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 3px;
+}
+.nc-term:hover,
+.nc-term:focus-visible {
+  background: #79ddd71c;
+  color: #dffbf7;
+  outline: none;
+}
+.stk-fold:not([open]) {
+  border-style: dashed;
+  border-color: #355066;
+  background: #0d1824cc;
+}
+.stk-fold > summary::after {
+  content: 'Optional advanced module ▾';
+  font-size: 11px;
+  font-weight: 500;
+  color: #88a4b8;
+}
+.stk-fold[open] > summary::after {
+  content: 'Hide advanced module ▴';
+}
+.nc-insight {
+  margin: 10px 0 12px;
+  padding: 9px 12px;
+  border-left: 3px solid #79ddd7;
+  border-radius: 0 7px 7px 0;
+  background: #0a1b28;
+  color: #c8dfed;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.nc-insight strong {
+  color: #8ee7dc;
+  margin-right: 5px;
+}

@@ -21,7 +21,7 @@ export default function MissionTimeline({epoch,time,start=0,end,playing,speed,on
         <button type="button" aria-label="Previous second" disabled={time<=start} onClick={()=>change(time-1)}>−1 s</button>
         <button type="button" aria-label="Next second" disabled={time>=end} onClick={()=>change(time+1)}>+1 s</button>
         <label>Speed<select aria-label="Playback speed" value={speed} onChange={e=>onSpeed(+e.target.value)}>
-          {guided&&<option value={0}>Guided</option>}{[1,4,20,60,240].map(rate=><option key={rate} value={rate}>{rate}×</option>)}
+          {guided&&<option value={0}>Guided · 2×</option>}{[1,4,20,60,240].map(rate=><option key={rate} value={rate}>{rate}×</option>)}
         </select></label>
       </div>
     </header>

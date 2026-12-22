@@ -9,21 +9,55 @@ import "./ui-refinement.css";
 import "./pitch-design.css";
 import "./release-design.css";
 import "./home-and-footer.css";
-const Simulation = lazy(() => import("./Simulation.jsx"));
-const Optimization = lazy(() => import("./Optimization.jsx"));
-const Academic = lazy(() => import("./Academic.jsx"));
-const Glossary = lazy(() => import("./Academic.jsx").then(m=>({default:m.Glossary})));
-const Payload = lazy(() => import("./Academic.jsx").then(m=>({default:m.Payload})));
-const AcademicTooltips = lazy(() => import("./Academic.jsx").then(m=>({default:m.AcademicTooltips})));
-const Week2Budgets = lazy(() => import("./Week2Budgets.jsx"));
-const PremiumDesigner = lazy(() => import("./PremiumDesigner.jsx"));
-const BusLab = lazy(() => import("./BusLab.jsx"));
-const MissionLab = lazy(() => import("./MissionLab.jsx"));
-const Section3Reference = lazy(() => import("./Section3Dashboard.jsx"));
-const Week2Assembly = lazy(() => import("./Week2Assembly.jsx"));
-const Readiness = lazy(() => import("./Readiness.jsx"));
-const Week2Orbit = lazy(() => import("./Week2Orbit.jsx"));
-import {defaultWeek2Configuration} from './week2-data.js';
+const loadSimulation = () => import("./Simulation.jsx");
+const loadOptimization = () => import("./Optimization.jsx");
+const loadAcademic = () => import("./Academic.jsx");
+const loadWeek2Budgets = () => import("./Week2Budgets.jsx");
+const loadPremiumDesigner = () => import("./PremiumDesigner.jsx");
+const loadBusLab = () => import("./BusLab.jsx");
+const loadMissionLab = () => import("./MissionLab.jsx");
+const loadSection3Reference = () => import("./Section3Dashboard.jsx");
+const loadWeek2Assembly = () => import("./Week2Assembly.jsx");
+const loadReadiness = () => import("./Readiness.jsx");
+const loadIntegrationLab = () => import("./IntegrationLab.jsx");
+const loadOperationalTwin = () => import("./OperationalTwin.jsx");
+const loadGuidedTour = () => import("./GuidedTour.jsx");
+const loadWeek2Orbit = () => import("./Week2Orbit.jsx");
+const loadKnowledgeBase = () => import("./KnowledgeBase.jsx");
+const Simulation = lazy(loadSimulation);
+const Optimization = lazy(loadOptimization);
+const Academic = lazy(() => loadAcademic());
+const Glossary = lazy(() => loadAcademic().then(m=>({default:m.Glossary})));
+const Payload = lazy(() => loadAcademic().then(m=>({default:m.Payload})));
+const AcademicTooltips = lazy(() => loadAcademic().then(m=>({default:m.AcademicTooltips})));
+const Week2Budgets = lazy(loadWeek2Budgets);
+const PremiumDesigner = lazy(loadPremiumDesigner);
+const BusLab = lazy(loadBusLab);
+const MissionLab = lazy(loadMissionLab);
+const Section3Reference = lazy(loadSection3Reference);
+const Week2Assembly = lazy(loadWeek2Assembly);
+const Readiness = lazy(loadReadiness);
+const IntegrationLab = lazy(loadIntegrationLab);
+const OperationalTwin = lazy(loadOperationalTwin);
+const GuidedTour = lazy(loadGuidedTour);
+const Week2Orbit = lazy(loadWeek2Orbit);
+const KnowledgeBase = lazy(loadKnowledgeBase);
+const weekPrefetchers = {
+  1: loadSimulation,
+  2: loadPremiumDesigner,
+  3: loadBusLab,
+  4: loadMissionLab,
+  5: loadIntegrationLab,
+  tour: loadGuidedTour,
+  kb: loadKnowledgeBase,
+};
+const prefetched = new Set();
+function prefetchWorkspace(key) {
+  const fn = weekPrefetchers[key];
+  if (!fn || prefetched.has(key)) return;
+  prefetched.add(key);
+  fn().catch(() => prefetched.delete(key));
+}
 
 const weeks = course.weeks;
 const symbols = {
@@ -166,9 +200,9 @@ function LandingHero({ heading }) {
         <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
         <p className="philosophy">{course.philosophy}</p>
         <div className="landing-hero-actions">
-          <a className="landing-demo-link" href="#week-4/mission?demo=delivery">Launch mission demo <Icon name="arrow" size={18}/></a>
+          <a className="landing-demo-link" href="#tour" onMouseEnter={() => prefetchWorkspace("tour")} onFocus={() => prefetchWorkspace("tour")}>Launch guided tour <Icon name="arrow" size={18}/></a>
           <button className="landing-module-link" type="button" onClick={openModules}>Explore the modules</button>
-          <a href="#week-1/orbital-simulation">Open orbital simulator <Icon name="orbit" size={19}/></a>
+          <a href="#week-1/orbital-simulation" onMouseEnter={() => prefetchWorkspace(1)} onFocus={() => prefetchWorkspace(1)}>Open orbital simulator <Icon name="orbit" size={19}/></a>
         </div>
       </div>
     </section>
@@ -220,14 +254,16 @@ function route() {
     return source ? sourceLink(weeks[2],source).slice(1).split("?")[0] : "week-3/bus";
   }
   if (h === "week-4") return sourceFromHash() ? "week-4/materials" : "week-4/mission";
+  if (h === "week-5") return sourceFromHash() ? "week-5/materials" : "week-5/integration";
   return [
-    "home",
+    "home","tour","knowledge-base",
     "week-1/references",
     "week-1/lecture",
     "week-1/optimization",
     "week-1/mathematics",
     "week-1/payload",
     "week-1/glossary",
+    "week-1/knowledge-base",
     "week-1/task",
     "week-1/orbital-simulation",
     "week-2/components",
@@ -236,11 +272,13 @@ function route() {
     "week-2/reference-assembly",
     "week-2/orbit",
     "week-2/readiness",
+    "week-2/knowledge-base",
     "week-2/lecture",
     "week-2/references",
     "week-2/task",
-    "week-3/bus","week-3/reference-lab","week-3/lecture","week-3/references","week-3/task",
-    "week-4/mission","week-4/materials","week-4/task","week-4/lecture","week-4/references",
+    "week-3/bus","week-3/reference-lab","week-3/knowledge-base","week-3/lecture","week-3/references","week-3/task",
+    "week-4/mission","week-4/knowledge-base","week-4/materials","week-4/task","week-4/lecture","week-4/references",
+    "week-5/integration","week-5/operational-twin","week-5/knowledge-base","week-5/materials","week-5/task","week-5/lecture","week-5/references",
     "resources",
     ...weeks.map((w) => `week-${w.number}`),
   ].includes(h)
@@ -292,6 +330,8 @@ const presentationViews = [
   ["week-3/bus", "Spacecraft bus simulator"],
   ["week-3/reference-lab", "D05 bus reference lab"],
   ["week-4/mission", WEEK_FOUR_TITLE],
+  ["week-5/integration", "Integration and verification"],
+  ["week-5/operational-twin", "Operational twin & live HIL"],
 ];
 
 function App() {
@@ -336,11 +376,25 @@ function App() {
   const [optimizationStudy, setOptimizationStudy] = useState(null);
   const [week2Selection, setWeek2Selection] = useState(null);
   useEffect(() => setWeek2Selection(null), [optimizationStudy?.selected, optimizationStudy?.result?.inputs]);
-  const [week2Configuration,setWeek2Configuration] = useState(defaultWeek2Configuration);
-  const [premiumConfiguration,setPremiumConfiguration] = useState({});
+  const loadSession = () => {
+    try { return JSON.parse(localStorage.getItem("ncdtl-session-v1") || "{}") || {}; } catch { return {}; }
+  };
+  const [savedSession] = useState(loadSession);
+  const [week2Configuration,setWeek2Configuration] = useState(undefined);
+  const [premiumConfiguration,setPremiumConfiguration] = useState(() => savedSession.premiumConfiguration || {});
+  const [twinEvidence,setTwinEvidence] = useState(() => savedSession.twinEvidence || {});
   const busSession=useRef(null);
   const missionSession=useRef(null);
-  const [simulationConfig, setSimulationConfig] = useState(null);
+  const [simulationConfig, setSimulationConfig] = useState(() => savedSession.simulationConfig ?? null);
+  useEffect(() => {
+    try {
+      localStorage.setItem("ncdtl-session-v1", JSON.stringify({
+        simulationConfig,
+        premiumConfiguration,
+        twinEvidence,
+      }));
+    } catch {}
+  }, [simulationConfig, premiumConfiguration, twinEvidence]);
   const [candidateNotice, setCandidateNotice] = useState("");
   const applyCandidate = (values, notice) => {
     setSimulationConfig(previous => ({...previous, ...values}));
@@ -354,6 +408,7 @@ function App() {
     { id: "mathematics", label: "Orbital mathematics", href: "#week-1/mathematics", icon: "orbit" },
     { id: "payload", label: "Payload specifications", href: "#week-1/payload", icon: "cube" },
     { id: "glossary", label: "Glossary", href: "#week-1/glossary", icon: "book" },
+    { id: "knowledge-base", label: "Knowledge base", href: "#week-1/knowledge-base", icon: "book" },
     { id: "lecture", label: "Lecture", href: "#week-1/lecture", folder: "03_Lecture_Study_Copy", icon: "book" },
     { id: "references", label: "Reference materials", href: "#week-1/references", folder: "01_Preclass_References" },
     { id: "task", label: "Task 01", href: "#week-1/task", folder: "02_Task_At_Briefing" },
@@ -365,6 +420,7 @@ function App() {
     {id:"reference-assembly",label:"1U reference assembly",href:"#week-2/reference-assembly",icon:"cube"},
     {id:"orbit",label:"Orbit & IST evidence",href:"#week-2/orbit",icon:"orbit"},
     {id:"readiness",label:"Engineering readiness",href:"#week-2/readiness",icon:"verify"},
+    {id:"knowledge-base",label:"Knowledge base",href:"#week-2/knowledge-base",icon:"book"},
     {id:"lecture",label:"Lecture",href:"#week-2/lecture",folder:"03_Lecture_Study_Copy",icon:"book"},
     {id:"references",label:"Reference materials",href:"#week-2/references",folder:"01_Preclass_References",icon:"book"},
     {id:"task",label:"Task 02",href:"#week-2/task",folder:"02_Task_At_Briefing",icon:"file"},
@@ -373,15 +429,25 @@ function App() {
   const weekThreeTabs=[
     {id:"bus",label:"Bus simulator",href:"#week-3/bus",icon:"bus"},
     {id:"reference-lab",label:"D05 bus reference lab",href:"#week-3/reference-lab",icon:"verify"},
+    {id:"knowledge-base",label:"Knowledge base",href:"#week-3/knowledge-base",icon:"book"},
     ...weekTwoTabs.filter(t=>t.folder).map(t=>({...t,href:`#week-3/${t.id}`,label:t.id==="task"?"Task 03":t.label}))
   ];
   const weekThreeSelectedTab=weekThreeTabs.find(t=>t.id===subsection)||weekThreeTabs[0];
   const weekFourTabs=[
     {id:"mission",label:WEEK_FOUR_TITLE,href:"#week-4/mission",icon:"orbit"},
+    {id:"knowledge-base",label:"Knowledge base",href:"#week-4/knowledge-base",icon:"book"},
     {id:"materials",label:"All study materials",href:"#week-4/materials",folder:"*"},
     ...weekTwoTabs.filter(t=>t.folder).map(t=>({...t,href:`#week-4/${t.id}`,label:t.id==="task"?"Task 04":t.label}))
   ];
   const weekFourSelectedTab=weekFourTabs.find(t=>t.id===subsection)||weekFourTabs[0];
+  const weekFiveTabs=[
+    {id:"integration",label:"Integration and verification",href:"#week-5/integration",icon:"verify"},
+    {id:"operational-twin",label:"Operational twin & HIL",href:"#week-5/operational-twin",icon:"radio"},
+    {id:"knowledge-base",label:"Knowledge base",href:"#week-5/knowledge-base",icon:"book"},
+    {id:"materials",label:"All study materials",href:"#week-5/materials",folder:"*"},
+    ...weekTwoTabs.filter(t=>t.folder).map(t=>({...t,href:`#week-5/${t.id}`,label:t.id==="task"?"Task 05":t.label}))
+  ];
+  const weekFiveSelectedTab=weekFiveTabs.find(t=>t.id===subsection)||weekFiveTabs[0];
   const week = weeks.find((w) => w.number === active);
   const pct = Math.round((done.length / weeks.length) * 100);
   useEffect(() => {
@@ -420,6 +486,22 @@ function App() {
   }, [done]);
   useEffect(() => {
     const fn = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpenSearch(o => {
+          if (o) { searchTrigger.current?.focus(); return false; }
+          return true;
+        });
+        return;
+      }
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = document.activeElement?.tagName;
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !document.activeElement?.isContentEditable) {
+          e.preventDefault();
+          setOpenSearch(true);
+          return;
+        }
+      }
       if (e.key === "Escape") {
         if (drawer) closeDrawer();
         if (openSearch) closeSearch();
@@ -428,6 +510,13 @@ function App() {
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
   }, [drawer, openSearch]);
+  useEffect(() => {
+    if (view !== "home") return;
+    const schedule = window.requestIdleCallback || (cb => setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+    const id = schedule(() => prefetchWorkspace(1));
+    return () => cancel(id);
+  }, [view]);
   const toggle = (n) =>
     setDone((old) =>
       old.includes(n) ? old.filter((v) => v !== n) : [...old, n],
@@ -474,9 +563,10 @@ function App() {
             <nav className="header-nav" aria-label="Primary navigation">
               <a href="#home" className={view === "home" ? "current" : ""} aria-current={view === "home" ? "page" : undefined}>Overview</a>
               <a href="#resources" className={view === "resources" ? "current" : ""} aria-current={view === "resources" ? "page" : undefined}>Course resources</a>
+              <a href="#knowledge-base" onMouseEnter={() => prefetchWorkspace("kb")} onFocus={() => prefetchWorkspace("kb")} className={view === "knowledge-base" ? "current" : ""} aria-current={view === "knowledge-base" ? "page" : undefined}>Knowledge base</a>
             </nav>
             <div className="top-right">
-              <button ref={searchTrigger} className="search-btn" aria-controls="course-search" aria-label="Search course" onClick={() => setOpenSearch(!openSearch)} aria-expanded={openSearch}><Icon name="search" size={19}/><span>Search course</span></button>
+              <button ref={searchTrigger} className="search-btn" aria-controls="course-search" aria-label="Search course (Ctrl+K)" title="Search course (Ctrl+K or /)" onClick={() => setOpenSearch(!openSearch)} aria-expanded={openSearch}><Icon name="search" size={19}/><span>Search course</span><kbd className="search-kbd" aria-hidden="true">Ctrl K</kbd></button>
               {week && <span className="header-active-module" aria-label={`Active module ${week.code}`}>{week.code}</span>}
               <div className="progress-pill" aria-label={`${done.length} of ${weeks.length} weeks complete`}><span className="header-progress-ring" style={{"--percent":`${pct}%`}} aria-hidden="true"/><span>{done.length}/{weeks.length}<span className="progress-word"> complete</span></span></div>
             </div>
@@ -486,6 +576,7 @@ function App() {
           <div className="rail-mobile-links">
             <a className={`rail-item ${view === "home" ? "selected" : ""}`} href="#home" onClick={() => setDrawer(false)}><Icon name="home"/>Overview</a>
             <a className={`rail-item ${view === "resources" ? "selected" : ""}`} href="#resources" onClick={() => setDrawer(false)}><Icon name="book"/>Course resources</a>
+            <a className={`rail-item ${view === "knowledge-base" ? "selected" : ""}`} href="#knowledge-base" onClick={() => setDrawer(false)}><Icon name="book"/>Knowledge base</a>
           </div>
           <div className="rail-label rail-spaced">COURSE MODULES</div>
           {weeks.map((w, i) => (
@@ -493,6 +584,8 @@ function App() {
               key={w.code}
               href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`}
               onClick={() => setDrawer(false)}
+              onMouseEnter={() => prefetchWorkspace(w.number)}
+              onFocus={() => prefetchWorkspace(w.number)}
               className={`rail-item week-rail ${active === w.number ? "selected" : ""}`}
               aria-current={active === w.number ? "page" : undefined}
             >
@@ -546,6 +639,16 @@ function App() {
                   aria-label="Search course"
                   onChange={(e) => setSearch(e.target.value)}
                 />
+                {search && (
+                  <button
+                    className="icon-button search-clear"
+                    type="button"
+                    aria-label="Clear search query"
+                    onClick={() => setSearch("")}
+                  >
+                    Clear
+                  </button>
+                )}
                 <button
                   className="icon-button"
                   aria-label="Close search"
@@ -580,7 +683,6 @@ function App() {
           <main id="main" tabIndex={-1} className="main-content">
             {canPresent && (
               <div className="release-presentbar">
-                <span>NCDTL-1 <span className="release-present-label">/ Educational engineering model</span></span>
                 {isPresenting && (
                   <select ref={presentationSelect} className="release-present-select" aria-label="Presentation workspace" value={presentationView} onChange={event => { location.hash = event.target.value; }}>
                     {presentationViews.map(([route, label]) => <option key={route} value={route}>{label}</option>)}
@@ -596,7 +698,9 @@ function App() {
                 </button>
               </div>
             )}
-            {view === "home" ? (
+            {view === "knowledge-base" ? (
+              <SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading Mission Knowledge Base…</div>}><KnowledgeBase initialModule="all"/></Suspense></SimulationBoundary>
+            ) : view === "tour" ? <SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Preparing guided tour…</div>}><GuidedTour configuration={premiumConfiguration} orbit={simulationConfig}/></Suspense></SimulationBoundary> : view === "home" ? (
               <>
                 <LandingHero heading={heading} />
                 <div className="landing-content">
@@ -607,21 +711,20 @@ function App() {
                   <section className="section landing-modules" aria-labelledby="course-sections-heading">
                     <div className="section-heading">
                       <div><div className="kicker">NCDTL-1 / DEVELOPMENT ROADMAP</div><h2 id="course-sections-heading" tabIndex={-1}>Engineering modules</h2></div>
-                      <span className="section-note">{weeks.length} modules · 4 interactive sections</span>
+                      <span className="section-note">{weeks.length} interactive modules</span>
                     </div>
                     <div className="landing-card-grid">
                       {weeks.map((w, i) => (
-                        <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
+                        <a href={w.number === 1 ? "#week-1/orbital-simulation" : `#week-${w.number}`} onMouseEnter={() => prefetchWorkspace(w.number)} onFocus={() => prefetchWorkspace(w.number)} className={`landing-card ${i === 0 ? "featured" : ""}`} key={w.code}>
                           <div className="landing-card-media">
                             <Artwork className="landing-card-image" name={weekHeroImages[i]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1424px) 33vw, 440px" />
                             <div className="landing-card-overlay" />
-                            <div className="landing-card-meta"><span className="landing-badge">{w.code}</span><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
+                            <div className="landing-card-meta"><span className="card-symbol"><Icon name={glyphs[i]} size={21}/></span></div>
                           </div>
                           <div className="landing-card-body">
                             <h3>{w.title}</h3>
-                            <div className="card-date">{w.date}</div>
                             <div className="landing-card-footer">
-                              <span className={`module-status ${done.includes(w.number) || i < 4 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : ["Orbital simulator","Spacecraft designer","Bus simulator","Mission simulator","Course materials"][i]}</span>
+                              <span className={`module-status ${done.includes(w.number) || i < 5 ? "available" : ""}`}><span aria-hidden="true" className="module-status-dot"/>{done.includes(w.number) ? "Complete" : ["Orbital simulator","Spacecraft designer","Bus simulator","Mission simulator","Integration console"][i]}</span>
                               <span className="landing-card-cta" aria-hidden="true"><Icon name="arrow" size={19}/></span>
                             </div>
                           </div>
@@ -644,15 +747,13 @@ function App() {
               </>
             ) : week ? (
               <>
-                <div className={`page-heading week-page-heading ${week.number <= 3 ? "lab-page-heading" : ""}`} data-week={week.number}>
+                <div className="page-heading week-page-heading lab-page-heading" data-week={week.number}>
                   <div className="week-banner-visual"><Artwork className="week-page-art" name={weekHeroImages[week.number - 1]} sizes="(max-width: 960px) 100vw, (max-width: 1450px) 80vw, 1220px" priority /></div>
-                  <div className="kicker"><span className="eyebrow-line"/>{week.code}</div>
                   <h1 ref={heading} tabIndex={-1}>
                     {week.title}
                   </h1>
-                  <p>{week.date}</p>
                   <div className="hero-actions">
-                    {week.number > 4 && <span className="status">Study materials available</span>}
+                    {week.number > 4 && <span className="status">Integration workspace</span>}
                     <button
                       className="secondary"
                       onClick={() => toggle(week.number)}
@@ -673,6 +774,8 @@ function App() {
                         {legacyOpticsNote}{candidateNotice && <div className="candidate-notice" role="status"><span>{candidateNotice}</span><button onClick={() => setCandidateNotice("")} aria-label="Dismiss candidate information">Dismiss</button></div>}
                         <SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading orbital simulation…</div>}><Simulation initialConfig={simulationConfig} onConfigChange={setSimulationConfig} /></Suspense></SimulationBoundary>
                       </section>
+                    ) : selectedTab.id === "knowledge-base" ? (
+                      <section className="module-panel" aria-label="Mission Knowledge Base"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading Mission Knowledge Base…</div>}><KnowledgeBase initialModule={1}/></Suspense></SimulationBoundary></section>
                     ) : ["mathematics","payload","glossary"].includes(selectedTab.id) ? (
                       <section className="module-panel">{selectedTab.id!=="glossary"&&legacyOpticsNote}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading academic material…</div>}><AcademicTooltips/>{selectedTab.id === "mathematics" ? <Academic configuration={simulationConfig} onInspect={values=>{setSimulationConfig(values);location.hash="week-1/orbital-simulation";}}/> : selectedTab.id === "payload" ? <Payload/> : <Glossary/>}</Suspense></SimulationBoundary></section>
                     ) : selectedTab.id === "optimization" ? (
@@ -684,26 +787,40 @@ function App() {
                 ) : week.number===2 ? (
                   <>
                     <ModuleNavigation tabs={weekTwoTabs} selected={weekTwoSelectedTab} week={2}/>
-                    {["components","reference-budgets","reference-assembly","orbit","readiness"].includes(weekTwoSelectedTab.id) ? <section className="module-panel" aria-label="Spacecraft design workspace">{weekTwoSelectedTab.id==="orbit"&&legacyOpticsNote}{["reference-budgets","reference-assembly"].includes(weekTwoSelectedTab.id)&&<div className="candidate-notice">D05 teaching baseline. Find the current 1U component set in Spacecraft designer.</div>}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading spacecraft design…</div>}>{weekTwoSelectedTab.id==="readiness"?<Readiness configuration={premiumConfiguration} candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined}/>:weekTwoSelectedTab.id==="components"?<PremiumDesigner configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration}/>:weekTwoSelectedTab.id==="reference-budgets"?<Week2Budgets configuration={week2Configuration} onConfigurationChange={setWeek2Configuration}/>:weekTwoSelectedTab.id==="reference-assembly"?<Week2Assembly configuration={week2Configuration}/>:<Week2Orbit candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined} configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration} onApplyCandidate={async (orbit,study)=>{const {configFor}=await import('./optimization.js');setWeek2Selection({candidate:orbit,study});applyCandidate(configFor(orbit,study,30),'Task 02 candidate ranked by revisit at individual targets. Camera pointing and radio link parameters are provisional.')}}/>}</Suspense></SimulationBoundary></section>
+                    {weekTwoSelectedTab.id==="knowledge-base" ? <section className="module-panel" aria-label="Mission Knowledge Base"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading Mission Knowledge Base…</div>}><KnowledgeBase initialModule={2}/></Suspense></SimulationBoundary></section>
+                    : ["components","reference-budgets","reference-assembly","orbit","readiness"].includes(weekTwoSelectedTab.id) ? <section className="module-panel" aria-label="Spacecraft design workspace">{weekTwoSelectedTab.id==="orbit"&&legacyOpticsNote}{["reference-budgets","reference-assembly"].includes(weekTwoSelectedTab.id)&&<div className="candidate-notice">D05 teaching baseline. Find the current 1U component set in Spacecraft designer.</div>}<SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading spacecraft design…</div>}>{weekTwoSelectedTab.id==="readiness"?<Readiness configuration={premiumConfiguration} candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined}/>:weekTwoSelectedTab.id==="components"?<PremiumDesigner configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration}/>:weekTwoSelectedTab.id==="reference-budgets"?<Week2Budgets configuration={week2Configuration} onConfigurationChange={setWeek2Configuration}/>:weekTwoSelectedTab.id==="reference-assembly"?<Week2Assembly configuration={week2Configuration}/>:<Week2Orbit candidate={week2Selection?.candidate||optimizationStudy?.selected||undefined} study={week2Selection?.study||optimizationStudy?.result?.inputs||undefined} validation={week2Selection?null:optimizationStudy?.validation||undefined} configuration={premiumConfiguration} onConfigurationChange={setPremiumConfiguration} onApplyCandidate={async (orbit,study)=>{const {configFor}=await import('./optimization.js');setWeek2Selection({candidate:orbit,study});applyCandidate(configFor(orbit,study,30),'Task 02 candidate ranked by revisit at individual targets. Camera pointing and radio link parameters are provisional.')}}/>}</Suspense></SimulationBoundary></section>
                     : <Sources key={weekTwoSelectedTab.id} sources={week.sources.filter(s=>s.path.split("/")[1]===weekTwoSelectedTab.folder)} defaultOpen={sourceId}/>
                     }
                   </>
                 ) : week.number===3 ? <>
                   <ModuleNavigation tabs={weekThreeTabs} selected={weekThreeSelectedTab} week={3}/>
                   {!weekThreeSelectedTab.folder
-                    ? <section className="module-panel" aria-label="Spacecraft bus workspace"><SimulationBoundary key={weekThreeSelectedTab.id}><Suspense fallback={<p role="status">Loading bus simulator…</p>}>
+                    ? <section className="module-panel" aria-label="Spacecraft bus workspace"><SimulationBoundary key={weekThreeSelectedTab.id}><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading bus simulator…</div>}>
                         {weekThreeSelectedTab.id==="bus"
                           ? <BusLab orbit={simulationConfig} configuration={premiumConfiguration} session={busSession} missionSession={missionSession}/>
+                          : weekThreeSelectedTab.id==="knowledge-base"
+                          ? <KnowledgeBase initialModule={3}/>
                           : <Section3Reference orbit={simulationConfig} configuration={week2Configuration}/>}
                       </Suspense></SimulationBoundary></section>
                     : <Sources key={subsection} sources={week.sources.filter(s=>s.path.split("/")[1]===weekThreeSelectedTab.folder)} defaultOpen={sourceId||week.sources.find(s=>s.name==="NCDTL_L03.pdf")?.id}/>}
                 </> : week.number===4 ? <>
                   <ModuleNavigation tabs={weekFourTabs} selected={weekFourSelectedTab} week={4}/>
                   {weekFourSelectedTab.id==="mission"
-                    ? <section className="module-panel" aria-label={WEEK_FOUR_TITLE}><SimulationBoundary><Suspense fallback={<p role="status">Loading Week 4 workspace…</p>}>
+                    ? <section className="module-panel" aria-label={WEEK_FOUR_TITLE}><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading Week 4 workspace…</div>}>
                         <MissionLab key={demo??"mission"} orbit={simulationConfig} configuration={premiumConfiguration} session={missionSession} busSession={busSession} launchDemo={demo} presenting={isPresenting} onOpenWorkspace={exitPresentation}/>
                       </Suspense></SimulationBoundary></section>
+                    : weekFourSelectedTab.id==="knowledge-base"
+                    ? <section className="module-panel" aria-label="Mission Knowledge Base"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading Mission Knowledge Base…</div>}><KnowledgeBase initialModule={4}/></Suspense></SimulationBoundary></section>
                     : <Sources key={weekFourSelectedTab.id} sources={weekFourSelectedTab.folder==="*"?week.sources:week.sources.filter(s=>s.path.split("/")[1]===weekFourSelectedTab.folder)} defaultOpen={sourceId}/>}
+                </> : week.number===5 ? <>
+                  <ModuleNavigation tabs={weekFiveTabs} selected={weekFiveSelectedTab} week={5}/>
+                  {weekFiveSelectedTab.id==="integration"
+                    ? <section className="module-panel" aria-label="Integration and verification workspace"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading integration console…</div>}><IntegrationLab missionSession={missionSession} configuration={premiumConfiguration} orbit={simulationConfig} twinEvidence={twinEvidence}/></Suspense></SimulationBoundary></section>
+                    : weekFiveSelectedTab.id==="operational-twin"
+                    ? <section className="module-panel" aria-label="Operational twin and live HIL workspace"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status"><span className="loading-indicator"/>Loading operational twin…</div>}><OperationalTwin orbit={simulationConfig} configuration={premiumConfiguration} onEvidence={setTwinEvidence}/></Suspense></SimulationBoundary></section>
+                    : weekFiveSelectedTab.id==="knowledge-base"
+                    ? <section className="module-panel" aria-label="Mission Knowledge Base"><SimulationBoundary><Suspense fallback={<div className="loading-panel" role="status">Loading Mission Knowledge Base…</div>}><KnowledgeBase initialModule={5}/></Suspense></SimulationBoundary></section>
+                    : <Sources key={weekFiveSelectedTab.id} sources={weekFiveSelectedTab.folder==="*"?week.sources:week.sources.filter(s=>s.path.split("/")[1]===weekFiveSelectedTab.folder)} defaultOpen={sourceId}/>}
                 </> : <Sources sources={week.sources} defaultOpen={sourceId} />}
                 <div className="page-nav">
                   <a

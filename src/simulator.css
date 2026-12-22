@@ -102,3 +102,7 @@
  .sim .epoch-controls label{min-width:0;width:100%}
  .sim .epoch-controls button{min-height:44px}
 }
+.sim tbody tr{transition:background-color .12s ease}
+.sim tbody tr:hover{background:#16283a}
+.sim .epoch-link:hover{color:#c9f6ff}
+@media(prefers-reduced-motion:reduce){.sim tbody tr{transition:none}}

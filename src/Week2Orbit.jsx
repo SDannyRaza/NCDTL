@@ -1,7 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
-import reference from './regional-reference.json';
+import {renderCachedKatex} from './MathFormula.jsx';
+import reference from './regional-reference-summary.json';
 import {PAYLOAD} from './payload.js';
 
 import {compareOrbits,freeSpaceLossDb,linkMarginDb,referenceOrbit} from './week2-orbit-model.js';
@@ -15,7 +14,7 @@ const num=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en',{maximumFractionDigi
 const hours=s=>s==null?'—':`${num(s/3600,2)} h`;
 const date=(epoch,t)=>new Date(Date.parse(`${epoch}Z`)+t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC';
 function exportCsv(filename,headers,rows){const field=v=>'"'+String(v??'').replaceAll('"','""')+'"',csv=[headers,...rows].map(row=>row.map(field).join(',')).join('\r\n');const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function Equation({tex}){return <div className="w2-equation" dangerouslySetInnerHTML={{__html:katex.renderToString(tex,{displayMode:true,throwOnError:false,output:'htmlAndMathml'})}}/>}
+function Equation({tex}){const html=useMemo(()=>renderCachedKatex(tex,{displayMode:true,throwOnError:false,output:'htmlAndMathml'}),[tex]);return <div className="w2-equation" dangerouslySetInnerHTML={{__html:html}}/>}
 const transferKeys=['rateBps','efficiencyPct','usableSeconds','messageBytes'];
 function transferSettings(scenario){
  return Object.fromEntries(transferKeys.map(key=>[key,scenario?.[key]??budgetDefaults[key]]));

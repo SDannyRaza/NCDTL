@@ -1,6 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import {renderCachedKatex} from './MathFormula.jsx';
 import {busDefaults,busOrbit} from './bus-model.js';
 import {premiumInstances,premiumMetrics} from './premium-data.js';
 import {lectureChecks} from './bus-verification.js';
@@ -14,6 +13,7 @@ import {GroundStationMap,GroundStationScene} from './GroundStationScene.jsx';
 import {mountDefaults,trackMount} from './ground-station/access.js';
 import {gsdAt,halfFovX,halfFovY} from './payload.js';
 import {WEEK_FOUR_TITLE} from './week-four-title.js';
+import StkBusPanel from './StkBusPanel.jsx';
 import './bus-lab.css';
 
 const checks=lectureChecks();
@@ -34,7 +34,7 @@ function exportTelemetry(result) {
   download('NCDTL-T03-telemetry.csv',lines.join('\r\n'),'text/csv');
 }
 function Method({tex,children}) {
-  const html=useMemo(()=>katex.renderToString(tex,{throwOnError:true,displayMode:true}),[tex]);
+  const html=useMemo(()=>renderCachedKatex(tex,{throwOnError:true,displayMode:true}),[tex]);
   return <div className="bus-method"><div dangerouslySetInnerHTML={{__html:html}}/><p>{children}</p></div>;
 }
 function Parameters({settings,onApply,coreW,capacity}) {
@@ -226,6 +226,7 @@ export default function BusLab({orbit,configuration,session,missionSession}) {
         <div className="bus-events" aria-live="polite">{result.events.filter(e=>e.t<=t).slice(-8).reverse().map((e,i)=><div key={i}><time>{elapsed(e.t)}</time><b>{e.status}</b><span>{e.id} · {e.reason}</span></div>)}</div></details>
       <Parameters key={JSON.stringify([settings,configuration.budget])} settings={settings} capacity={parts.find(p=>p.kind==='battery')?.capacityWh??0} coreW={configuration.budget?.coreLoadW} onApply={next=>{setSettings(next);reset();}}/></>}
       <Evidence parts={parts} metrics={metrics} result={result} time={t}/>
+      <StkBusPanel result={result} time={t} inertia={metrics.inertia}/>
       <div className="bus-controls bus-exports"><button disabled={busy} onClick={()=>exportTelemetry(result)}>Export telemetry CSV</button>
       <button disabled={busy} onClick={()=>download(replay?'NCDTL-T04-run.json':'NCDTL-T03-run.json',JSON.stringify({...replay?.config??config,events:result.events,verification:checks},null,2),'application/json')}>Export configuration and events</button></div></>}
     </article>;

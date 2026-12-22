@@ -1,0 +1,258 @@
+/* Upgraded Section 5 Integration Console matching the NCDTL dark aerospace theme. */
+.integration-lab {
+  display: grid;
+  gap: 1.05rem;
+  color: #eaf5fc;
+}
+
+@keyframes int-rise-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.integration-intro,
+.integration-panel,
+.integration-checks > section {
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid #2e4c60;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #102130, #0c1824 85%);
+  min-width: 0;
+}
+
+.integration-intro {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 92% 8%, #1d4a5a, #0e1e2c 68%);
+  box-shadow: 0 14px 36px #040a1266;
+}
+.integration-intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 55%, #79ddd710 100%);
+}
+
+.integration-lab h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.55rem);
+  margin: 0.45rem 0 0.35rem;
+  color: #f3f9ff;
+}
+.integration-lab h3 {
+  margin: 0.38rem 0;
+  color: #edf6fc;
+}
+.integration-lab p,
+.integration-lab li {
+  color: #b6cddd;
+  line-height: 1.62;
+}
+
+/* Connected readiness progress bar */
+.integration-progress {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0 1.15rem;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid #30556a;
+  border-radius: 9px;
+  background: #081622cc;
+}
+.integration-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #b5d3e6;
+  font-variant-numeric: tabular-nums;
+}
+.integration-progress-head strong { color: #8fe8dc; }
+.integration-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #1b3142;
+  overflow: hidden;
+}
+.integration-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #79ddd7, #90cce5);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pipeline chain cards */
+.integration-chain,
+.integration-checks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.integration-chain a {
+  position: relative;
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.95rem 1rem;
+  background: #0a1926e0;
+  border: 1px solid #305064;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #eaf5fc;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+  animation: int-rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.integration-chain a:nth-child(2) { animation-delay: 0.06s; }
+.integration-chain a:nth-child(3) { animation-delay: 0.12s; }
+.integration-chain a:nth-child(4) { animation-delay: 0.18s; }
+.integration-chain a:hover,
+.integration-chain a:focus-visible {
+  transform: translateY(-4px);
+  border-color: #79ddd7;
+  box-shadow: 0 10px 24px #040b1388, 0 0 18px #5cd3d816;
+}
+.integration-chain small {
+  color: #84e6d8;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.integration-chain strong { color: #f2f8ff; font-size: 0.96rem; }
+.integration-chain span { font-size: 0.79rem; color: #9db7ca; line-height: 1.45; }
+
+/* Status pills inside check & fault cards */
+.integration-checks > section {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+.integration-checks > section:hover {
+  border-color: #48758f;
+  transform: translateY(-2px);
+}
+.integration-checks section > span {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid #3c5c70;
+  background: #122534;
+  color: #adc8db;
+}
+.integration-checks section > span.integration-observed {
+  color: #8ff0e3 !important;
+  border-color: #5ac4b788;
+  background: #10383b;
+}
+.integration-checks section > span.integration-failed {
+  color: #ffaaaa !important;
+  border-color: #ff8c8c88;
+  background: #3d1d24;
+}
+
+.integration-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.integration-lab button {
+  padding: 0.65rem 1rem;
+  background: #122838;
+  border: 1px solid #3f6075;
+  color: #effaff;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.integration-lab button:hover,
+.integration-lab button:focus-visible {
+  border-color: #8ce5dc;
+  background: #19384d;
+}
+.integration-tabs [aria-pressed='true'] {
+  border-color: #8ce5dc;
+  background: linear-gradient(135deg, #1b4a56, #143644);
+  box-shadow: 0 0 16px #5cd3d81a;
+}
+.integration-lab a { color: #8be2d8; }
+
+.integration-table { overflow: auto; }
+.integration-table table { width: 100%; border-collapse: collapse; }
+.integration-table td,
+.integration-table th {
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid #2a4658;
+  vertical-align: top;
+}
+.integration-table tbody tr:hover { background: #142a3b66; }
+.integration-table thead th {
+  background: #142a3d;
+  color: #a8d2e8;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.integration-table small { display: block; font-weight: 400; margin-top: 0.25rem; color: #9db7ca; }
+
+.integration-panel label { display: grid; gap: 0.45rem; margin: 0.9rem 0; }
+.integration-panel input,
+.integration-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #081622;
+  color: #eaf5fc;
+  border: 1px solid #3f6075;
+  border-radius: 7px;
+  padding: 0.72rem 0.85rem;
+  font: inherit;
+}
+
+.integration-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.95rem 0;
+}
+.integration-evidence-grid > div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem;
+  border: 1px solid #305064;
+  border-radius: 9px;
+  background: #0a1926;
+}
+.integration-evidence-grid strong {
+  font-size: 1.7rem;
+  color: #8ee7dc;
+  font-variant-numeric: tabular-nums;
+}
+.integration-evidence-grid span { font-size: 0.78rem; color: #a7c2d4; }
+.integration-lab * { overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .integration-chain,
+  .integration-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .integration-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .integration-chain,
+  .integration-checks { grid-template-columns: 1fr; }
+  .integration-table td,
+  .integration-table th { padding: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .integration-chain a,
+  .integration-checks > section {
+    animation: none !important;
+    transition: none !important;
+  }
+}

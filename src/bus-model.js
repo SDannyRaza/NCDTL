@@ -138,6 +138,8 @@ export function simulateBus({orbit,configuration={},settings={},commands=[],miss
     const internalHeat=power.served+(core?arrayW-busW:0)+disturbance;
     const therm=thermalStep(ts,tb,heatSun+internalHeat,batteryHeat,.01,capacity ? .1 : 0);
     const margin=env.contact && link.available && obc ? linkMarginDb(env.range,link) : NaN;
+    const sunEcef=ORB.rot(env.s,ORB.gmst(env.ms));
+    const targetSunDeg=Math.asin(clamp(dot(unit(env.f),unit(sunEcef)),-1,1))*deg;
     transition(t,'eclipse',env.eclipse,'Eclipse entry','Sunlight entry');
     transition(t,'station',env.contact,'Station acquisition','Station loss');
     transition(t,'pointing',!pointingHealthy(),'Control pointing error reaches 10° screen','Pointing within screen');
@@ -145,7 +147,7 @@ export function simulateBus({orbit,configuration={},settings={},commands=[],miss
     transition(t,'power',!obc,'OBC offline','OBC online');
     const row={time_s:t, altitude_km:env.g[2], r_X_km:env.r[0], r_Y_km:env.r[1], r_Z_km:env.r[2],
       eclipse:+env.eclipse, station_visible:+env.contact, azimuth_deg:env.az,
-      ground_lat_deg:env.g[0], ground_lon_deg:env.g[1],
+      ground_lat_deg:env.g[0], ground_lon_deg:env.g[1], target_sun_deg:targetSunDeg,
       pakistan_window:+geometry, antenna_angle_deg:antennaAngle, elevation_deg:env.el, range_km:env.range, margin_dB:margin,
       path_loss_dB:env.contact && link.available?freeSpaceLossDb(link.frequencyMHz,env.range):NaN,
       camera_W:cameraPower, obc_served_W:core?Math.min(coreW,power.served):0, obc_online:+obc, uptime_s:uptime,

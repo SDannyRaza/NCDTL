@@ -6,7 +6,7 @@ import {terms,definition} from './academic-terms.js';
 import {epochTrace,DEG,DEFAULT_CONFIG} from './academic-math.js';
 import {ORB} from './orbit.js';
 import {configFor,secularResidual,HALF_FOV,RE,regionalDefaults} from './optimization.js';
-import reference from './regional-reference.json';
+import reference from './regional-reference-summary.json';
 import orbitSource from './orbit.js?raw';
 import './academic.css';
 const f=(x,d=6)=>Number.isFinite(x)?(x!==0&&Math.abs(x)<10**(-d)?x.toExponential(5):x.toFixed(d)):'—';

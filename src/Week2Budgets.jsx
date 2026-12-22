@@ -1,6 +1,5 @@
 import React,{useMemo,useState} from 'react';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import {renderCachedKatex} from './MathFormula.jsx';
 import {calculateWeek2Budgets,cameraTrade,componentRecords,defaultWeek2Configuration,digitalInterfaces,instanceIds,physicalInterfaces} from './week2-data.js';
 import './week2-budgets.css';
 
@@ -12,7 +11,7 @@ const sources={
   C:'NCDTL_D05-C_Engineering_Budgets_v0.1.xlsx'
 };
 
-function MathLine({tex}){const html=useMemo(()=>katex.renderToString(tex,{displayMode:true,throwOnError:true,output:'htmlAndMathml'}),[tex]);return <div className="w2-equation" dangerouslySetInnerHTML={{__html:html}}/>}
+function MathLine({tex}){const html=useMemo(()=>renderCachedKatex(tex,{displayMode:true,throwOnError:true,output:'htmlAndMathml'}),[tex]);return <div className="w2-equation" dangerouslySetInnerHTML={{__html:html}}/>}
 function Value({label,amount,unit,tone,note}){return <div className={`w2-value ${tone||''}`}><span>{label}</span><strong>{amount}<small>{unit}</small></strong>{note&&<small className="w2-value-note">{note}</small>}</div>}
 function Field({label,name,value,onChange,unit,min=0,max,step='any',help}){return <label className="w2-field"><span>{label}{unit&&<small>{unit}</small>}</span><input type="number" name={name} aria-label={label} value={value} min={min} max={max} step={step} onChange={e=>onChange(name,e.target.value)}/>{help&&<small>{help}</small>}</label>}
 function Download({name,children,content,type='application/json'}){return <button type="button" className="w2-download" onClick={()=>{const blob=new Blob([content],{type:`${type};charset=utf-8`}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}}>{children}</button>}
