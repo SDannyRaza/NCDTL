@@ -495,7 +495,8 @@ export default function GuidedTour({ configuration, orbit }) {
   const verifiedNow = Boolean(completeNow && product?.hashes?.valid);
   const rangeKm = c.range_km[t] ?? 0;
   const rangeRateKmS = t > 0 ? (c.range_km[t] - c.range_km[t - 1]) : 0;
-  const dopplerKhz = -(437e3) * (rangeRateKmS / C_KM_S);
+  const dopplerRaw = -(437e3) * (rangeRateKmS / C_KM_S);
+  const dopplerKhz = Math.abs(dopplerRaw) < 0.005 ? 0 : dopplerRaw;
   const elevDeg = c.elevation_deg[t] ?? 0;
   const rfMarginDb = c.ground_down_margin_dB?.[t];
 
@@ -505,7 +506,7 @@ export default function GuidedTour({ configuration, orbit }) {
     if (t >= milestones.downlinkStart && receivedNow > 0) return { idx: 3, code: 'DOWNLINK', label: 'Downlinking Image', tone: 'live', desc: '437 MHz UHF beam streaming pixels to IST-GS-01.' };
     if (t >= milestones.captureStart && t < milestones.imageTime) return { idx: 2, code: 'CAPTURE', label: 'Capturing Pakistan', tone: 'warn', desc: 'XCAM C3D locked on Punjab (≤ 1° error) · shutter active.' };
     if (t >= milestones.aos) return { idx: 1, code: 'AOS', label: 'IST Pass Active', tone: 'live', desc: 'Cleared 10° mask · IST antenna tracking satellite.' };
-    return { idx: 0, code: 'ORBIT', label: 'Orbital Approach', tone: '', desc: 'NCDTL-1 approaching Pakistan in 564 km Sun-synchronous LEO.' };
+    return { idx: 0, code: 'ORBIT', label: 'Orbital Approach', tone: '', desc: `NCDTL-1 approaching Pakistan in ${format(altKm, 1)} km Sun-synchronous LEO.` };
   })();
 
   const cinemaSteps = [
@@ -672,7 +673,7 @@ export default function GuidedTour({ configuration, orbit }) {
                 <div className="mc-rf-stats">
                   <div><span>Elevation</span><strong>{format(elevDeg, 1)}°</strong></div>
                   <div><span>RF Margin</span><strong>{Number.isFinite(rfMarginDb) ? `${format(rfMarginDb, 1)} dB` : '—'}</strong></div>
-                  <div><span>Doppler</span><strong>{dopplerKhz >= 0 ? '+' : ''}{format(dopplerKhz, 2)} kHz</strong></div>
+                  <div><span>Doppler</span><strong>{dopplerKhz > 0 ? '+' : ''}{format(dopplerKhz, 2)} kHz</strong></div>
                   <div><span>Slant Range</span><strong>{format(rangeKm, 0)} km</strong></div>
                 </div>
               </div>
