@@ -120,7 +120,7 @@ export function simulateBus({orbit,configuration={},settings={},commands=[],miss
       && availableW>=coreW+(adcsOn?adcs.nominalLoadW:0)+camera.activeLoadW);
     const baseW=(core?coreW:0)+(adcsOn?adcs.nominalLoadW:0);
     const siteECI=ORB.rot(station,-ORB.gmst(env.ms)), line=siteECI.map((x,i)=>x-env.r[i]);
-    const antennaAngle=part('antenna') ? angle(turn(q,[0,0,1]),line) : NaN;
+    const antennaAngle=part('antenna') ? angle(turn(q,[0,0,-1]),line) : NaN;
     const missionStep=operation?.step({t,env,q,safe,health:obc,camera:cameraRequested&&!thermalFlag?camera:null,
       antennaAngle,availableW,baseW,fullContact:Boolean(env.contact&&nextEnvironment?.contact),dt:Number(t<duration)});
     const cameraPower=missionStep?.cameraPower??(cameraOn?camera.activeLoadW:0);

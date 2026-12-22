@@ -8,7 +8,7 @@ function AntennaAngle({angle,visible}) {
   const point=(r,a)=>[132+r*Math.cos(a),171-r*Math.sin(a)];
   const [x,y]=point(94,theta),[ax,ay]=point(39,theta);
   return <figure className="bus-rf-angle">
-    <svg viewBox="0 0 264 200" role="img" aria-label={'Angle between the assumed plus Z boresight and the station direction: '+display(angle,1)+' degrees'}>
+    <svg viewBox="0 0 264 200" role="img" aria-label={'Angle between the Earth-facing minus Z boresight and the station direction: '+display(angle,1)+' degrees'}>
       <path d="M38 171 A94 94 0 0 1 226 171" fill="none" stroke="#405e73"/>
       <path d="M132 171V77" fill="none" stroke="#405e73" strokeDasharray="3 5"/>
       <path d="M132 171H226" stroke="#87e0d4" strokeWidth="2"/>
@@ -19,7 +19,7 @@ function AntennaAngle({angle,visible}) {
       <g fill="#aac3d1" textAnchor="middle"><text x="37" y="188">180°</text><text x="132" y="65">90°</text><text x="227" y="188">0°</text></g>
       <g textAnchor="middle" fontWeight="600"><text x="132" y="22" fill="#f1bd86">{display(angle,1)}° off-axis</text></g>
     </svg>
-    <figcaption><span><i/>Assumed +Z boresight</span><span><i/>Direction to station</span></figcaption>
+    <figcaption><span><i/>Earth-facing −Z boresight</span><span><i/>Direction to station</span></figcaption>
   </figure>;
 }
 
@@ -36,7 +36,7 @@ export default function BusAntenna({result,time,onSeek,stationName}) {
     <dl className="bus-rf-metrics">
       <div><dt>Pass visibility</dt><dd>{selected?elapsed(selected.end-selected.start):'—'}</dd><small>{selected?.partialStart||selected?.partialEnd?'Partial window · ':''}{display(result.stationMaskDeg,1)}° mask{!selected?' · No pass in this run':''}</small></div>
       <div><dt>Peak elevation</dt><dd>{selected?display(selected.elevation,1)+'°':'—'}</dd><small>At cursor {display(snapshot.elevation,1)}°</small></div>
-      <div><dt>Patch off-axis</dt><dd>{angle?display(snapshot.offAxis,1)+'°':'—'}</dd><small>At cursor · assumed +Z mount</small></div>
+      <div><dt>Patch off-axis</dt><dd>{angle?display(snapshot.offAxis,1)+'°':'—'}</dd><small>At cursor · Earth-facing −Z mount</small></div>
       <div><dt>Boresight RF margin</dt><dd>{margin?(snapshot.margin>=0?'+':'')+display(snapshot.margin,2)+' dB':'—'}</dd><small>At cursor · {link.frequencyMHz} MHz fixture</small></div>
     </dl>
     <div className="bus-rf-detail">

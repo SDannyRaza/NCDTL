@@ -16,6 +16,7 @@ import {PAYLOAD,gsdAt,halfFovX,halfFovY} from './payload.js';
 import {payloadGraphs,trackingGraphs} from './mission-graphs.js';
 import MissionPitch,{pitchSteps} from './MissionPitch.jsx';
 import StkMissionPanel from './StkMissionPanel.jsx';
+import {renderEoSpotCanvas} from './eo-scene.js';
 import './bus-lab.css';
 import './mission-lab.css';
 
@@ -70,10 +71,13 @@ function Equation({tex}) {
   return <div className="mission-equation" dangerouslySetInnerHTML={{__html:html}}/>;
 }
 
-function ImagePreview({image,dimensions}) {
+function ImagePreview({image,dimensions,target,swathKm=353,receivedBytes,totalBytes,verified=true}) {
+  const [viewMode,setViewMode]=useState(target?'geo':'raw');
   const canvas=useRef(null);
+  const geoCanvas=useRef(null);
+  const revealFrac=Number.isFinite(totalBytes)&&totalBytes>0?Math.min(1,Math.max(0,(receivedBytes??totalBytes)/totalBytes)):1;
   useEffect(()=>{
-    if(!image||!canvas.current)return;
+    if(viewMode!=='raw'||!image||!canvas.current)return;
     const {width,height}=dimensions;
     const ctx=canvas.current.getContext('2d'),frame=ctx.createImageData(width,height);
     for(let i=0;i<image.length;i++){
@@ -81,9 +85,30 @@ function ImagePreview({image,dimensions}) {
       frame.data.set([lum*.76,lum*.94,lum,255],i*4);
     }
     ctx.putImageData(frame,0,0);
-  },[image,dimensions]);
-  return <canvas className="mission-preview-image" ref={canvas} width={dimensions.width} height={dimensions.height}
-    aria-label="Synthetic grayscale image reconstructed by the virtual ground receiver"/>;
+  },[viewMode,image,dimensions]);
+  useEffect(()=>{
+    if(viewMode!=='geo'||!target||!geoCanvas.current)return;
+    renderEoSpotCanvas(geoCanvas.current,{
+      centerLat:target.lat,
+      centerLon:target.lon,
+      swathKm,
+      target,
+      captureMode:'reconstruct',
+      revealFrac,
+      label:verified&&revealFrac>=1?'VERIFIED':`${Math.round(revealFrac*100)}% RX`
+    });
+  },[viewMode,target,swathKm,revealFrac,verified]);
+  return <div style={{display:'grid',gap:6}}>
+    {target&&<div style={{display:'flex',gap:6,flexWrap:'wrap',fontSize:11}} role="group" aria-label="Image preview mode">
+      <button type="button" aria-pressed={viewMode==='geo'} style={{padding:'3px 8px',minHeight:26,fontSize:11}} onClick={()=>setViewMode('geo')}>Geographic swath (simulated EO)</button>
+      <button type="button" aria-pressed={viewMode==='raw'} style={{padding:'3px 8px',minHeight:26,fontSize:11}} onClick={()=>setViewMode('raw')}>Raw {dimensions.width}×{dimensions.height} payload bytes</button>
+    </div>}
+    {viewMode==='geo'&&target
+      ?<canvas className="mission-preview-image" ref={geoCanvas} width={320} height={216}
+        aria-label={`Simulated geographic Earth observation view reconstructed at ${target.name}`}/>
+      :<canvas className="mission-preview-image" ref={canvas} width={dimensions.width} height={dimensions.height}
+        aria-label="Synthetic grayscale image reconstructed by the virtual ground receiver"/>}
+  </div>;
 }
 
 function PriorityQueue({mission,columns,time,onApply,onInspect}) {
@@ -311,7 +336,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
       scenario={baseConfig.scenario} onUseDelivery={()=>loadDemo('pitch')} onUsePriority={()=>loadDemo('priority')}
       onSeek={seek} onBus={openBus} onOpenWorkspace={onOpenWorkspace}
       onDownload={product=>download(active.runId+'-'+product.id+'-received.raw',product.receiver,'application/octet-stream')}
-      onRenderImage={image=><ImagePreview image={image} dimensions={mission.dimensions}/>}/>;
+      onRenderImage={image=><ImagePreview image={image} dimensions={mission.dimensions} target={inFocus} swathKm={2*altitude*Math.tan(halfFovX)} receivedBytes={read('received_B')} totalBytes={frameSize} verified={true}/>}/>;
   }
 
   const workspaceHeader=<header className="mission-workspace-head"><div><h2>Mission simulator</h2><p>IST-GS-01 · {active?.runId??'Preparing run'} · {caption}</p></div>
@@ -490,7 +515,7 @@ export default function MissionLab({orbit,configuration,session,busSession,launc
         </div>
         <div className="mission-product">
           <h4>Ground receiver</h4>
-          {transferComplete?<ImagePreview image={viewed.receiver} dimensions={mission.dimensions}/>:<div className="mission-image-placeholder"><span>◇</span>Awaiting a verified image</div>}
+          {transferComplete?<ImagePreview image={viewed.receiver} dimensions={mission.dimensions} target={targets[viewed.index]} swathKm={2*altitude*Math.tan(halfFovX)} receivedBytes={frameSize} totalBytes={frameSize} verified={Boolean(viewed?.hashes?.valid)}/>:<div className="mission-image-placeholder"><span>◇</span>Awaiting a verified image</div>}
           <p>{read('received_B').toLocaleString()} unique bytes · first missing offset {read('next_offset_B').toLocaleString()} B</p>
           <p>{fmt(read('onboard_B'),0)} / {fmt(mission.storage,0)} B onboard · {fmt(read('reserved_B'),0)} B reserved · {fmt(read('deleted_B'),0)} B deleted</p>
           {transferComplete&&<><label>Verified product<select value={viewed.index} onChange={e=>setGalleryIndex(+e.target.value)}>{delivered.map(p=><option key={p.id} value={p.index}>{targets[p.index].name}</option>)}</select></label>

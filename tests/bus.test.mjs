@@ -140,9 +140,9 @@ test('pitch pass separates mask visibility, antenna pointing and the boresight b
   assert.equal(run.stationMaskDeg,10);
   const peak=antennaSnapshot(run,pass.peak);
   assert.equal(peak.visible,true);
-  close(peak.offAxis,121.02584,.00001);
+  close(peak.offAxis,58.97416,.00001);
   close(peak.margin,3.024,.001);
-  assert.equal(peak.status,'Station lies behind the antenna face');
+  assert.equal(peak.status,'Off-axis gain unresolved');
   const exit=antennaSnapshot(run,pass.end);
   assert.equal(exit.visible,false);
   assert.ok(Number.isNaN(exit.margin));

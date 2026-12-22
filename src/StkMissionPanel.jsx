@@ -26,7 +26,7 @@ function PolarPatternSvg({ peakGain, halfBeamDeg, currentOffAxis }) {
       <polygon points={pts.join(' ')} fill="#79ddd726" stroke="#79ddd7" strokeWidth="1.8" />
       <line x1={cx} y1={cy} x2={cx + curNorm * rad * Math.cos(curAng)} y2={cy + curNorm * rad * Math.sin(curAng)} stroke="#f5bf70" strokeWidth="2" />
       <circle cx={cx + curNorm * rad * Math.cos(curAng)} cy={cy + curNorm * rad * Math.sin(curAng)} r="4" fill="#f5bf70" />
-      <text x={cx} y={16} textAnchor="middle" fill="#a9d5eb" fontSize="10">0° Boresight (+Z)</text>
+      <text x={cx} y={16} textAnchor="middle" fill="#a9d5eb" fontSize="10">0° Boresight (−Z nadir)</text>
       <text x={cx} y={212} textAnchor="middle" fill="#9fb4c7" fontSize="10">Off-axis {fmt(currentOffAxis, 1)}° → {fmt(cur.scGainDbi, 1)} dBi</text>
     </svg>
   );

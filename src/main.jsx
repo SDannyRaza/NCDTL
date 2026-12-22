@@ -163,6 +163,11 @@ const symbols = {
       <path d="M3 12h18" />
     </>
   ),
+  play: (
+    <>
+      <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 const glyphs = ["orbit", "cube", "bus", "radio", "verify"];
 const weekHeroImages = [
@@ -200,7 +205,7 @@ function LandingHero({ heading }) {
         <p className="mission-subtitle">1U optical Earth observation CubeSat</p>
         <p className="philosophy">{course.philosophy}</p>
         <div className="landing-hero-actions">
-          <a className="landing-demo-link" href="#tour" onMouseEnter={() => prefetchWorkspace("tour")} onFocus={() => prefetchWorkspace("tour")}>Launch guided tour <Icon name="arrow" size={18}/></a>
+          <a className="landing-demo-link" href="#tour" onMouseEnter={() => prefetchWorkspace("tour")} onFocus={() => prefetchWorkspace("tour")}><Icon name="play" size={14}/> Play live mission</a>
           <button className="landing-module-link" type="button" onClick={openModules}>Explore the modules</button>
           <a href="#week-1/orbital-simulation" onMouseEnter={() => prefetchWorkspace(1)} onFocus={() => prefetchWorkspace(1)}>Open orbital simulator <Icon name="orbit" size={19}/></a>
         </div>
@@ -558,7 +563,7 @@ function App() {
       >
         Skip to content
       </a>
-      <div className={`app-shell ${view === "home" ? "landing-shell" : "workspace-shell"} ${canPresent ? "live-workspace" : ""} ${isPresenting ? "presentation-mode" : ""}`}>
+      <div className={`app-shell ${view === "home" ? "landing-shell" : view === "tour" ? "tour-shell" : "workspace-shell"} ${canPresent ? "live-workspace" : ""} ${isPresenting ? "presentation-mode" : ""}`}>
         <header className="topbar global-header">
           <div className="header-inner">
             <button ref={drawerTrigger} className="icon-button mobile-menu" aria-controls="course-rail" aria-expanded={drawer} aria-label="Toggle course navigation" onClick={() => setDrawer(!drawer)}><Icon name="menu" /></button>
@@ -568,6 +573,7 @@ function App() {
             </a>
             <nav className="header-nav" aria-label="Primary navigation">
               <a href="#home" className={view === "home" ? "current" : ""} aria-current={view === "home" ? "page" : undefined}>Overview</a>
+              <a href="#tour" onMouseEnter={() => prefetchWorkspace("tour")} onFocus={() => prefetchWorkspace("tour")} className={view === "tour" ? "current" : ""} aria-current={view === "tour" ? "page" : undefined}>Live mission</a>
               <a href="#resources" className={view === "resources" ? "current" : ""} aria-current={view === "resources" ? "page" : undefined}>Course resources</a>
               <a href="#knowledge-base" onMouseEnter={() => prefetchWorkspace("kb")} onFocus={() => prefetchWorkspace("kb")} className={view === "knowledge-base" ? "current" : ""} aria-current={view === "knowledge-base" ? "page" : undefined}>Knowledge base</a>
             </nav>
@@ -581,6 +587,7 @@ function App() {
         <aside id="course-rail" className={`sidebar ${drawer ? "open" : ""}`} aria-label="Course navigation">
           <div className="rail-mobile-links">
             <a className={`rail-item ${view === "home" ? "selected" : ""}`} href="#home" onClick={() => setDrawer(false)}><Icon name="home"/>Overview</a>
+            <a className={`rail-item ${view === "tour" ? "selected" : ""}`} href="#tour" onClick={() => setDrawer(false)}><Icon name="play" size={15}/>Live mission</a>
             <a className={`rail-item ${view === "resources" ? "selected" : ""}`} href="#resources" onClick={() => setDrawer(false)}><Icon name="book"/>Course resources</a>
             <a className={`rail-item ${view === "knowledge-base" ? "selected" : ""}`} href="#knowledge-base" onClick={() => setDrawer(false)}><Icon name="book"/>Knowledge base</a>
           </div>
@@ -858,7 +865,7 @@ function App() {
                 </div>
               </>
             ) : null}
-            <InstitutionalFooter week={week} view={view} />
+            {view !== "tour" && <InstitutionalFooter week={week} view={view} />}
           </main>
         </div>
       </div>
